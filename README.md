@@ -1,8 +1,9 @@
-# Creative Prompt Studio
+# Creative Prompt Studio — Professor Charlie Edition
 
-A single-file, zero-dependency HTML prompt builder for **Music**, **Art**, and **Cinema** — with built-in generator budgets, negative prompts, a Big Band reference guide, Catholic liturgical calendar cues, accessibility/theme controls, and local LM Studio handoff.
+A single-file, zero-dependency HTML prompt builder for **Music**, **Art**, and **Cinema** — built for [THISISCRAZY.AI](https://www.thisiscrazy.ai/) with Professor Charlie Intelligence Architecture branding, built-in generator budgets, negative prompts, a Big Band reference guide, Catholic liturgical calendar cues, accessibility/theme controls, and local LM Studio handoff.
 
-**Live Demo (GitHub Pages):** https://xayermorgan.github.io/creative-prompt-studio/
+**Live Demo (GitHub Pages):** https://xayermorgan.github.io/creative-prompt-studio/  
+**Featured on:** https://www.thisiscrazy.ai/
 
 ![Creative Prompt Studio Screenshot](screenshot.png)
 
