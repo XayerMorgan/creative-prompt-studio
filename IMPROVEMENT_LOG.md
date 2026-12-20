@@ -62,6 +62,7 @@ node tests/verify.mjs --screenshot screenshot.png
 7. **Schema-Agnostic Custom Cue Persistence (Added after Pass 3):** Any feature that lets users add free-text cues must audit every persistence/restore boundary (`localStorage`, Undo snapshots, Vault load, and `build`/`buildVisual` priority maps) so custom values never fail built-in lookup guards or throw `undefined.group`.
 8. **Automated Mobile Zero-Overflow Gate (Added after Run 2 Pass 1):** Every pass must verify `document.documentElement.scrollWidth <= window.innerWidth` at `390×844` across all 3 workspaces via `tests/verify.mjs`.
 9. **Fail-Fast Static Gate Before Browser Launch (Added after Run 2 Pass 2):** `tests/verify.mjs` must exit immediately on `vm.Script` JS syntax errors before spawning headless Chromium/Edge so syntax mistakes report cleanly in <50 ms.
+10. **Conflict-Filtered Generative Helpers (Added after Run 2 Pass 3):** Any randomize/remix helper (`Inspire / Remix`) must honor `★` pinned anchors and filter out known domain conflicts (`No drums` vs groove, `instrumental` vs choir/vocoder, `locked-off camera` vs moving camera, `high-key` vs `low-key`) before mutating state, with a 1-click Undo snapshot.
 
 ## Final Evidence-Capped Scorecard (`v1.3.0`)
 | Dimension | Baseline | Final | Hard Evidence |
@@ -94,3 +95,20 @@ node tests/verify.mjs --screenshot screenshot.png
 - *Run 2 — Pass 2 (`v1.5.0`)* — **KEEP (Lateral Leap).**
   - **Shipped:** Workspace-aware **Art & Cinema Reverse-Engineer & Conflict Analyzer** (`Reverse-engineer prompt` and `Analyze / edit parts` in Art/Cinema, `analyzeVisualPromptLocally()`, extracts aspect ratio/fps/duration/lens/exclusions, flags conflicting camera motion / high-vs-low-key lighting / monochrome-vs-chromatic cues, 1-click Load into Art/Cinema Studio with 1-click Undo), fail-fast JS syntax gate in `tests/verify.mjs`, and version bump to `v1.5.0`.
   - **Evidence:** `26/26` headless CDP tests passing, `domNodes=773` (+3 nodes), `load=81 ms`, `torture=7.8 ms`, `Mobile 390×844 = {0,0,0}`.
+- *Run 2 — Pass 3 (`v1.6.0`)* — **KEEP (Signature Wow + Polish).**
+  - **Shipped:** Pin-aware **Inspire / Remix** across Music, Art, and Cinema (conflict-filtered fresh cues keeping all `★` pinned anchors intact, 1-click Undo), live selected/pinned counters (`N selected · M ★`), updated `screenshot.png`, `README.md`, and `HELP.md`, and bumped visible version to `v1.6.0`.
+  - **Evidence:** `27/27` headless CDP tests passing, `Inspire / Remix = 2.8 ms`, `torture = 5.9 ms`, `Mobile 390×844 = {0,0,0}`, zero console/page errors.
+
+## Run 2 Final Evidence-Capped Scorecard (`v1.3.0` → `v1.6.0`)
+| Dimension | Run 2 Base (`v1.3.0`) | Final (`v1.6.0`) | Hard Evidence |
+| --- | :---: | :---: | --- |
+| 1. Core Value | 9 | 9.5 | Added Vault A/B Prompt Diff & Compare, Art/Cinema Reverse-Engineer & Conflict Analyzer, and pin-aware Inspire / Remix (`27/27` E2E pass). |
+| 2. UX & Flow | 9 | 9.5 | Instant 1-click inspiration from cold start (`2.8 ms`), live selection/pin counters, full Undo across Reset/Remix/Reverse-Load/Delete, zero mobile overflow (`390×844`). |
+| 3. Visual Craft | 8 | 9 | Clean A/B diff chips (`diff-add`/`diff-rem` theme-safe), crisp `v1.6.0` QC pill, balanced Creative Brief toolbar verified in `screenshot.png`. |
+| 4. Sound & Feedback | N/A | N/A | Silent creative utility by design. |
+| 5. Performance | 9 | 9 | `musicFlow = 1.8 ms`, `Inspire = 2.8 ms`, `Vault 50-item = 0.7 ms`, `torture = 5.9 ms`, `duplicateBytes = 0`, zero external deps. |
+| 6. Code & Asset Health | 8 | 9 | Fail-fast `vm.Script` syntax gate + `27`-assertion headless Edge CDP suite including `390×844` mobile layout gate; reused single `#reverse-dialog` (+3 DOM nodes). |
+| 7. Resilience & Data Safety | 9 | 9.5 | Non-destructive Undo on every mutating action (Reset, Remix, Reverse-Load, Vault Delete), conflict filtering, XSS-safe DOM diff rendering, corrupt storage recovery. |
+| 8. Accessibility | 9 | 9 | Theme-safe diff contrast (Dark/Light/High Contrast), `aria-pressed` compare toggles, mobile zero-overflow verified across all 3 workspaces, `prefers-reduced-motion`. |
+| 9. Identity | 9 | 9.5 | `v1.6.0` Professor Charlie · THISISCRAZY.AI craft depth now spans all 3 workspaces equally. |
+| 10. Signature Wow | 9 | 9.5 | Side-by-side Vault A/B Diff + cross-workspace Reverse-Engineer Conflict Analyzer + pin-aware Inspire / Remix inside a single zero-dep HTML file. |
