@@ -66,6 +66,18 @@ button:disabled{cursor:default}
 .charlie-footer-meta a{color:var(--accent);font-weight:600}
 .brand-pill{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1px solid var(--accent);background:var(--control);color:var(--accent);font-size:.8125rem;font-weight:700;text-decoration:none}
 .brand-pill:hover{background:var(--accent);color:var(--accent-ink)}
+.era-card{margin-top:12px;padding:14px;border:1px solid var(--accent);border-radius:11px;background:var(--control)}
+.era-card h3{margin:0 0 6px;font-size:.9375rem;color:var(--accent)}
+.era-card p{margin:.35em 0;font-size:.875rem}
+.era-badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.era-badge{display:inline-block;padding:3px 9px;border-radius:999px;border:1px solid var(--edge);font-size:.75rem;color:var(--ink);background:var(--panel)}
+.era-warn{color:var(--ink);border-left:3px solid var(--accent);padding-left:10px;margin:8px 0}
+.local-guide{margin-top:10px;padding:12px;border:1px solid var(--edge);border-radius:10px;background:var(--control)}
+.local-guide summary{font-weight:700;color:var(--ink)}
+.local-guide ul{margin:.5em 0 .5em;padding-left:1.25em;font-size:.85rem;color:var(--muted)}
+.local-guide li{margin:.3em 0}
+.local-guide code{background:var(--panel);border:1px solid var(--edge);border-radius:4px;padding:1px 5px;font-size:.82em;color:var(--ink)}
+dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 @media(max-width:480px){.brand-title{font-size:.8125rem}.charlie-avatar{width:36px;height:36px}.charlie-footer{justify-content:center;text-align:center}}
 @media(forced-colors:active){
   button[aria-pressed=true],.primary{outline:2px solid Highlight;outline-offset:-3px}
@@ -106,8 +118,21 @@ button:disabled{cursor:default}
 <p>Open <strong>Appearance and accessibility</strong> to switch between Dark, Light, High contrast, and Match device themes, enlarge text or click/touch targets (44×44 px), or turn off sticky output. Keyboard users can press <code>Tab</code> at the top of the page to reveal skip links to the active creative brief or prompt output, and press <code>Esc</code> to close dialogs or confirmations.</p>
 <h3>Negative prompts</h3>
 <p>Enter exclusions separated by commas, semicolons, or new lines. <code>No piano, no strings</code> becomes <code>piano, strings</code>. Copy the formatted list into a generator’s negative prompt field (such as Suno’s Exclude Styles), or choose <strong>Also include in the main prompt</strong> to add an “avoid” clause within the main character budget.</p>
-<h3>Big band reference guide</h3>
-<p>Big bands typically use roughly 10–25 players arranged into reeds or woodwinds, brass, and rhythm sections. In Music, use the <strong>Big band</strong> palette or choose one of the six big-band starter recipes.</p>
+<h3>Big band vs. 1940s radio studio orchestra</h3>
+<p>Classic big bands use roughly 10–25 players built around three core sections: <strong>rhythm</strong> (piano, bass, drums, guitar), <strong>reeds</strong> (saxophones, usually with clarinets), and <strong>brass</strong> (trumpets and trombones). Even 1940s big-band ballads keep a gentle swing pulse, sectional writing, and a denser, more rhythmic texture — shaped by live remote broadcasts from hotels, ballrooms, military bases, and Armed Forces Radio Service (AFRS) recordings.</p>
+<p>By contrast, <strong>1940s radio studio orchestra / radio-drama underscoring</strong> is anchored by low, restrained strings, soft piano voicings, a slow measured pulse, uneasy close harmonies opening into warmer woodwinds, gentle harp, and only a modest, tender brass swell — kept deliberately low-energy in an intimate nocturnal mono radio room with shellac crackle. (A distant muted trumpet overlaps both worlds, but strings + harp + deliberately low non-swing pulse signals radio-drama underscoring rather than classic big band.)</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Element</th><th scope="col">Classic 1940s Big Band</th><th scope="col">1940s Radio Studio Orchestra / Drama</th></tr></thead>
+<tbody>
+<tr><th scope="row">Core sections</th><td>Rhythm (piano, bass, drums, guitar), reeds (saxes + clarinets), brass (trumpets + trombones).</td><td>Low restrained strings foundation, warmer woodwinds, soft piano, gentle harp, modest brass swell.</td></tr>
+<tr><th scope="row">Pulse &amp; energy</th><td>Gentle swing pulse even on ballads; dance-oriented or energetic live remote feel.</td><td>Slow, measured pulse; energy kept deliberately low and intimate throughout.</td></tr>
+<tr><th scope="row">Broadcast context</th><td>Live hotel, ballroom, &amp; military-base remote broadcasts; Armed Forces Radio Service (AFRS).</td><td>Intimate nocturnal radio-drama underscoring, soft room tail, mono radio with shellac crackle.</td></tr>
+<tr><th scope="row">Reference sound</th><td>Glenn Miller, Harry James, Tommy Dorsey, Benny Goodman.</td><td>1940s network radio drama scores and nocturnal studio-orchestra underscoring.</td></tr>
+</tbody>
+</table>
+</div>
+<p>In Music, use the <strong>Big band</strong> palette, choose one of the big-band or radio-drama starter recipes, or paste any existing prompt into <strong>Reverse-engineer &amp; analyze era</strong> to check which lane it actually lands in.</p>
 <h4>Historical eras</h4>
 <ul>
 <li><strong>Early Jazz and Hot Dance (1920s)</strong> uses syncopated dance rhythms and collective improvisation. Fletcher Henderson and Don Redman were early arrangers.</li>
@@ -135,8 +160,14 @@ button:disabled{cursor:default}
 </div>
 <h3>Catholic liturgical calendar</h3>
 <p>Choose Advent, Christmas, Lent, the Paschal Triduum, Easter, or Ordinary Time, then select an occasion or use the season overview. Music offers devotional, congregational, choral, processional, instrumental, and liturgy-planning uses. Art suggests visual motifs and color, while Cinema suggests framing, pacing, and sound. These are creative cues; for actual worship planning, confirm prescribed texts and local observances with your parish. <a href="https://www.usccb.org/prayer-worship/liturgical-year" target="_blank" rel="noopener noreferrer">USCCB Liturgical Year and Calendar ↗</a></p>
-<h3>Export and AI handoff</h3>
-<p>Copy the prompt or save it as a <code>.txt</code> file. <strong>Add to Notion</strong> prepares a formatted card to paste into Notion. <strong>Create variant</strong> builds a directed variation from pasted text or the current prompt. <strong>AI handoff</strong> prepares a rewrite prompt for ChatGPT, Gemini, or a local LM Studio server (restricted to loopback addresses such as <code>http://127.0.0.1:1234</code>).</p>
+<h3>Export, Reverse-Engineering &amp; Loopback / CORS / API Key Handoff</h3>
+<p>Copy the prompt or save it as a <code>.txt</code> file. <strong>Add to Notion</strong> prepares a formatted card to paste into Notion. <strong>Create variant</strong> builds a directed variation from pasted text or the current prompt. <strong>Reverse-engineer prompt</strong> lets you paste any prompt, analyze its historical era and ensemble (including Classic 1940s Big Band vs. 1940s Radio Studio Orchestra drift), edit its extracted parts, and load them back into the studio.</p>
+<p><strong>AI handoff &amp; local key management:</strong> Connect directly to loopback LLMs (<strong>LM Studio</strong> on <code>http://127.0.0.1:1234</code>, <strong>Ollama</strong> on <code>http://127.0.0.1:11434</code>) or any <strong>HTTPS CORS API</strong> (such as Google Gemini’s OpenAI-compatible endpoint or your own CORS server) using your own API key. Use the built-in <strong>Local key &amp; connection manager</strong> inside <strong>AI handoff</strong> to save, load, clear, or export/import local <code>.json</code> key profiles — no embedded browser model weights required.</p>
+<ul>
+<li><strong>Ultra-low CPU / 4 GB RAM (loopback):</strong> <code>SmolLM2 360M</code> or <code>Qwen2.5 0.5B</code> (Q4_K_M, ~300–400 MB).</li>
+<li><strong>Low-to-mid CPU / 8 GB RAM (loopback):</strong> <code>Gemma 3 1B</code> (<code>gemma3:1b</code> in Ollama or <code>gemma-3-1b-it</code> Q4_K_M in LM Studio, ~800 MB).</li>
+<li><strong>Loopback CORS tips:</strong> In LM Studio, set <em>GPU Offload = 0</em>, <em>Context Length = 2048</em>, and enable <em>CORS</em> in Server Settings. In Ollama, run <code>ollama pull gemma3:1b</code> and start with <code>OLLAMA_ORIGINS=* ollama serve</code> (PowerShell: <code>$env:OLLAMA_ORIGINS="*"; ollama serve</code>).</li>
+</ul>
 <h3>Running locally &amp; embedding securely</h3>
 <ul>
 <li><strong>Single self-contained HTML file:</strong> All CSS, JavaScript, palettes, recipes, and this help guide live inside <code>index.html</code> with zero external scripts, stylesheets, fonts, or analytics trackers.</li>
@@ -157,7 +188,7 @@ button:disabled{cursor:default}
 <div class="layout">
 <div class="stack">
 <section class="panel">
-<div class="row spread"><h2>Creative brief</h2><button id="reset">Reset</button></div>
+<div class="row spread"><h2>Creative brief</h2><div class="row"><button id="open-reverse" type="button">Reverse-engineer prompt</button><button id="reset" type="button">Reset</button></div></div>
 <div class="grid">
 <label class="wide">Song idea<input id="idea" maxlength="500" placeholder="A long drive home after years away"></label>
 <label>Emotional goal<select id="goal"></select></label>
@@ -200,7 +231,7 @@ button:disabled{cursor:default}
 </div>
 <small id="generator-note" class="generator-note"></small>
 <label style="margin-top:12px">Generated prompt<textarea id="output" readonly spellcheck="false"></textarea></label>
-<div class="row"><button id="copy" class="primary">Copy prompt</button><button id="save-text" disabled>Save as .txt</button><button id="notion" disabled>Add to Notion</button><button id="variant">Create variant</button><button id="handoff">AI handoff</button></div>
+<div class="row"><button id="copy" class="primary">Copy prompt</button><button id="save-text" disabled>Save as .txt</button><button id="notion" disabled>Add to Notion</button><button id="variant">Create variant</button><button id="reverse-output" type="button">Analyze / edit parts</button><button id="handoff">AI handoff</button></div>
 <div class="negative-panel">
 <h2>Negative prompt</h2>
 <label>What to exclude<textarea id="exclude" rows="2" maxlength="1000" placeholder="No piano, no strings, no trap hats"></textarea></label>
@@ -294,20 +325,95 @@ button:disabled{cursor:default}
 <p>Open ChatGPT or Gemini, then paste the copied handoff into a new chat.</p>
 <label>Handoff prompt<textarea id="handoff-text" rows="8" placeholder="Paste a prompt or instructions"></textarea></label>
 <div class="row dialog-actions"><button id="handoff-copy" class="primary">Copy handoff</button><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" data-handoff>Open ChatGPT ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" data-handoff>Open Gemini ↗</a></div>
-<details class="dialog-actions">
-<summary>Send to local LM Studio</summary>
-<p>Start LM Studio’s local server with CORS enabled. Sending passes the handoff text to the selected local model.</p>
-<div class="grid">
-<label class="wide">Local server URL<input id="lm-url" type="url" value="http://127.0.0.1:1234"></label>
-<label>Model ID<input id="lm-model" placeholder="Load models or enter an ID" list="lm-models"><datalist id="lm-models"></datalist></label>
-<label>API token (if required)<input id="lm-token" type="password" autocomplete="off"></label>
+<details class="dialog-actions" open>
+<summary>Connect via Loopback LLM, CORS Server, or API Key</summary>
+<p>Supports loopback servers (<strong>LM Studio</strong>, <strong>Ollama</strong> on <code>127.0.0.1</code> / <code>localhost</code>) and <strong>HTTPS CORS APIs</strong> (such as Google Gemini or any OpenAI-compatible CORS server). No embedded browser model weights — everything stays lightweight and fast.</p>
+<div class="row dialog-actions">
+<button id="lm-preset-lmstudio" type="button">LM Studio (:1234)</button>
+<button id="lm-preset-ollama" type="button">Ollama (:11434)</button>
+<button id="lm-preset-gemini" type="button">Google Gemini API</button>
+<button id="lm-preset-custom" type="button">Custom CORS server</button>
 </div>
-<div class="row dialog-actions"><button id="lm-list">Load models</button><button id="lm-send" class="primary">Send locally</button><a href="https://lmstudio.ai/docs/cli/serve/server-start" target="_blank" rel="noopener noreferrer">Server setup ↗</a></div>
-<label class="dialog-actions">LM Studio response<textarea id="lm-result" rows="5" readonly></textarea></label>
-<div class="row dialog-actions"><button id="lm-copy" disabled>Copy response</button><button id="lm-save" disabled>Save response as .txt</button></div>
+<div id="lm-target-badge" class="era-badge" style="margin-top:8px">🔒 Local loopback (100% private on this device)</div>
+<div class="grid dialog-actions">
+<label class="wide">Server / API Base URL<input id="lm-url" type="url" value="http://127.0.0.1:1234" placeholder="http://127.0.0.1:1234 or https://generativelanguage.googleapis.com/v1beta/openai"></label>
+<label>Model ID<input id="lm-model" placeholder="Load models or enter e.g. gemma3:1b or gemini-2.5-flash" list="lm-models"><datalist id="lm-models"></datalist></label>
+<label>API key / Bearer token<input id="lm-token" type="password" autocomplete="off" placeholder="Optional for loopback; required for APIs"></label>
+</div>
+<div class="row dialog-actions"><button id="lm-list" type="button">Load models</button><button id="lm-send" class="primary" type="button">Send to endpoint</button><a href="https://lmstudio.ai/docs/cli/serve/server-start" target="_blank" rel="noopener noreferrer">LM Studio CORS ↗</a><a href="https://ollama.com/library/gemma3" target="_blank" rel="noopener noreferrer">Ollama Gemma 3 ↗</a></div>
+<details class="local-guide">
+<summary>Local key &amp; connection manager (save / load / export .json)</summary>
+<p>Save your loopback server URLs, CORS endpoints, and API keys locally in this browser’s <code>localStorage</code>, or export/import a local <code>.json</code> key file on your own computer. Keys are never sent anywhere except the endpoint you explicitly choose above.</p>
+<div class="grid dialog-actions">
+<label>Saved profiles<select id="lm-profile-select"><option value="">No saved profiles yet</option></select></label>
+<label>Profile name<input id="lm-profile-name" maxlength="60" placeholder="e.g. LM Studio Local or Gemini Flash"></label>
+</div>
+<div class="row dialog-actions">
+<button id="lm-profile-save" type="button">Save locally</button>
+<button id="lm-profile-load" type="button">Load selected</button>
+<button id="lm-profile-delete" type="button">Delete selected</button>
+<button id="lm-profile-export" type="button">Export .json</button>
+<button id="lm-profile-import" type="button">Import .json</button>
+<button id="lm-profile-clear" type="button">Clear all keys</button>
+<input id="lm-profile-file" type="file" accept=".json,application/json" hidden>
+</div>
+<div id="lm-key-status" class="notice" role="status"></div>
+</details>
+<details class="local-guide">
+<summary>Low-CPU loopback setup (LM Studio / Ollama + CORS)</summary>
+<ul>
+<li><strong>Ultra-Low CPU / 4 GB RAM:</strong> <code>Qwen2.5 0.5B</code> or <code>SmolLM2 360M</code> (Q4_K_M, ~300–400 MB).</li>
+<li><strong>Low-to-Mid CPU / 8 GB RAM:</strong> <code>Gemma 3 1B</code> (<code>gemma3:1b</code> in Ollama or <code>gemma-3-1b-it</code> Q4_K_M in LM Studio, ~800 MB).</li>
+<li><strong>LM Studio (GUI):</strong> Load model with <em>GPU Offload = 0</em>, <em>Context Length = 2048</em> → Developer tab → Enable <em>CORS</em> → Start Server → click <strong>LM Studio (:1234)</strong> &amp; <strong>Load models</strong>.</li>
+<li><strong>Ollama (CLI):</strong> <code>ollama pull gemma3:1b</code>, then start with CORS enabled: PowerShell <code>$env:OLLAMA_ORIGINS="*"; ollama serve</code> (macOS/Linux: <code>OLLAMA_ORIGINS=* ollama serve</code>) → click <strong>Ollama (:11434)</strong> &amp; <strong>Load models</strong>.</li>
+</ul>
+</details>
+<label class="dialog-actions">Model response<textarea id="lm-result" rows="5" readonly></textarea></label>
+<div class="row dialog-actions"><button id="lm-copy" type="button" disabled>Copy response</button><button id="lm-save" type="button" disabled>Save response as .txt</button></div>
 </details>
 <div class="row dialog-actions"><button data-close="handoff-dialog">Close</button></div>
 <div id="handoff-status" class="notice" role="status"></div>
+</dialog>
+
+<dialog id="reverse-dialog" class="wide-dialog" aria-labelledby="reverse-title">
+<h2 id="reverse-title">Reverse-engineer prompt &amp; characterize era</h2>
+<p>Paste any music prompt below to break it into editable parts, diagnose its historical era and ensemble (such as Classic 1940s Big Band vs. 1940s Radio Studio Orchestra), tweak individual pieces, and rebuild or load into the studio.</p>
+<label>Paste prompt to analyze<textarea id="rev-source" rows="4" placeholder="Paste any prompt here — e.g., a 1940s big band or radio-drama description..."></textarea></label>
+<div class="row dialog-actions">
+<button id="rev-analyze" class="primary" type="button">Analyze era &amp; parts (instant local)</button>
+<button id="rev-ai-analyze" type="button">Deep-analyze with AI (loopback / API)</button>
+<button id="rev-sample" type="button">Try 1940s sample</button>
+</div>
+<div id="rev-diagnosis" class="era-card" hidden>
+<h3 id="rev-era-heading">Era &amp; Ensemble Characterization</h3>
+<div id="rev-badges" class="era-badges"></div>
+<p id="rev-notes"></p>
+<div id="rev-drift" class="era-warn" hidden></div>
+<div id="rev-steer-row" class="row dialog-actions" hidden>
+<button id="rev-steer-bigband" type="button">Shift → Classic 1940s Big Band</button>
+<button id="rev-steer-radio" type="button">Lean into → 1940s Radio-Drama Underscoring</button>
+</div>
+</div>
+<div class="grid dialog-actions">
+<label>Era &amp; historical characterization<input id="rev-era" placeholder="e.g., 1940s radio-drama underscoring or 1935–1946 swing-era big band"></label>
+<label>Ensemble / genre<input id="rev-genre" placeholder="e.g., 1940s radio studio orchestra, Big band"></label>
+<label class="wide">Theme / story / emotional arc<input id="rev-theme" placeholder="e.g., remembered homecoming, relieved, wistful, quietly wondrous"></label>
+<label>Performance / vocals<input id="rev-voice" placeholder="e.g., instrumental, no vocals"></label>
+<label>Groove, pulse &amp; energy<input id="rev-groove" placeholder="e.g., slow measured pulse, low energy (or gentle swing ballad pulse)"></label>
+<label>Tempo / meter / key<input id="rev-tech" placeholder="e.g., 72 BPM, 4/4, Bb major"></label>
+<label>Harmony &amp; mood<input id="rev-mood" placeholder="e.g., uneasy close harmonies opening to warm woodwinds, nocturnal, intimate"></label>
+<label class="wide">Instrumentation &amp; sections<textarea id="rev-instruments" rows="2" placeholder="e.g., low restrained strings, soft piano voicings, distant muted trumpet, gentle harp, modest tender brass swell"></textarea></label>
+<label class="wide">Production &amp; broadcast texture<input id="rev-production" placeholder="e.g., mono radio broadcast, soft room tail, shellac crackle"></label>
+<label class="wide">Exclusions / avoid<input id="rev-exclude" placeholder="e.g., no modern synths, no heavy drums"></label>
+</div>
+<div class="row dialog-actions">
+<button id="rev-rebuild" class="primary" type="button">Rebuild edited prompt</button>
+<button id="rev-load-studio" type="button">Load parts into Music Studio</button>
+<button id="rev-copy" type="button" disabled>Copy rebuilt prompt</button>
+<button data-close="reverse-dialog" type="button">Close</button>
+</div>
+<label class="dialog-actions">Rebuilt prompt<textarea id="rev-output" rows="4" readonly spellcheck="false"></textarea></label>
+<div id="rev-status" class="notice" role="status"></div>
 </dialog>
 
 
@@ -331,21 +437,23 @@ button:disabled{cursor:default}
 <script>
 'use strict';
 const palette = {
-'Big band': '1920s early jazz and hot dance big band|1935–1946 swing-era big band|1940s–1950s progressive and bebop big band|Post-bop modern large jazz ensemble|Sweet ballroom big band|Hot swing big band|Kansas City blues big band|Latin and Afro-Cuban big band|Little big band (9–12 players)|Standard big band (17–18 players)|Symphonic or studio orchestra (25+ players)|Collective improvisation|Brass and reeds call and response|Blues head arrangements|Featured horn soloists|Lush sweet-band vibrato|Forceful brass punches|Modal large-ensemble harmony|Concert-hall jazz orchestration|Clave-led horn arrangements|Five saxophones, four trumpets, four trombones|Strings and French horn extensions',
-Genre: 'Synthwave|Dream pop|Indie pop|Art pop|Bedroom pop|Jangle pop|Power pop|Electropop|Bubblegum pop|Chamber pop|Downtempo|Trip-hop|Boom bap|Jazz rap|Cloud rap|Trap|Drill|G-funk|Electro funk|P-Funk|Neo-soul|Quiet storm|Motown soul|Northern soul|Gospel soul|Chicago blues|Delta blues|Texas blues|Jump blues|Blues rock|Garage rock|Surf rock|Psychedelic rock|Glam rock|Progressive rock|Krautrock|Space rock|Post-rock|Math rock|Noise rock|Shoegaze|Grunge|Emo|Pop punk|Hardcore punk|Post-punk|New wave|Darkwave|Coldwave|Industrial rock|Industrial techno|Acid techno|Detroit techno|Minimal techno|Deep house|Chicago house|French house|UK garage|Future garage|Jungle|Liquid drum and bass|Neurofunk|Breakbeat|Dubstep|Ambient dub|Dub reggae|Roots reggae|Rocksteady|Ska|Dancehall|Afrobeats|Afrobeat|Amapiano|Highlife|Afro house|Gqom|Soukous|Bossa nova|Samba|Choro|MPB|Tropicália|Salsa dura|Son cubano|Bolero|Bachata|Merengue|Reggaeton|Dembow|Cumbia|Tango nuevo|Flamenco|Fado|Bluegrass|Western swing|Honky-tonk|Outlaw country|Alt-country|Americana|Appalachian folk|Celtic folk|Indie folk|Folk rock|Hard bop|Bebop|Cool jazz|Modal jazz|Spiritual jazz|Jazz fusion|Gypsy jazz|Big band|Stride piano|Ragtime|Chamber music|Minimalism|Neoclassical|Baroque pop|Orchestral score|Ambient|Drone|Dungeon synth|Chiptune|Vaporwave|Future funk|Nu disco|Speed metal|Doom metal|Symphonic metal|Progressive metal|Funk metal|Sludge metal',
-Era: 'Baroque era|Classical era|Romantic era|Early 1900s|1910s|Roaring 1920s|1930s swing era|1940s wartime radio|1950s rock and roll|Early 1960s girl-group era|Late 1960s psychedelic era|Early 1970s singer-songwriter era|Late 1970s disco era|Early 1980s synth era|Late 1980s club era|Early 1990s alternative era|Late 1990s dance era|Early 2000s indie era|Late 2000s electro era|2010s|2020s|Retro-futurist|Contemporary',
-Groove: 'Four-on-the-floor|Half-time backbeat|Double-time feel|Shuffle|Texas shuffle|Swing eighths|Swung sixteenths|Straight eighths|Straight sixteenths|Pocket groove|Laid-back backbeat|Driving backbeat|Breakbeat drums|Chopped drum breaks|Brush swing|Walking bass swing|Second-line beat|Train beat|Motorik pulse|D-beat|Blast beats|Galloping triplets|Tom-heavy pulse|March cadence|Waltz pulse|Triplet feel|Shuffle in 6/8|Samba batucada|Bossa nova pulse|Son clave|Rumba clave|Salsa tumbao|Dembow rhythm|Tresillo|Habanera rhythm|Reggae one drop|Steppers rhythm|Rockers groove|Skank offbeats|Amapiano log drum groove|Afrobeat polyrhythm|Soca rhythm|Dancehall bounce|UK garage two-step|Syncopated hi-hats|Trap hi-hat rolls|Stuttering kick|Sparse kick and snare|No drums|Handclap backbeat|Finger snaps|Ghost-note snare|Sidechained pulse|Rubato|Free time|Minimal drum machine|Jittery swing|Broken beat|Cross-stick backbeat|Heavy downbeats|Offbeat percussion|Syncopated bass|Shifting accents',
+'Big band': '1920s early jazz and hot dance big band|1935–1946 swing-era big band|1940s–1950s progressive and bebop big band|Post-bop modern large jazz ensemble|Sweet ballroom big band|Hot swing big band|Kansas City blues big band|Latin and Afro-Cuban big band|Rhythm section (piano, bass, drums, guitar)|Reed section (saxes and clarinets)|Brass section (trumpets and trombones)|Gentle swing ballad pulse|Sectional soli writing|Live hotel ballroom remote broadcast|Armed Forces Radio Service broadcast|Glenn Miller clarinet-led reed voicing|1940s radio studio orchestra|1940s radio-drama underscoring|Low restrained strings foundation|Distant muted trumpet ballad|Uneasy close harmonies opening to warm woodwinds|Modest tender brass swell|Little big band (9–12 players)|Standard big band (17–18 players)|Symphonic or studio orchestra (25+ players)|Collective improvisation|Brass and reeds call and response|Blues head arrangements|Featured horn soloists|Lush sweet-band vibrato|Forceful brass punches|Modal large-ensemble harmony|Concert-hall jazz orchestration|Clave-led horn arrangements|Five saxophones, four trumpets, four trombones|Strings and French horn extensions',
+Genre: 'Synthwave|Dream pop|Indie pop|Art pop|Bedroom pop|Jangle pop|Power pop|Electropop|Bubblegum pop|Chamber pop|Downtempo|Trip-hop|Boom bap|Jazz rap|Cloud rap|Trap|Drill|G-funk|Electro funk|P-Funk|Neo-soul|Quiet storm|Motown soul|Northern soul|Gospel soul|Chicago blues|Delta blues|Texas blues|Jump blues|Blues rock|Garage rock|Surf rock|Psychedelic rock|Glam rock|Progressive rock|Krautrock|Space rock|Post-rock|Math rock|Noise rock|Shoegaze|Grunge|Emo|Pop punk|Hardcore punk|Post-punk|New wave|Darkwave|Coldwave|Industrial rock|Industrial techno|Acid techno|Detroit techno|Minimal techno|Deep house|Chicago house|French house|UK garage|Future garage|Jungle|Liquid drum and bass|Neurofunk|Breakbeat|Dubstep|Ambient dub|Dub reggae|Roots reggae|Rocksteady|Ska|Dancehall|Afrobeats|Afrobeat|Amapiano|Highlife|Afro house|Gqom|Soukous|Bossa nova|Samba|Choro|MPB|Tropicália|Salsa dura|Son cubano|Bolero|Bachata|Merengue|Reggaeton|Dembow|Cumbia|Tango nuevo|Flamenco|Fado|Bluegrass|Western swing|Honky-tonk|Outlaw country|Alt-country|Americana|Appalachian folk|Celtic folk|Indie folk|Folk rock|Hard bop|Bebop|Cool jazz|Modal jazz|Spiritual jazz|Jazz fusion|Gypsy jazz|Big band|Radio studio orchestra|Stride piano|Ragtime|Chamber music|Minimalism|Neoclassical|Baroque pop|Orchestral score|Ambient|Drone|Dungeon synth|Chiptune|Vaporwave|Future funk|Nu disco|Speed metal|Doom metal|Symphonic metal|Progressive metal|Funk metal|Sludge metal',
+Era: 'Baroque era|Classical era|Romantic era|Early 1900s|1910s|Roaring 1920s|1930s swing era|1940s wartime radio|1940s live ballroom remote|1940s radio-drama era|1950s rock and roll|Early 1960s girl-group era|Late 1960s psychedelic era|Early 1970s singer-songwriter era|Late 1970s disco era|Early 1980s synth era|Late 1980s club era|Early 1990s alternative era|Late 1990s dance era|Early 2000s indie era|Late 2000s electro era|2010s|2020s|Retro-futurist|Contemporary',
+Groove: 'Four-on-the-floor|Half-time backbeat|Double-time feel|Shuffle|Texas shuffle|Swing eighths|Swung sixteenths|Straight eighths|Straight sixteenths|Pocket groove|Laid-back backbeat|Driving backbeat|Breakbeat drums|Chopped drum breaks|Brush swing|Gentle swing ballad|Slow measured pulse|Walking bass swing|Second-line beat|Train beat|Motorik pulse|D-beat|Blast beats|Galloping triplets|Tom-heavy pulse|March cadence|Waltz pulse|Triplet feel|Shuffle in 6/8|Samba batucada|Bossa nova pulse|Son clave|Rumba clave|Salsa tumbao|Dembow rhythm|Tresillo|Habanera rhythm|Reggae one drop|Steppers rhythm|Rockers groove|Skank offbeats|Amapiano log drum groove|Afrobeat polyrhythm|Soca rhythm|Dancehall bounce|UK garage two-step|Syncopated hi-hats|Trap hi-hat rolls|Stuttering kick|Sparse kick and snare|No drums|Handclap backbeat|Finger snaps|Ghost-note snare|Sidechained pulse|Rubato|Free time|Minimal drum machine|Jittery swing|Broken beat|Cross-stick backbeat|Heavy downbeats|Offbeat percussion|Syncopated bass|Shifting accents',
 Mood: 'Nocturnal|Sun-drenched|Dreamy|Brooding|Luminous|Restless|Serene|Playful|Intimate|Expansive|Hazy|Smoky|Gritty|Sleek|Raw|Heavenly|Otherworldly|Spare|Earnest|Lush|Austere|Whimsical|Resolute|Meditative|Hypnotic|Raucous|Tense|Triumphant|Reflective|Foreboding|Carefree|Tender|Soulful|Detached|Eerie|Reverent|Rowdy|Cinematic|Cozy|Suspenseful|Weightless|Urgent|Radiant|Still|Solemn|Warm|Icy|Subdued|Dreamlike|Patient|Frenetic',
 Emotion: 'Nostalgia|Bittersweet longing|Grief|Relief|Defiance|Wonder|Homesickness|Quiet joy|Euphoria|Hope|Heartbreak|Vulnerability|Uncertainty|Dread|Gratitude|Loyalty|Awe|Anticipation|Aching tenderness|Righteous anger|Regret|Renewal|Melancholy|Isolation|Contentment|Courage|Affection|Suspicion|Acceptance|Yearning|Swelling pride|Giddy excitement|Tender sorrow|Reconciliation|Compassion|Liberation|Disbelief|Trust|Devotion|Disorientation|Determination|Celebration',
 Instrument: 'Analog synth bass|Sub bass|Fretless bass|Upright bass|Picked electric bass|Slap bass|Steel-string guitar|Nylon-string guitar|Baritone guitar|Twelve-string guitar|Clean electric guitar|Fuzz guitar|Pedal steel|Lap steel|Dobro|Mandolin|Banjo|Fiddle|Cello|Viola|String quartet|Pizzicato strings|Tremolo strings|Muted trumpet|Flugelhorn|Tenor sax|Baritone sax|Alto sax|Bass clarinet|Oboe|Bassoon|French horn|Trombone section|Flute|Piccolo|Harp|Dulcimer|Prepared piano|Felt piano|Honky-tonk piano|Concert grand|Rhodes electric piano|Wurlitzer electric piano|Clavinet|Hammond organ|Pipe organ|Accordion|Melodica|Marimba|Vibraphone|Glockenspiel|Steelpan|Kalimba|Kora|Oud|Sitar|Tabla|Frame drum|Djembe|Conga|Bongos|Timbales|Shaker|Tambourine|Claves|Guiro|Cowbell|808 kick|909 drum kit|Brush kit|Acoustic drums|Modular synth|FM keys|Wavetable synth|Analog pads|String machine|Mellotron|Vocoder|Talk box|Hand percussion|Wordless choir|Fingerpicked guitar|Arpeggiated synth|Gated snare|Orchestral bass drum|Tubular bells',
-Production: 'Tape saturation|Vinyl crackle|Analog warmth|Cassette wobble|Spring reverb|Plate reverb|Room reverb|Cathedral reverb|Dry close mic|Slapback delay|Tape echo|Dub delay throws|Wide stereo pads|Narrow mono mix|Warm low mids|Airy top end|Dark high-cut mix|Punchy transients|Soft transients|Parallel drum compression|Overdriven preamps|Filtered intro|Reverse swells|Chorus guitar|Phased keys|Flanged drums|Granular textures|Sidechain pumping|Sub-heavy mix|Natural room ambience|Field recordings|Found percussion|Lo-fi sampling|Live band feel|Polished studio mix|Bedroom production|Raw live take|Dynamic mix|Layered vocal doubles|Minimal overdubs|Exposed vocal|Octave doubles|Pitch-shifted textures|Glitch edits|Sweeping filters|Distorted bass|Shimmer reverb|Saturated drums|Stereo ping-pong delay|Acoustic room tone',
+Production: 'Tape saturation|Vinyl crackle|Shellac crackle|Mono radio broadcast|Soft room tail|Vintage ribbon mic warmth|Analog warmth|Cassette wobble|Spring reverb|Plate reverb|Room reverb|Cathedral reverb|Dry close mic|Slapback delay|Tape echo|Dub delay throws|Wide stereo pads|Narrow mono mix|Warm low mids|Airy top end|Dark high-cut mix|Punchy transients|Soft transients|Parallel drum compression|Overdriven preamps|Filtered intro|Reverse swells|Chorus guitar|Phased keys|Flanged drums|Granular textures|Sidechain pumping|Sub-heavy mix|Natural room ambience|Field recordings|Found percussion|Lo-fi sampling|Live band feel|Polished studio mix|Bedroom production|Raw live take|Dynamic mix|Layered vocal doubles|Minimal overdubs|Exposed vocal|Octave doubles|Pitch-shifted textures|Glitch edits|Sweeping filters|Distorted bass|Shimmer reverb|Saturated drums|Stereo ping-pong delay|Acoustic room tone',
 Movement: 'Sparse intro|Long instrumental intro|Cold open|Verse–chorus form|Slow burn|Rising pre-chorus|Big chorus|Half-time bridge|Instrumental bridge|Guitar solo|Piano breakdown|Drumless breakdown|Gradual build|Sudden drop|Double chorus|Last chorus lift|Key change at the climax|Crescendo to silence|Fade-out|Hard stop|Circular ending|Call and response|Trading fours|Reprise|Through-composed|Strophic form|AABA form|Theme and variations|Open vamp|Sparse ending|Additive layering|Build and release|Tempo lift|Stop-time breaks|Short loopable ending'
 };
 for (const name of Object.keys(palette)) palette[name] = palette[name].split('|');
 const goals = {'': 'Choose a listener goal','turn tension into relief':'Release tension','make the listener feel understood':'Feel understood','build courage and resolve':'Build courage','stir bittersweet nostalgia':'Remember the past','invite the listener to dance':'Get people moving','create a sense of awe':'Feel awe','sustain suspense':'Keep listeners on edge','create focus and calm':'Focus or unwind','turn grief toward acceptance':'Find acceptance','build to collective joy':'Celebrate together','create intimacy and trust':'Feel close','turn loneliness into hope':'Find hope','leave a sense of unease':'Leave listeners unsettled'};
 const recipes = {
   '1920s hot dance band':['invite the listener to dance','high energy','instrumental, no vocals','1920s early jazz and hot dance big band','Little big band (9–12 players)','Collective improvisation','Featured horn soloists'],
-  'Swing ballroom':['invite the listener to dance','steady mid-energy','instrumental, no vocals','1935–1946 swing-era big band','Sweet ballroom big band','Standard big band (17–18 players)','Lush sweet-band vibrato'],
+  '1940s wartime remote broadcast':['invite the listener to dance','steady mid-energy','instrumental, no vocals','1935–1946 swing-era big band','1940s live ballroom remote','Rhythm section (piano, bass, drums, guitar)','Reed section (saxes and clarinets)','Brass section (trumpets and trombones)','Gentle swing ballad pulse','Sectional soli writing','Live hotel ballroom remote broadcast','Armed Forces Radio Service broadcast'],
+  '1940s radio-drama underscoring':['turn tension into relief','low energy','instrumental, no vocals','1940s radio studio orchestra','1940s radio-drama underscoring','1940s radio-drama era','Low restrained strings foundation','Slow measured pulse','Distant muted trumpet ballad','Uneasy close harmonies opening to warm woodwinds','Harp','Modest tender brass swell','Nocturnal','Intimate','Mono radio broadcast','Soft room tail','Shellac crackle','Relief','Bittersweet longing','Wonder'],
+  'Swing ballroom':['invite the listener to dance','steady mid-energy','instrumental, no vocals','1935–1946 swing-era big band','Sweet ballroom big band','Standard big band (17–18 players)','Rhythm section (piano, bass, drums, guitar)','Reed section (saxes and clarinets)','Brass section (trumpets and trombones)','Sectional soli writing','Lush sweet-band vibrato'],
   'Kansas City hot swing':['invite the listener to dance','high energy','instrumental, no vocals','Kansas City blues big band','Hot swing big band','Blues head arrangements','Walking bass swing','Brass and reeds call and response'],
   'Afro-Cuban big band':['invite the listener to dance','high energy','instrumental, no vocals','Latin and Afro-Cuban big band','Clave-led horn arrangements','Son clave','Conga','Timbales','Bongos'],
   'Progressive bebop orchestra':['create a sense of awe','high energy','instrumental, no vocals','1940s–1950s progressive and bebop big band','Featured horn soloists','Concert-hall jazz orchestration'],
@@ -1266,13 +1374,41 @@ function openHandoff(source,direction='',budget=currentBudget()) {
   $('lm-save').disabled=true;
   $('handoff-dialog').showModal();
 }
+function isLoopbackHost(hostname) {
+  return ['localhost','127.0.0.1','[::1]'].includes(hostname);
+}
 function localEndpoint(path) {
-  const url=new URL($('lm-url').value.trim());
-  if (!['http:','https:'].includes(url.protocol)||!['localhost','127.0.0.1','[::1]'].includes(url.hostname)||url.username||url.password||url.search||url.hash) {
-    throw new Error('Enter a loopback server URL such as http://127.0.0.1:1234.');
+  const raw=$('lm-url').value.trim();
+  if (!raw) throw new Error('Enter a loopback server URL or HTTPS CORS API base URL.');
+  const url=new URL(raw);
+  const loopback=isLoopbackHost(url.hostname);
+  if (url.username||url.password||url.search||url.hash) {
+    throw new Error('Remove embedded credentials, query strings, or hashes from the server URL.');
   }
-  if (!['','/','/v1','/v1/'].includes(url.pathname)) throw new Error('Use the server base URL or its /v1 path.');
-  return new URL('/v1/'+path,url.origin);
+  if (loopback) {
+    if (!['http:','https:'].includes(url.protocol)) throw new Error('Loopback URLs must use http:// or https://.');
+  } else if (url.protocol!=='https:') {
+    throw new Error('Remote CORS servers and APIs must use https:// (or use a loopback http://127.0.0.1 URL).');
+  }
+  const trimmedPath=url.pathname.replace(/\/+$/,'');
+  if (!trimmedPath) return new URL('/v1/'+path,url.origin);
+  return new URL(trimmedPath+'/'+path,url.origin);
+}
+function updateEndpointBadge() {
+  const badge=$('lm-target-badge');
+  if (!badge) return;
+  try {
+    const url=new URL($('lm-url').value.trim());
+    if (isLoopbackHost(url.hostname) && ['http:','https:'].includes(url.protocol)) {
+      badge.textContent='🔒 Local loopback ('+url.origin+') — 100% private on this device';
+    } else if (url.protocol==='https:') {
+      badge.textContent='🌐 HTTPS CORS API ('+url.hostname+') — uses your API key';
+    } else {
+      badge.textContent='⚠ Use http://127.0.0.1 (loopback) or https:// for remote CORS APIs';
+    }
+  } catch {
+    badge.textContent='⚠ Enter a valid loopback or HTTPS CORS server URL';
+  }
 }
 async function lmCall(send) {
   if (lmRequest) return;
@@ -1286,25 +1422,25 @@ async function lmCall(send) {
   lmRequest=controller;
   const timeout=setTimeout(()=>controller.abort(),120000);
   const headers={};
-  if ($('lm-token').value) headers.Authorization='Bearer '+$('lm-token').value;
+  if ($('lm-token').value.trim()) headers.Authorization='Bearer '+$('lm-token').value.trim();
   if (send) headers['Content-Type']='application/json';
   $('lm-list').disabled=true;
   $('lm-send').disabled=true;
-  status.textContent=send?'Waiting for the local model…':'Loading local models…';
+  status.textContent=send?'Waiting for endpoint response…':'Loading available models…';
   try {
     const response=await fetch(localEndpoint(send?'chat/completions':'models'),{
       method:send?'POST':'GET',headers,signal:controller.signal,redirect:'error',
       body:send?JSON.stringify({model,messages:[{role:'user',content:body}],stream:false}):undefined
     });
-    if (!response.ok) throw new Error('LM Studio returned HTTP '+response.status+'. Check server authentication and model availability.');
+    if (!response.ok) throw new Error('Server returned HTTP '+response.status+'. Check API key, CORS settings, and model ID.');
     const payload=await response.json();
     if (send) {
       const result=payload.choices?.[0]?.message?.content;
-      if (typeof result!=='string'||!result.trim()) throw new Error('The local model returned no prompt text.');
+      if (typeof result!=='string'||!result.trim()) throw new Error('The endpoint returned no prompt text.');
       $('lm-result').value=result;
       $('lm-copy').disabled=false;
       $('lm-save').disabled=false;
-      status.textContent='Local response received.';
+      status.textContent='Response received.';
     } else {
       const models=(payload.data||[]).map(item=>item.id).filter(id=>typeof id==='string'&&id);
       $('lm-models').replaceChildren(...models.map(id=>new Option(id,id)));
@@ -1312,7 +1448,7 @@ async function lmCall(send) {
       status.textContent=models.length?models.length+' model ID(s) available.':'No model IDs were returned.';
     }
   } catch (error) {
-    status.textContent=error.name==='AbortError'?'Local request stopped.':error instanceof TypeError?'Could not reach LM Studio. Check the local server, CORS, and browser permissions.':error.message;
+    status.textContent=error.name==='AbortError'?'Request stopped.':error instanceof TypeError?'Could not reach endpoint. Check that the server is running, CORS is enabled, and your URL is correct.':error.message;
   } finally {
     clearTimeout(timeout);
     lmRequest=null;
@@ -1347,13 +1483,522 @@ $('handoff-copy').addEventListener('click',()=>copy($('handoff-text').value,$('h
 document.querySelectorAll('[data-handoff]').forEach(link=>link.addEventListener('click',()=>{
   if ($('handoff-text').value.trim()) copy($('handoff-text').value,$('handoff-text'),$('handoff-status'));
 }));
+$('lm-url').addEventListener('input',updateEndpointBadge);
+$('lm-preset-lmstudio').addEventListener('click',()=>{
+  $('lm-url').value='http://127.0.0.1:1234';
+  $('lm-profile-name').value='LM Studio Local';
+  updateEndpointBadge();
+  $('handoff-status').textContent='Switched to LM Studio (http://127.0.0.1:1234). Click Load models to list loaded models.';
+});
+$('lm-preset-ollama').addEventListener('click',()=>{
+  $('lm-url').value='http://127.0.0.1:11434';
+  if (!$('lm-model').value) $('lm-model').value='gemma3:1b';
+  $('lm-profile-name').value='Ollama Local';
+  updateEndpointBadge();
+  $('handoff-status').textContent='Switched to Ollama (http://127.0.0.1:11434). Make sure OLLAMA_ORIGINS=* is set, then click Load models.';
+});
+$('lm-preset-gemini').addEventListener('click',()=>{
+  $('lm-url').value='https://generativelanguage.googleapis.com/v1beta/openai';
+  if (!$('lm-model').value || $('lm-model').value==='gemma3:1b') $('lm-model').value='gemini-2.5-flash';
+  $('lm-profile-name').value='Google Gemini API';
+  updateEndpointBadge();
+  $('handoff-status').textContent='Switched to Google Gemini OpenAI-compatible CORS endpoint. Paste your Gemini API key below.';
+});
+$('lm-preset-custom').addEventListener('click',()=>{
+  $('lm-url').focus();
+  $('lm-url').select();
+  $('lm-profile-name').value='Custom CORS Server';
+  $('handoff-status').textContent='Enter any loopback http:// or remote https:// OpenAI-compatible CORS base URL.';
+});
+
+/* Local Key & Connection Manager (localStorage + local .json export/import) */
+const localKeysStoreKey='creative-prompt-studio-local-keys-v1';
+let savedKeyProfiles={};
+function readLocalKeyStore() {
+  try {
+    const raw=JSON.parse(localStorage.getItem(localKeysStoreKey)||'{}');
+    if (raw && typeof raw==='object' && raw.profiles && typeof raw.profiles==='object') {
+      savedKeyProfiles=raw.profiles;
+      return raw.lastActive||'';
+    }
+  } catch {}
+  savedKeyProfiles={};
+  return '';
+}
+function writeLocalKeyStore(lastActive='') {
+  try {
+    localStorage.setItem(localKeysStoreKey,JSON.stringify({version:1,lastActive,profiles:savedKeyProfiles}));
+    return true;
+  } catch {
+    return false;
+  }
+}
+function renderProfileSelect(selectedName='') {
+  const names=Object.keys(savedKeyProfiles);
+  const select=$('lm-profile-select');
+  select.replaceChildren();
+  if (!names.length) {
+    select.add(new Option('No saved profiles yet',''));
+    return;
+  }
+  for (const name of names) select.add(new Option(name,name));
+  if (selectedName && Object.hasOwn(savedKeyProfiles,selectedName)) select.value=selectedName;
+}
+function applyProfile(name, quiet=false) {
+  const prof=savedKeyProfiles[name];
+  if (!prof) return false;
+  $('lm-url').value=prof.url||'http://127.0.0.1:1234';
+  $('lm-model').value=prof.model||'';
+  $('lm-token').value=prof.token||'';
+  $('lm-profile-name').value=name;
+  $('lm-profile-select').value=name;
+  updateEndpointBadge();
+  if (!quiet) $('lm-key-status').textContent='Loaded local profile "'+name+'".';
+  return true;
+}
+$('lm-profile-save').addEventListener('click',()=>{
+  const name=clean($('lm-profile-name').value) || 'Default Profile';
+  const url=$('lm-url').value.trim();
+  if (!url) {$('lm-key-status').textContent='Enter a server or API URL before saving.';return;}
+  savedKeyProfiles[name]={url,model:$('lm-model').value.trim(),token:$('lm-token').value.trim()};
+  const ok=writeLocalKeyStore(name);
+  renderProfileSelect(name);
+  $('lm-key-status').textContent=ok?'Saved profile "'+name+'" locally in this browser.':'Saved in memory for this session (browser storage is restricted). Use Export .json to save to disk.';
+});
+$('lm-profile-load').addEventListener('click',()=>{
+  const name=$('lm-profile-select').value;
+  if (!name || !applyProfile(name)) $('lm-key-status').textContent='Select a saved profile to load.';
+  else writeLocalKeyStore(name);
+});
+$('lm-profile-select').addEventListener('change',()=>{
+  const name=$('lm-profile-select').value;
+  if (name) {applyProfile(name);writeLocalKeyStore(name);}
+});
+$('lm-profile-delete').addEventListener('click',()=>{
+  const name=$('lm-profile-select').value;
+  if (!name || !Object.hasOwn(savedKeyProfiles,name)) {$('lm-key-status').textContent='No saved profile selected.';return;}
+  delete savedKeyProfiles[name];
+  const remaining=Object.keys(savedKeyProfiles);
+  writeLocalKeyStore(remaining[0]||'');
+  renderProfileSelect(remaining[0]||'');
+  $('lm-key-status').textContent='Deleted local profile "'+name+'".';
+});
+$('lm-profile-clear').addEventListener('click',()=>{
+  savedKeyProfiles={};
+  try {localStorage.removeItem(localKeysStoreKey);} catch {}
+  $('lm-token').value='';
+  $('lm-profile-name').value='';
+  renderProfileSelect('');
+  $('lm-key-status').textContent='Cleared all locally saved keys and profiles.';
+});
+$('lm-profile-export').addEventListener('click',()=>{
+  const currentName=clean($('lm-profile-name').value);
+  const exportProfiles={...savedKeyProfiles};
+  if (currentName && $('lm-url').value.trim()) {
+    exportProfiles[currentName]={url:$('lm-url').value.trim(),model:$('lm-model').value.trim(),token:$('lm-token').value.trim()};
+  }
+  if (!Object.keys(exportProfiles).length) {
+    $('lm-key-status').textContent='Save a profile or enter a profile name and URL before exporting.';
+    return;
+  }
+  const payload=JSON.stringify({version:1,note:'Creative Prompt Studio local key profiles — keep private',profiles:exportProfiles},null,2);
+  saveText(payload,'creative-prompt-studio-keys.json',$('lm-key-status'));
+});
+$('lm-profile-import').addEventListener('click',()=>$('lm-profile-file').click());
+$('lm-profile-file').addEventListener('change',async event=>{
+  const file=event.target.files?.[0];
+  event.target.value='';
+  if (!file) return;
+  try {
+    const text=await file.text();
+    const parsed=JSON.parse(text);
+    const incoming=parsed?.profiles && typeof parsed.profiles==='object' ? parsed.profiles : null;
+    if (!incoming) throw new Error('Invalid key profile JSON.');
+    let count=0;
+    for (const [name,prof] of Object.entries(incoming)) {
+      if (prof && typeof prof==='object' && typeof prof.url==='string') {
+        savedKeyProfiles[name]={url:prof.url,model:String(prof.model||''),token:String(prof.token||'')};
+        count++;
+      }
+    }
+    if (!count) throw new Error('No valid profiles found in file.');
+    const first=Object.keys(incoming)[0];
+    writeLocalKeyStore(first);
+    renderProfileSelect(first);
+    applyProfile(first,true);
+    $('lm-key-status').textContent='Imported '+count+' local profile(s) from '+file.name+' and loaded "'+first+'".';
+  } catch (err) {
+    $('lm-key-status').textContent='Could not import file: '+err.message;
+  }
+});
+
+const initialSavedProfile=readLocalKeyStore();
+renderProfileSelect(initialSavedProfile);
+if (initialSavedProfile) applyProfile(initialSavedProfile,true);
+updateEndpointBadge();
+
 $('lm-list').addEventListener('click',()=>lmCall(false));
 $('lm-send').addEventListener('click',()=>lmCall(true));
 $('lm-copy').addEventListener('click',()=>copy($('lm-result').value,$('lm-result'),$('handoff-status')));
-$('lm-save').addEventListener('click',()=>saveText($('lm-result').value,workspace+'-lm-studio.txt',$('handoff-status')));
+$('lm-save').addEventListener('click',()=>saveText($('lm-result').value,workspace+'-ai-response.txt',$('handoff-status')));
 $('handoff-dialog').addEventListener('close',()=>{
   lmRequest?.abort();
-  $('lm-token').value='';
+});
+
+/* Reverse-engineer prompt & era characterization engine (100% local) */
+const revFields=['era','genre','theme','voice','groove','tech','mood','instruments','production','exclude'];
+const revSamplePrompt='1940s big band wartime radio ballad, low restrained strings as the foundation, soft piano voicings and a slow measured pulse, distant muted trumpet, uneasy close harmonies that gradually open into warmer woodwinds, gentle harp and only a modest tender brass swell, energy kept deliberately low the whole time, intimate nocturnal broadcast mood, soft room tail, mono radio with shellac crackle, remembered homecoming feeling, relieved, wistful, quietly wondrous, instrumental, no vocals';
+
+function clearReverse(keepSource=false) {
+  if (!keepSource) $('rev-source').value='';
+  for (const f of revFields) $('rev-'+f).value='';
+  $('rev-output').value='';
+  $('rev-copy').disabled=true;
+  $('rev-diagnosis').hidden=true;
+  $('rev-drift').hidden=true;
+  $('rev-steer-row').hidden=true;
+  $('rev-status').textContent='';
+}
+function openReverse(prefill='') {
+  clearReverse(false);
+  if (prefill.trim()) {
+    $('rev-source').value=prefill.trim();
+    runLocalReverseAnalysis();
+  }
+  $('reverse-dialog').showModal();
+}
+function dedupeList(items) {
+  const map=new Map();
+  for (const raw of items) {
+    const item=clean(String(raw||''));
+    if (!item) continue;
+    const key=item.toLowerCase();
+    if (!map.has(key)) map.set(key,item);
+  }
+  return [...map.values()];
+}
+function analyzePromptLocally(rawText) {
+  const text=clean(rawText);
+  const lower=text.toLowerCase();
+  const segments=rawText.split(/[\n;|]+|,\s*/).map(s=>clean(s)).filter(Boolean);
+
+  const eraItems=[], genreItems=[], themeItems=[], voiceItems=[], grooveItems=[], techItems=[], moodItems=[], instItems=[], prodItems=[], exclItems=[], matchedPalette=[];
+
+  // 1. Match exact studio palette items first
+  for (const item of all) {
+    const n=item.name.toLowerCase();
+    if (n.length>=3 && lower.includes(n)) {
+      matchedPalette.push(item.name);
+      if (item.group==='Era') eraItems.push(item.name);
+      else if (item.group==='Genre'||item.group==='Big band') genreItems.push(item.name);
+      else if (item.group==='Groove') grooveItems.push(item.name);
+      else if (item.group==='Mood'||item.group==='Emotion') moodItems.push(item.name);
+      else if (item.group==='Instrument') instItems.push(item.name);
+      else if (item.group==='Production') prodItems.push(item.name);
+    }
+  }
+
+  // 2. Technical specs (BPM, meter, key)
+  const bpmMatch=text.match(/\b(\d{2,3})\s*bpm\b/i);
+  if (bpmMatch) techItems.push(bpmMatch[1]+' BPM');
+  const meterMatch=text.match(/\b(4\/4|3\/4|6\/8|12\/8|5\/4|7\/8|9\/8|11\/8)\b/);
+  if (meterMatch) techItems.push(meterMatch[1]+' meter');
+  const keyMatch=text.match(/\b([A-G](?:#|b)?\s+(?:major|minor|dorian|mixolydian|lydian|phrygian|aeolian|ionian))\b/i);
+  if (keyMatch) techItems.push(keyMatch[1]);
+
+  // 3. Classify each segment into semantic buckets
+  for (const seg of segments) {
+    const s=seg.toLowerCase();
+    if (/^(?:avoid|exclude|without)\b/i.test(seg) || (/^no\s+/i.test(seg) && !/^no\s+vocals?\b/i.test(seg) && !/^no\s+drums?\b/i.test(seg))) {
+      exclItems.push(seg.replace(/^(?:avoid|exclude|without|no)\s*:?\s*/i,''));
+      continue;
+    }
+    if (/\b(instrumental|no vocals?|lead vocal|vocal|choir|spoken[\s-]word|harmonies? vocal|singer|crooner|baritone vocal|soprano)\b/i.test(s)) {
+      voiceItems.push(seg);
+    }
+    if (/\b(19\d0s|20\d0s|wartime|swing era|baroque|classical era|romantic era|roaring 20s|golden age|mid-century|retro|vintage|radio-drama|radio studio|afrs|armed forces radio|ballroom remote)\b/i.test(s)) {
+      eraItems.push(seg);
+    }
+    if (/\b(big band|studio orchestra|orchestra|jazz|swing|bebop|bossa|blues|folk|rock|synthwave|ambient|neo-soul|pop|house|techno|metal|country|chamber|underscoring|ballad|score)\b/i.test(s)) {
+      genreItems.push(seg);
+    }
+    if (/\b(pulse|tempo|swing|groove|shuffle|beat|backbeat|energy|low energy|mid-energy|high energy|rising energy|rubato|free time|measured|dance-oriented|ballroom tempo|walking bass|rhythm)\b/i.test(s)) {
+      grooveItems.push(seg);
+    }
+    if (/\b(string|strings|piano|trumpet|muted trumpet|trombone|sax|saxophone|clarinet|reed|reeds|woodwind|woodwinds|brass|harp|guitar|bass|drums|rhythm section|cello|viola|violin|horn|french horn|flute|oboe|organ|synth|vibraphone|percussion|conga|timbales)\b/i.test(s)) {
+      instItems.push(seg);
+    }
+    if (/\b(harmony|harmonies|voicing|voicings|chord|mood|nocturnal|intimate|wistful|relieved|relief|wondrous|wonder|uneasy|warm|tender|melancholy|nostalg|bittersweet|foreboding|serene|somber|dark|lush|cozy|tense|quietly|homesick|longing|awe|hopeful)\b/i.test(s)) {
+      moodItems.push(seg);
+    }
+    if (/\b(mono|stereo|radio|broadcast|shellac|vinyl|crackle|room tail|reverb|tape|analog|ribbon mic|lo-fi|saturation|delay|echo|close mic|ambience|mix|recording|remote broadcast)\b/i.test(s)) {
+      prodItems.push(seg);
+    }
+    if (/\b(theme:|about |homecoming|remembered|story|drive home|letter|memory|journey|after years|feeling)\b/i.test(s)) {
+      themeItems.push(seg.replace(/^theme:\s*/i,''));
+    }
+  }
+
+  // 4. Era & Ensemble Characterization scoring
+  const classicBigBandSignals=[
+    ['rhythm section', /\brhythm section\b|piano.*bass.*drums|walking bass|guitar.*drums/i],
+    ['reed section (saxes/clarinets)', /\b(sax|saxes|saxophone|reed section|reeds|clarinet)\b/i],
+    ['brass section (trumpets/trombones)', /\b(trumpet|trumpets|trombone|trombones|brass section|brass punches|horn section)\b/i],
+    ['swing / dance pulse', /\b(swing|swung|brush swing|dance-oriented|ballroom|jump|two-beat|jitterbug)\b/i],
+    ['sectional writing / soli', /\b(sectional|soli|call and response|head arrangement|big band)\b/i],
+    ['remote / AFRS broadcast', /\b(remote broadcast|hotel|ballroom|military base|armed forces radio|afrs|glenn miller|harry james|tommy dorsey|benny goodman|count basie)\b/i]
+  ];
+  const radioDramaSignals=[
+    ['low restrained strings', /\b(low.*strings?|restrained strings?|strings?.*foundation|string bed|soft strings?)\b/i],
+    ['soft piano / slow measured pulse', /\b(soft piano|piano voicings?|slow.*pulse|measured pulse|deliberately slow)\b/i],
+    ['uneasy harmonies → warm woodwinds', /\b(uneasy.*harmon|close harmon|woodwind|warmer woodwinds?)\b/i],
+    ['gentle harp / modest brass swell', /\b(harp|modest.*brass|tender brass|brass swell)\b/i],
+    ['deliberately low energy', /\b(low energy|deliberately low|kept.*low|restrained|subdued)\b/i],
+    ['nocturnal mono radio + shellac', /\b(nocturnal|radio-drama|studio orchestra|underscoring|soft room tail|mono radio|shellac)\b/i]
+  ];
+  const bbHits=classicBigBandSignals.filter(([,re])=>re.test(lower)).map(([label])=>label);
+  const rdHits=radioDramaSignals.filter(([,re])=>re.test(lower)).map(([label])=>label);
+  const mentionsBigBand=/\bbig[\s-]band\b/i.test(lower);
+  const mentions1940s=/\b(1940s|40s|wartime|wwii|world war|shellac|afrs|glenn miller|harry james|tommy dorsey|benny goodman|radio-drama)\b/i.test(lower);
+  const hasMutedTrumpet=/\bmuted trumpet\b/i.test(lower);
+
+  let detectedEra='Contemporary / Unspecified Era';
+  let detectedEnsemble='General Ensemble';
+  let notes='';
+  let drift='';
+  let show1940sSteer=false;
+
+  if (mentions1940s || mentionsBigBand || rdHits.length>=2 || bbHits.length>=2) {
+    show1940sSteer=true;
+    if (rdHits.length>=2 && rdHits.length >= bbHits.length) {
+      detectedEra='1940s Nocturnal Radio / Wartime Broadcast Era';
+      detectedEnsemble='1940s Radio Studio Orchestra / Radio-Drama Underscoring';
+      notes='Anchored by restrained strings, soft piano/woodwinds/harp, slow measured pulse, and deliberately low energy in an intimate mono radio room.'+(hasMutedTrumpet?' Distant muted trumpet overlaps with big-band ballads, but the overall texture is radio-drama underscoring.':'');
+      if (mentionsBigBand) {
+        drift='Era & ensemble drift detected: your prompt mentions "big band", but classic 1940s big band (Glenn Miller, Harry James, Tommy Dorsey, Benny Goodman) is built on a rhythm section (piano, bass, drums, guitar), reeds (saxes + clarinets), brass (trumpets + trombones), and a gentle swing pulse even on ballads. Your cues currently point to 1940s Radio Studio Orchestra / Radio-Drama Underscoring.';
+      }
+    } else if (bbHits.length>=2 || mentionsBigBand) {
+      detectedEra='1935–1946 Swing & Wartime Big Band Era';
+      detectedEnsemble='Classic 1940s Big Band (Remote Ballroom / AFRS)';
+      notes='Built around big-band sectional writing (rhythm, reeds, brass) with a swing/dance pulse and live ballroom or Armed Forces Radio Service broadcast presence.';
+      if (rdHits.length>=1) {
+        drift='Hybrid cues noticed: you also have '+rdHits.join(', ')+' — which leans toward 1940s radio-drama underscoring. Use the steering buttons below if you want to lock purely into one lane.';
+      }
+    }
+  } else if (/\b(1920s|roaring 20s|hot dance|ragtime|charleston)\b/i.test(lower)) {
+    detectedEra='1920s Early Jazz & Hot Dance Era'; detectedEnsemble='Early Jazz / Hot Dance Band';
+    notes='Syncopated dance rhythms, collective improvisation, and acoustic 1920s ensemble framing.';
+  } else if (/\b(1930s|swing era|kansas city)\b/i.test(lower)) {
+    detectedEra='1930s Swing Era'; detectedEnsemble='Swing Big Band';
+    notes='Walking 4/4 swing pulse, blues head arrangements, and brass/reed call and response.';
+  } else if (/\b(1950s|bebop|progressive|cool jazz|rock and roll)\b/i.test(lower)) {
+    detectedEra='1950s Mid-Century / Bebop Era'; detectedEnsemble='Mid-Century Jazz or Rock Ensemble';
+    notes='Concert-listening jazz harmony, mid-century studio clarity, or early rock-and-roll rhythm.';
+  } else if (/\b(1960s|motown|psychedelic|girl-group|post-bop)\b/i.test(lower)) {
+    detectedEra='1960s Analog Era'; detectedEnsemble='1960s Studio / Soul / Jazz Group';
+    notes='Warm tape saturation, room reverb, and 1960s sectional or rhythm-section arrangements.';
+  } else if (/\b(1970s|disco|funk|singer-songwriter|rhodes)\b/i.test(lower)) {
+    detectedEra='1970s Analog Studio Era'; detectedEnsemble='1970s Band / Studio Rhythm Section';
+    notes='Dry close-miked drums, analog warmth, electric piano, and pocket grooves.';
+  } else if (/\b(1980s|synthwave|new wave|gated snare|808|fm keys)\b/i.test(lower)) {
+    detectedEra='1980s Synth & Studio Era'; detectedEnsemble='1980s Electronic / Pop-Rock Setup';
+    notes='Hardware synthesizers, gated reverb, and crisp 1980s drum-machine or studio-rock production.';
+  } else if (/\b(baroque|classical|romantic|chamber|symphon)\b/i.test(lower)) {
+    detectedEra='Classical / Orchestral Tradition'; detectedEnsemble='Chamber or Symphonic Orchestra';
+    notes='Acoustic orchestral scoring with classical phrasing and concert-hall space.';
+  } else {
+    notes='No explicit historical decade detected yet. Add an era tag (e.g., 1940s wartime radio, 1935–1946 swing era, 1970s analog) to anchor the production and arrangement.';
+  }
+
+  return {
+    era: dedupeList(eraItems).join(', ') || detectedEra,
+    genre: dedupeList(genreItems).join(', ') || detectedEnsemble,
+    theme: dedupeList(themeItems).join(', '),
+    voice: dedupeList(voiceItems).join(', '),
+    groove: dedupeList(grooveItems).join(', '),
+    tech: dedupeList(techItems).join(', '),
+    mood: dedupeList(moodItems).join(', '),
+    instruments: dedupeList(instItems).join(', '),
+    production: dedupeList(prodItems).join(', '),
+    exclude: dedupeList(exclItems).join(', '),
+    detectedEra, detectedEnsemble, notes, drift, show1940sSteer,
+    badges: dedupeList([detectedEra, detectedEnsemble, ...bbHits.map(x=>'Big band: '+x), ...rdHits.map(x=>'Radio drama: '+x)]),
+    matchedPalette: dedupeList(matchedPalette)
+  };
+}
+
+function renderReverseAnalysis(info) {
+  for (const f of revFields) $('rev-'+f).value=info[f]||'';
+  $('rev-era-heading').textContent=info.detectedEra+' · '+info.detectedEnsemble;
+  $('rev-badges').replaceChildren(...(info.badges||[]).map(text=>{
+    const span=document.createElement('span');span.className='era-badge';span.textContent=text;return span;
+  }));
+  $('rev-notes').textContent=info.notes||'';
+  $('rev-drift').hidden=!info.drift;
+  $('rev-drift').textContent=info.drift||'';
+  $('rev-steer-row').hidden=!info.show1940sSteer;
+  $('rev-diagnosis').hidden=false;
+  rebuildFromReverseParts();
+}
+
+function runLocalReverseAnalysis() {
+  const source=$('rev-source').value.trim();
+  if (!source) {
+    $('rev-status').textContent='Paste a prompt first, or click "Try 1940s sample".';
+    return;
+  }
+  const info=analyzePromptLocally(source);
+  renderReverseAnalysis(info);
+  $('rev-status').textContent='Instant local era & part analysis complete. Edit any field below, then rebuild or load into Music Studio.';
+}
+
+function rebuildFromReverseParts() {
+  const parts=[
+    clean($('rev-era').value),
+    clean($('rev-genre').value),
+    clean($('rev-voice').value),
+    clean($('rev-theme').value) ? 'Theme: '+clean($('rev-theme').value) : '',
+    clean($('rev-groove').value),
+    clean($('rev-tech').value),
+    clean($('rev-instruments').value),
+    clean($('rev-mood').value),
+    clean($('rev-production').value)
+  ].filter(Boolean);
+  const excl=formatExclusions($('rev-exclude').value);
+  if (excl) parts.push('Avoid: '+excl);
+  const budget=currentBudget();
+  const clauses=parts.map((p,i)=>clause(p, 150 - i*5));
+  const built=fit(clauses, budget, ', ');
+  $('rev-output').value=built.text;
+  $('rev-copy').disabled=!built.text;
+  if (built.dropped.length) {
+    $('rev-status').textContent='Rebuilt within '+budget+' chars. Trimmed to fit: '+built.dropped.join(' · ');
+  }
+}
+
+async function runAiReverseAnalysis() {
+  const source=$('rev-source').value.trim();
+  if (!source) {
+    $('rev-status').textContent='Paste a prompt first.';
+    return;
+  }
+  const model=$('lm-model').value.trim();
+  if (!model) {
+    $('rev-status').textContent='No local model selected yet. Open "AI handoff" → "Send to local AI" to pick LM Studio or Ollama and load a model (e.g., gemma3:1b).';
+    return;
+  }
+  const status=$('rev-status');
+  const btn=$('rev-ai-analyze');
+  btn.disabled=true;
+  status.textContent='Analyzing era & parts with local model ('+model+')…';
+  const prompt='Analyze this music prompt for historical era and ensemble characterization (for example, distinguish Classic 1940s Big Band with rhythm/reeds/brass/swing from 1940s Radio Studio Orchestra / Radio-Drama Underscoring with restrained strings/harp/low energy). Return ONLY valid JSON with these string keys: era, genre, theme, voice, groove, tech, mood, instruments, production, exclude, detectedEra, detectedEnsemble, notes, drift.\n\nPrompt:\n'+source;
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),120000);
+  try {
+    const headers={'Content-Type':'application/json'};
+    if ($('lm-token').value) headers.Authorization='Bearer '+$('lm-token').value;
+    const res=await fetch(localEndpoint('chat/completions'),{
+      method:'POST',headers,signal:controller.signal,redirect:'error',
+      body:JSON.stringify({model,messages:[{role:'user',content:prompt}],temperature:0.2,stream:false})
+    });
+    if (!res.ok) throw new Error('Local server returned HTTP '+res.status+'.');
+    const data=await res.json();
+    const content=data.choices?.[0]?.message?.content||'';
+    const jsonMatch=content.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) throw new Error('Local model did not return JSON. Falling back to instant local analysis.');
+    const parsed=JSON.parse(jsonMatch[0]);
+    const local=analyzePromptLocally(source);
+    renderReverseAnalysis({
+      ...local,
+      ...Object.fromEntries(Object.entries(parsed).filter(([,v])=>typeof v==='string'&&v.trim())),
+      badges: dedupeList([parsed.detectedEra||local.detectedEra, parsed.detectedEnsemble||local.detectedEnsemble, 'Local AI: '+model])
+    });
+    status.textContent='Local model analysis complete ('+model+'). Edit any part below and rebuild or load into Studio.';
+  } catch (err) {
+    runLocalReverseAnalysis();
+    status.textContent='Local model unavailable ('+(err.name==='AbortError'?'timeout':err.message)+'). Showing instant local analysis instead.';
+  } finally {
+    clearTimeout(timeout);
+    btn.disabled=false;
+  }
+}
+
+$('open-reverse').addEventListener('click',()=>openReverse(''));
+$('reverse-output').addEventListener('click',()=>openReverse($('output').value));
+$('rev-sample').addEventListener('click',()=>{
+  $('rev-source').value=revSamplePrompt;
+  runLocalReverseAnalysis();
+});
+$('rev-analyze').addEventListener('click',runLocalReverseAnalysis);
+$('rev-ai-analyze').addEventListener('click',runAiReverseAnalysis);
+$('rev-steer-bigband').addEventListener('click',()=>{
+  $('rev-era').value='1935–1946 swing-era big band, 1940s live ballroom remote';
+  $('rev-genre').value='Classic 1940s big band, Sweet ballroom big band, Standard big band (17–18 players)';
+  $('rev-groove').value='Gentle swing ballad pulse, steady mid-energy, dance-oriented ballroom swing';
+  $('rev-instruments').value='Rhythm section (piano, bass, drums, guitar), Reed section (saxes and clarinets), Brass section (trumpets and trombones), Sectional soli writing, Distant muted trumpet ballad';
+  $('rev-production').value='Live hotel ballroom remote broadcast, Armed Forces Radio Service broadcast, Mono radio broadcast, Vintage ribbon mic warmth';
+  $('rev-exclude').value=dedupeList([formatExclusions($('rev-exclude').value),'symphonic strings','harp','modern synths']).join(', ');
+  $('rev-drift').hidden=true;
+  $('rev-era-heading').textContent='1935–1946 Swing & Wartime Big Band Era · Classic 1940s Big Band';
+  $('rev-notes').textContent='Shifted to authentic Classic 1940s Big Band (Glenn Miller / Harry James / Tommy Dorsey / Benny Goodman): rhythm + reeds + brass, gentle swing pulse, sectional writing, and live remote broadcast energy.';
+  rebuildFromReverseParts();
+  $('rev-status').textContent='Shifted parts toward Classic 1940s Big Band. Review, tweak, or load into Music Studio.';
+});
+$('rev-steer-radio').addEventListener('click',()=>{
+  $('rev-era').value='1940s radio-drama era, 1940s wartime radio';
+  $('rev-genre').value='1940s radio studio orchestra, 1940s radio-drama underscoring';
+  $('rev-groove').value='Slow measured pulse, low energy kept deliberately restrained throughout';
+  $('rev-instruments').value='Low restrained strings foundation, Soft piano voicings, Distant muted trumpet ballad, Uneasy close harmonies opening to warm woodwinds, Gentle harp, Modest tender brass swell';
+  $('rev-production').value='Intimate nocturnal broadcast, Soft room tail, Mono radio broadcast, Shellac crackle';
+  $('rev-exclude').value=dedupeList([formatExclusions($('rev-exclude').value),'big band swing drums','loud brass punches','modern synths']).join(', ');
+  $('rev-drift').hidden=true;
+  $('rev-era-heading').textContent='1940s Nocturnal Radio Era · 1940s Radio Studio Orchestra / Radio-Drama Underscoring';
+  $('rev-notes').textContent='Aligned cleanly to 1940s Radio Studio Orchestra / Radio-Drama Underscoring without conflicting big-band swing tags.';
+  rebuildFromReverseParts();
+  $('rev-status').textContent='Aligned parts to 1940s Radio-Drama Underscoring. Review, tweak, or load into Music Studio.';
+});
+$('rev-rebuild').addEventListener('click',()=>{
+  rebuildFromReverseParts();
+  $('rev-status').textContent='Prompt rebuilt from your edited parts.';
+});
+$('rev-copy').addEventListener('click',()=>copy($('rev-output').value,$('rev-output'),$('rev-status')));
+$('rev-load-studio').addEventListener('click',()=>{
+  setWorkspace('music');
+  const combined=revFields.map(f=>$('rev-'+f).value).join(', ');
+  const combinedLower=combined.toLowerCase();
+  if ($('rev-theme').value.trim()) $('idea').value=clean($('rev-theme').value);
+  if (/instrumental|no vocal/i.test($('rev-voice').value)) $('voice').value='instrumental, no vocals';
+  else if (/intimate.*vocal/i.test($('rev-voice').value)) $('voice').value='intimate lead vocal';
+  else if (/powerful.*vocal/i.test($('rev-voice').value)) $('voice').value='powerful lead vocal';
+  else if (/choir/i.test($('rev-voice').value)) $('voice').value='call-and-response choir';
+
+  const g=$('rev-groove').value.toLowerCase();
+  if (/low energy|deliberately low|calm|restrained/.test(g)) $('energy').value='low energy';
+  else if (/high energy|energetic|driving/.test(g)) $('energy').value='high energy';
+  else if (/rising|build/.test(g)) $('energy').value='rising energy';
+  else if (/steady|mid-energy|gentle swing/.test(g)) $('energy').value='steady mid-energy';
+
+  const tech=$('rev-tech').value;
+  const bpmM=tech.match(/\b(\d{2,3})\s*bpm\b/i);
+  if (bpmM) $('bpm').value=bpmM[1];
+  const meterM=tech.match(/\b(4\/4|3\/4|6\/8|12\/8|5\/4|7\/8|9\/8|11\/8)\b/);
+  if (meterM) $('meter').value=meterM[1];
+  const keyM=tech.match(/\b([A-G](?:#|b)?\s+(?:major|minor|dorian|mixolydian|lydian|phrygian|aeolian|ionian))\b/i);
+  if (keyM) $('key').value=keyM[1];
+
+  if ($('rev-mood').value.trim()) $('harmony').value=clean($('rev-mood').value).slice(0,100);
+  if ($('rev-instruments').value.trim()) $('arrangement').value=clean($('rev-instruments').value).slice(0,180);
+  if ($('rev-exclude').value.trim()) $('exclude').value=formatExclusions($('rev-exclude').value);
+
+  selected.clear();
+  for (const item of all) {
+    if (item.name.length>=3 && combinedLower.includes(item.name.toLowerCase())) {
+      selected.set(item.name,false);
+    }
+  }
+  renderPalette();renderSelections();update();
+  $('reverse-dialog').close();
+  $('status').textContent='Loaded '+selected.size+' matched palette cue(s) and edited parts into Music Studio.';
 });
 document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>$(button.dataset.close).close()));
 document.querySelectorAll('dialog').forEach(dlg=>dlg.addEventListener('click',event=>{if (event.target===dlg) dlg.close();}));
@@ -1382,11 +2027,15 @@ $('reset-confirm').addEventListener('click',()=>{
   $('variant-budget').value=1000;
   clearVariant();
   clearHandoff();
+  clearReverse(false);
   $('notion-card').value='';
   $('notion-status').textContent='';
-  for (const key of ['music-prompt-studio-v1','creative-prompt-studio-art','creative-prompt-studio-cinema','creative-prompt-studio-workspace']) {
+  for (const key of ['music-prompt-studio-v1','creative-prompt-studio-art','creative-prompt-studio-cinema','creative-prompt-studio-workspace',localKeysStoreKey]) {
     try {localStorage.removeItem(key);} catch {}
   }
+  savedKeyProfiles={};
+  renderProfileSelect('');
+  updateEndpointBadge();
   $('reset-status').textContent='All workspaces reset.';
 });
 </script>

@@ -23,9 +23,20 @@ Enter exclusions separated by commas, semicolons, or new lines:
 
 Use **Separate negative prompt** to paste into a generator's exclusion box (such as Suno's *Exclude Styles*), or **Also include in the main prompt** to add an `Avoid:` clause within the main character budget.
 
-## Big Band Reference Guide
+## Big Band vs. 1940s Radio Studio Orchestra
 
-Big bands typically use roughly 10–25 players arranged into reeds/woodwinds, brass, and rhythm sections. In **Music**, use the **Big band** palette or choose one of the six big-band starter recipes.
+Classic 1940s big bands (Glenn Miller, Harry James, Tommy Dorsey, Benny Goodman) typically use roughly 10–25 players built around three core sections: **rhythm** (piano, bass, drums, guitar), **reeds** (saxophones, usually with clarinets), and **brass** (trumpets and trombones). Even big-band ballads keep a gentle swing pulse, sectional writing, and a denser, more rhythmic texture shaped by live remote broadcasts from hotels, ballrooms, military bases, and Armed Forces Radio Service (AFRS) recordings.
+
+By contrast, **1940s radio studio orchestra / radio-drama underscoring** uses low, restrained strings as the foundation, soft piano voicings, a slow measured pulse, uneasy close harmonies opening into warmer woodwinds, gentle harp, and only a modest, tender brass swell — kept deliberately low-energy in an intimate nocturnal mono radio room with soft room tail and shellac crackle. (A distant muted trumpet overlaps both worlds, but strings + harp + deliberately low non-swing energy points to radio-drama underscoring rather than classic big band.)
+
+| Element | Classic 1940s Big Band | 1940s Radio Studio Orchestra / Drama |
+| --- | --- | --- |
+| **Core sections** | Rhythm (piano, bass, drums, guitar), reeds (saxes + clarinets), brass (trumpets + trombones). | Low restrained strings foundation, warmer woodwinds, soft piano, gentle harp, modest tender brass swell. |
+| **Pulse & energy** | Gentle swing pulse even on ballads; dance-oriented or energetic live remote feel. | Slow, measured pulse; energy kept deliberately low and intimate throughout. |
+| **Broadcast context** | Live hotel, ballroom, & military-base remote broadcasts; Armed Forces Radio Service (AFRS). | Intimate nocturnal radio-drama underscoring, soft room tail, mono radio with shellac crackle. |
+| **Reference sound** | Glenn Miller, Harry James, Tommy Dorsey, Benny Goodman. | 1940s network radio drama scores and nocturnal studio-orchestra underscoring. |
+
+In **Music**, use the **Big band** palette, choose one of the big-band or radio-drama starter recipes (`1940s wartime remote broadcast` or `1940s radio-drama underscoring`), or click **Reverse-engineer prompt** to analyze any pasted prompt for era and ensemble drift.
 
 ### Historical Eras
 
@@ -68,14 +79,21 @@ Open **Appearance and accessibility** to adjust:
 - **Keep output in page flow:** Turns off sticky positioning on the Prompt Output column.
 - **Keyboard navigation:** Press `Tab` at the top of the page for skip links to the active creative brief or prompt output; press `Esc` to close dialogs or reset confirmations.
 
-## Export, Variants & Local LM Studio Handoff
+## Export, Reverse-Engineering & Loopback / CORS / API Key Handoff
 
 - **Copy prompt / Save as `.txt`:** Export directly to your clipboard or a local text file.
 - **Add to Notion:** Generates a structured prompt card ready to paste into Notion.
 - **Create variant:** Builds a directed variation (simpler, bolder, darker, warmer, experimental, or custom) within your target character budget.
-- **AI handoff:** Copies a rewrite prompt for ChatGPT or Gemini, or sends directly to a **local LM Studio** server.
-  - Start LM Studio's local server with CORS enabled (`http://127.0.0.1:1234`).
-  - For security, the studio only allows loopback endpoints (`127.0.0.1`, `localhost`, `[::1]`) and never sends prompts to any remote server automatically.
+- **Reverse-engineer prompt & era analyzer:** Paste any prompt to instantly break it into editable parts (Era, Ensemble/Genre, Theme, Performance, Groove/Energy, Tech, Mood/Harmony, Instrumentation, Production, Exclusions), detect era/ensemble drift (such as Classic 1940s Big Band vs. 1940s Radio-Drama Underscoring), steer between lanes with one click, rebuild the edited prompt, or load it directly into the Music Studio.
+- **AI Handoff (Loopback LLMs, CORS Servers & API Keys):**
+  - **Loopback LLMs (100% local, zero cloud):** **LM Studio** (`http://127.0.0.1:1234`) and **Ollama** (`http://127.0.0.1:11434`) on `127.0.0.1` / `localhost`.
+  - **HTTPS CORS APIs:** Google Gemini OpenAI-compatible endpoint (`https://generativelanguage.googleapis.com/v1beta/openai`) or any custom `https://` OpenAI-compatible CORS server with your own Bearer API key.
+  - **Local Key & Connection Manager:** Save named profiles (URL, model ID, API key) locally in your browser's `localStorage`, switch/load/delete profiles, clear all keys at any time, or **Export / Import `.json`** key profile files on your own computer.
+  - **Low-CPU loopback models:**
+    - **Ultra-Low CPU / 4 GB RAM:** `Qwen2.5 0.5B` or `SmolLM2 360M` (Q4_K_M, ~300–400 MB).
+    - **Low-to-Mid CPU / 8 GB RAM:** `Gemma 3 1B` (`gemma3:1b` in Ollama or `gemma-3-1b-it` Q4_K_M in LM Studio, ~800 MB).
+    - **LM Studio CPU-only setup:** Set *GPU Offload = 0*, *Context Length = 2048*, enable *CORS* in Server Settings, start server, and click **LM Studio (:1234)** → **Load models**.
+    - **Ollama CPU-only setup:** Run `ollama pull gemma3:1b`, start with CORS enabled (`$env:OLLAMA_ORIGINS="*"; ollama serve` in PowerShell or `OLLAMA_ORIGINS=* ollama serve` on macOS/Linux), and click **Ollama (:11434)** → **Load models**.
 
 ## Running Locally & Embedding Securely
 
