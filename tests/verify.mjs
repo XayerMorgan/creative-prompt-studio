@@ -318,6 +318,27 @@ async function runBrowserSuite() {
     `);
     assertCheck('Reverse-engineer detects 1940s era drift & steers cleanly', revFlow.driftVisible && revFlow.heading2.includes('Classic 1940s Big Band') && revFlow.rebuiltLen > 50 && revFlow.dialogClosed && revFlow.studioOutLen > 50, revFlow.heading2);
 
+    // 4b. Visual/Cinema Reverse-Engineer & Conflict Analyzer + Undo
+    const visualRevFlow = await cdp.eval(`
+      document.querySelector('[data-workspace="cinema"]').click();
+      document.getElementById('visual-subject').value = 'Prior cinema draft';
+      document.getElementById('visual-subject').dispatchEvent(new Event('input', { bubbles: true }));
+      const priorOut = document.getElementById('visual-output').value;
+      document.getElementById('visual-open-reverse').click();
+      document.getElementById('rev-sample').click();
+      const conflictShown = !document.getElementById('rev-drift').hidden && document.getElementById('rev-drift').textContent.includes('Camera motion conflict');
+      const techVal = document.getElementById('rev-tech').value;
+      const hasSpecs = techVal.includes('16:9') && techVal.includes('24 fps') && techVal.includes('35 mm');
+      document.getElementById('rev-load-studio').click();
+      const loadedOut = document.getElementById('visual-output').value;
+      const undoVisible = !document.getElementById('visual-undo-banner').hidden;
+      document.getElementById('visual-undo-btn').click();
+      const restoredPrior = document.getElementById('visual-output').value === priorOut;
+      document.querySelector('[data-workspace="music"]').click();
+      return { conflictShown, techVal, hasSpecs, loadedLen: loadedOut.length, undoVisible, restoredPrior };
+    `);
+    assertCheck('Cinema Reverse-Engineer detects camera conflict, extracts specs & loads with Undo', visualRevFlow.conflictShown && visualRevFlow.hasSpecs && visualRevFlow.loadedLen > 50 && visualRevFlow.undoVisible && visualRevFlow.restoredPrior, visualRevFlow.techVal);
+
     // 5. Art & Cinema workspaces + Advanced mode + independent drafts
     const visualFlow = await cdp.eval(`
       document.querySelector('[data-workspace="art"]').click();
@@ -375,7 +396,9 @@ async function runBrowserSuite() {
       const compareCleared = document.getElementById('vault-compare-panel').hidden;
 
       // Delete first item & Undo
-      document.querySelector('#vault-list .vault-item button:last-child').click();
+      const delBtn = document.querySelector('#vault-list .vault-item button:last-child');
+      if (!delBtn) throw new Error('No delete button: items=' + vaultItems.length + ' filter=' + vaultFilter + ' musicOut=' + musicOutBefore.length + ' artOut=' + artOutBefore.length);
+      delBtn.click();
       const countAfterDelete = Number(document.getElementById('vault-count').textContent);
       document.getElementById('vault-undo-btn').click();
       const countAfterUndo = Number(document.getElementById('vault-count').textContent);
@@ -595,6 +618,10 @@ async function runBrowserSuite() {
 
 const html = fs.readFileSync(INDEX_PATH, 'utf8');
 const stat = staticChecks(html);
+if (!stat.jsSyntaxOk) {
+  console.error('JS SYNTAX ERROR:', stat.jsErrors.join(' | '));
+  process.exit(1);
+}
 const browser = await runBrowserSuite();
 
 const report = { static: stat, browser };

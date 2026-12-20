@@ -120,7 +120,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </nav>
 
 <main>
-<header><div class="brand-lockup" title="Professor Charlie · Intelligence Architecture"><img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-avatar" width="42" height="42"><div class="brand-text"><span class="brand-title">CREATIVE PROMPT STUDIO <span id="app-version" class="version-pill" title="Creative Prompt Studio build version">v1.4.0</span></span><span class="brand-sub">Professor Charlie · <a href="https://www.thisiscrazy.ai/" target="_blank" rel="noopener noreferrer">THISISCRAZY.AI ↗</a></span></div></div><nav class="row workspace-nav" aria-label="Creative workspace"><button type="button" data-workspace="art" aria-pressed="false" title="Art workspace (Alt+1)">Art</button><button type="button" data-workspace="cinema" aria-pressed="false" title="Cinema workspace (Alt+2)">Cinema</button><button type="button" data-workspace="music" aria-pressed="true" title="Music workspace (Alt+3)">Music</button></nav><div class="row" role="group" aria-label="Editing mode and studio actions"><button type="button" data-mode="basic" aria-pressed="true" title="Guided mode with essential controls">Muggle</button><button type="button" data-mode="advanced" aria-pressed="false" title="Show technical craft controls">Advanced</button><button id="vault-toggle" type="button" title="Open Local Prompt Vault (Alt+V)">Vault (<span id="vault-count">0</span>)</button><button id="display-toggle" type="button" aria-expanded="false" aria-controls="studio-preferences" title="Theme, text size, and accessibility">Display</button><button id="help-toggle" type="button" aria-expanded="false" aria-controls="studio-help">Help</button><button id="reset-all" type="button" aria-expanded="false" aria-controls="reset-confirmation">Reset all</button></div></header>
+<header><div class="brand-lockup" title="Professor Charlie · Intelligence Architecture"><img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-avatar" width="42" height="42"><div class="brand-text"><span class="brand-title">CREATIVE PROMPT STUDIO <span id="app-version" class="version-pill" title="Creative Prompt Studio build version">v1.5.0</span></span><span class="brand-sub">Professor Charlie · <a href="https://www.thisiscrazy.ai/" target="_blank" rel="noopener noreferrer">THISISCRAZY.AI ↗</a></span></div></div><nav class="row workspace-nav" aria-label="Creative workspace"><button type="button" data-workspace="art" aria-pressed="false" title="Art workspace (Alt+1)">Art</button><button type="button" data-workspace="cinema" aria-pressed="false" title="Cinema workspace (Alt+2)">Cinema</button><button type="button" data-workspace="music" aria-pressed="true" title="Music workspace (Alt+3)">Music</button></nav><div class="row" role="group" aria-label="Editing mode and studio actions"><button type="button" data-mode="basic" aria-pressed="true" title="Guided mode with essential controls">Muggle</button><button type="button" data-mode="advanced" aria-pressed="false" title="Show technical craft controls">Advanced</button><button id="vault-toggle" type="button" title="Open Local Prompt Vault (Alt+V)">Vault (<span id="vault-count">0</span>)</button><button id="display-toggle" type="button" aria-expanded="false" aria-controls="studio-preferences" title="Theme, text size, and accessibility">Display</button><button id="help-toggle" type="button" aria-expanded="false" aria-controls="studio-help">Help</button><button id="reset-all" type="button" aria-expanded="false" aria-controls="reset-confirmation">Reset all</button></div></header>
 <details id="studio-preferences" class="panel preferences" hidden>
 <summary>Appearance and accessibility</summary>
 <div class="grid dialog-actions">
@@ -281,7 +281,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <div class="layout">
 <div class="stack">
 <section class="panel">
-<div class="row spread"><h2>Creative brief</h2><button id="visual-reset">Reset</button></div>
+<div class="row spread"><h2>Creative brief</h2><div class="row"><button id="visual-open-reverse" type="button">Reverse-engineer prompt</button><button id="visual-reset">Reset</button></div></div>
 <div class="grid">
 <label class="wide"><span id="visual-subject-label"></span><input id="visual-subject" maxlength="500"></label>
 <label>Emotional goal<select id="visual-goal"></select></label>
@@ -318,7 +318,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </div>
 <small id="visual-generator-note" class="generator-note"></small>
 <label style="margin-top:12px">Generated prompt<textarea id="visual-output" readonly spellcheck="false"></textarea></label>
-<div class="row"><button class="primary" id="visual-copy">Copy prompt</button><button id="visual-save-vault" type="button" disabled>Save to Vault</button><button id="visual-save-text" disabled>Save as .txt</button><button id="visual-notion" disabled>Add to Notion</button><button id="visual-variant">Create variant</button><button id="visual-handoff">AI handoff</button></div>
+<div class="row"><button class="primary" id="visual-copy">Copy prompt</button><button id="visual-save-vault" type="button" disabled>Save to Vault</button><button id="visual-save-text" disabled>Save as .txt</button><button id="visual-notion" disabled>Add to Notion</button><button id="visual-variant">Create variant</button><button id="visual-reverse-output" type="button">Analyze / edit parts</button><button id="visual-handoff">AI handoff</button></div>
 <div class="negative-panel">
 <h2>Negative prompt</h2>
 <label>What to exclude<textarea id="visual-input-exclude" rows="2" maxlength="1000" placeholder="No watermark, no text, no camera shake"></textarea></label>
@@ -493,7 +493,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-footer-avatar" width="38" height="38">
 <div class="brand-text">
 <strong style="color:var(--ink)">Professor Charlie Intelligence Architecture</strong>
-<span class="brand-sub">Creative Prompt Studio <span id="footer-version">v1.4.0</span> · Music, Art &amp; Cinema</span>
+<span class="brand-sub">Creative Prompt Studio <span id="footer-version">v1.5.0</span> · Music, Art &amp; Cinema</span>
 </div>
 </div>
 <div class="charlie-footer-meta">
@@ -507,7 +507,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </main>
 <script>
 'use strict';
-const APP_VERSION = 'v1.4.0';
+const APP_VERSION = 'v1.5.0';
 const charlieIconHref = document.querySelector('link[rel="icon"]')?.getAttribute('href') || '';
 if (charlieIconHref) {
   document.querySelectorAll('[data-charlie-avatar]').forEach(img => { img.src = charlieIconHref; });
@@ -1898,10 +1898,28 @@ $('handoff-dialog').addEventListener('close',()=>{
   lmRequest?.abort();
 });
 
-/* Reverse-engineer prompt & era characterization engine (100% local) */
+/* Reverse-engineer prompt & era/craft characterization engine (100% local, Music + Art + Cinema) */
 const revFields=['era','genre','theme','voice','groove','tech','mood','instruments','production','exclude'];
-const revSamplePrompt='1940s big band wartime radio ballad, low restrained strings as the foundation, soft piano voicings and a slow measured pulse, distant muted trumpet, uneasy close harmonies that gradually open into warmer woodwinds, gentle harp and only a modest tender brass swell, energy kept deliberately low the whole time, intimate nocturnal broadcast mood, soft room tail, mono radio with shellac crackle, remembered homecoming feeling, relieved, wistful, quietly wondrous, instrumental, no vocals';
+const revSamples={
+  music:'1940s big band wartime radio ballad, low restrained strings as the foundation, soft piano voicings and a slow measured pulse, distant muted trumpet, uneasy close harmonies that gradually open into warmer woodwinds, gentle harp and only a modest tender brass swell, energy kept deliberately low the whole time, intimate nocturnal broadcast mood, soft room tail, mono radio with shellac crackle, remembered homecoming feeling, relieved, wistful, quietly wondrous, instrumental, no vocals',
+  art:'Editorial photography portrait of a violinist in a sunlit conservatory, 4:5 aspect ratio, 1970s fashion editorial, window light, muted earth tones, natural skin texture, high-key lighting, low-key lighting, rule of thirds, avoid text, no watermark',
+  cinema:'Film noir rainy city alley at midnight, 16:9, 24 fps, 8 seconds, 35 mm anamorphic lens, slow dolly in, locked-off camera, low-key practicals, flickering fluorescents, moody reflections in wet pavement, distant room tone, avoid subtitles, no camera shake'
+};
+let revWorkspace='music';
 
+function configureReverseForWorkspace(ws) {
+  revWorkspace = ws;
+  const isMusic = ws === 'music';
+  const label = ws === 'art' ? 'Art' : ws === 'cinema' ? 'Cinema' : 'Music';
+  $('reverse-title').textContent = isMusic
+    ? 'Reverse-engineer prompt & characterize era'
+    : `Reverse-engineer ${label} prompt & check cue conflicts`;
+  $('rev-sample').textContent = isMusic ? 'Try 1940s sample' : `Try ${label} sample`;
+  $('rev-load-studio').textContent = `Load parts into ${label} Studio`;
+  $('rev-source').placeholder = isMusic
+    ? 'Paste any music prompt here — e.g., a 1940s big band or radio-drama description...'
+    : `Paste any ${label.toLowerCase()} prompt here — e.g., subject, lighting, camera, aspect ratio, exclusions...`;
+}
 function clearReverse(keepSource=false) {
   if (!keepSource) $('rev-source').value='';
   for (const f of revFields) $('rev-'+f).value='';
@@ -1912,13 +1930,91 @@ function clearReverse(keepSource=false) {
   $('rev-steer-row').hidden=true;
   $('rev-status').textContent='';
 }
-function openReverse(prefill='') {
+function openReverse(prefill='', ws=workspace) {
+  configureReverseForWorkspace(ws);
   clearReverse(false);
   if (prefill.trim()) {
     $('rev-source').value=prefill.trim();
     runLocalReverseAnalysis();
   }
   $('reverse-dialog').showModal();
+}
+function analyzeVisualPromptLocally(rawText, ws) {
+  const prof = visualProfiles[ws];
+  const text = clean(rawText);
+  const lower = text.toLowerCase();
+  const segments = rawText.split(/[\n;|]+|,\s*/).map(s => clean(s)).filter(Boolean);
+
+  const eraItems=[], genreItems=[], themeItems=[], voiceItems=[], grooveItems=[], techItems=[], moodItems=[], instItems=[], prodItems=[], exclItems=[], matchedPalette=[];
+
+  for (const {group, cue} of prof.entries) {
+    if (cue.length >= 3 && lower.includes(cue.toLowerCase())) {
+      matchedPalette.push(cue);
+      if (group === 'Era') eraItems.push(cue);
+      else if (['Medium','Style','Format','Genre'].includes(group)) genreItems.push(cue);
+      else if (['Composition','Framing','Camera'].includes(group)) instItems.push(cue);
+      else if (['Lighting','Light','Color','Grade','Texture','Sound'].includes(group)) prodItems.push(cue);
+      else if (['Edit','Pacing'].includes(group)) grooveItems.push(cue);
+      else if (group === 'Setting') themeItems.push(cue);
+    }
+  }
+  for (const m of prof.moods) {
+    if (lower.includes(m.toLowerCase())) moodItems.push(m);
+  }
+
+  // Technical specs: aspect ratio, fps, duration, lens
+  const ratioM = text.match(/\b(21:9|16:9|9:16|4:5|5:4|3:2|2:3|4:3|3:4|1:1|1\.85:1|2\.39:1|2\.76:1)\b/);
+  if (ratioM) techItems.push(ratioM[1]);
+  const fpsM = text.match(/\b(24|25|30|48|50|60|120)\s*fps\b/i);
+  if (fpsM) techItems.push(fpsM[1] + ' fps');
+  const durM = text.match(/\b(\d{1,2})\s*(?:s|sec|secs|seconds?)\b/i);
+  if (durM) techItems.push(durM[1] + ' seconds');
+  const lensM = text.match(/\b(\d{2,3}\s*mm(?:\s+(?:anamorphic|spherical|prime|macro|wide|telephoto|lens))?(?:\s*,?\s*f\/[\d.]+)?)\b/i);
+  if (lensM) techItems.push(clean(lensM[1]));
+
+  for (const seg of segments) {
+    if (/^(?:avoid|exclude|without|no)\b/i.test(seg)) {
+      exclItems.push(seg.replace(/^(?:avoid|exclude|without|no)\s*:?\s*/i, ''));
+      continue;
+    }
+    const isSpecOnly = /^(?:\d+:\d+|\d+\s*fps|\d+\s*seconds?|\d+\s*mm)$/i.test(seg);
+    if (!isSpecOnly && !matchedPalette.some(p => p.toLowerCase() === seg.toLowerCase()) && !themeItems.length) {
+      themeItems.push(seg.replace(/^(?:subject|scene|scene and action)\s*:\s*/i, ''));
+    }
+  }
+
+  // Conflict detection for Art & Cinema
+  const conflicts = [];
+  if (/\blocked-off camera\b/i.test(lower) && /\b(dolly|push-in|pullback|tracking|handheld|steadicam|gimbal|orbit|pan|tilt|crane|aerial|zoom)\b/i.test(lower)) {
+    conflicts.push('Camera motion conflict: "locked-off camera" competes with moving camera cues (dolly/handheld/pan/tracking). Pick one for stable video generation.');
+  }
+  if (/\bhigh-key\b/i.test(lower) && /\blow-key\b/i.test(lower)) {
+    conflicts.push('Lighting conflict: both "high-key" and "low-key" lighting are present. Keep only the dominant lighting mood.');
+  }
+  if (/\b(black and white|grayscale|monochrome)\b/i.test(lower) && /\b(jewel tones|high saturation|neon|pastel palette|teal and amber|cobalt and coral)\b/i.test(lower)) {
+    conflicts.push('Color conflict: monochrome/grayscale competes with chromatic palette cues.');
+  }
+
+  const detectedEra = eraItems[0] || (ws === 'cinema' ? 'Cinema Shot Brief' : 'Visual Composition Brief');
+  const detectedEnsemble = genreItems.slice(0, 2).join(' · ') || `${prof.name} Palette (${matchedPalette.length} matched)`;
+  const notes = `Matched ${matchedPalette.length} built-in ${prof.name} palette cue(s)` + (techItems.length ? ` and extracted technical specs: ${techItems.join(', ')}.` : '.');
+  const drift = conflicts.join('  •  ');
+
+  return {
+    era: dedupeList(eraItems).join(', '),
+    genre: dedupeList(genreItems).join(', '),
+    theme: dedupeList(themeItems).join(', '),
+    voice: dedupeList(voiceItems).join(', '),
+    groove: dedupeList(grooveItems).join(', '),
+    tech: dedupeList(techItems).join(', '),
+    mood: dedupeList(moodItems).join(', '),
+    instruments: dedupeList(instItems).join(', '),
+    production: dedupeList(prodItems).join(', '),
+    exclude: dedupeList(exclItems).join(', '),
+    detectedEra, detectedEnsemble, notes, drift, show1940sSteer: false,
+    badges: dedupeList([`${prof.name} Analyzer`, `${matchedPalette.length} palette match(es)`, ...techItems, ...(conflicts.length ? [`${conflicts.length} conflict(s)`] : ['No cue conflicts'])]),
+    matchedPalette: dedupeList(matchedPalette)
+  };
 }
 function dedupeList(items) {
   const map=new Map();
@@ -2097,12 +2193,13 @@ function renderReverseAnalysis(info) {
 function runLocalReverseAnalysis() {
   const source=$('rev-source').value.trim();
   if (!source) {
-    $('rev-status').textContent='Paste a prompt first, or click "Try 1940s sample".';
+    $('rev-status').textContent='Paste a prompt first, or click the sample button.';
     return;
   }
-  const info=analyzePromptLocally(source);
+  const info = revWorkspace === 'music' ? analyzePromptLocally(source) : analyzeVisualPromptLocally(source, revWorkspace);
   renderReverseAnalysis(info);
-  $('rev-status').textContent='Instant local era & part analysis complete. Edit any field below, then rebuild or load into Music Studio.';
+  const label = revWorkspace === 'art' ? 'Art' : revWorkspace === 'cinema' ? 'Cinema' : 'Music';
+  $('rev-status').textContent=`Instant local ${label} analysis complete. Edit any field below, then rebuild or load into ${label} Studio.`;
 }
 
 function rebuildFromReverseParts() {
@@ -2176,10 +2273,12 @@ async function runAiReverseAnalysis() {
   }
 }
 
-$('open-reverse').addEventListener('click',()=>openReverse(''));
-$('reverse-output').addEventListener('click',()=>openReverse($('output').value));
+$('open-reverse').addEventListener('click',()=>openReverse('', 'music'));
+$('reverse-output').addEventListener('click',()=>openReverse($('output').value, 'music'));
+$('visual-open-reverse').addEventListener('click',()=>openReverse('', workspace));
+$('visual-reverse-output').addEventListener('click',()=>openReverse(visual('output').value, workspace));
 $('rev-sample').addEventListener('click',()=>{
-  $('rev-source').value=revSamplePrompt;
+  $('rev-source').value=revSamples[revWorkspace] || revSamples.music;
   runLocalReverseAnalysis();
 });
 $('rev-analyze').addEventListener('click',runLocalReverseAnalysis);
@@ -2216,11 +2315,54 @@ $('rev-rebuild').addEventListener('click',()=>{
 });
 $('rev-copy').addEventListener('click',()=>copy($('rev-output').value,$('rev-output'),$('rev-status')));
 $('rev-load-studio').addEventListener('click',()=>{
+  const combined=revFields.map(f=>$('rev-'+f).value).join(', ');
+  const combinedLower=combined.toLowerCase();
+
+  if (revWorkspace !== 'music' && Object.hasOwn(visualProfiles, revWorkspace)) {
+    setWorkspace(revWorkspace);
+    const currentState = draft();
+    const hadContent = Boolean(visual('output').value.trim() || currentState.selected.size);
+    if (hadContent) {
+      lastVisualSnapshots[revWorkspace] = {
+        ...currentState,
+        selected: new Map(currentState.selected),
+        details: { ...currentState.details }
+      };
+    }
+    const prof = visualProfiles[revWorkspace];
+    currentState.subject = clean($('rev-theme').value);
+    const tech = $('rev-tech').value;
+    const ratioM = tech.match(/\b(21:9|16:9|9:16|4:5|5:4|3:2|2:3|4:3|3:4|1:1|1\.85:1|2\.39:1|2\.76:1)\b/);
+    if (ratioM) currentState.details.ratio = ratioM[1];
+    if (revWorkspace === 'cinema') {
+      const fpsM = tech.match(/\b(24|25|30|48|50|60|120)\s*fps\b/i);
+      if (fpsM) currentState.details.fps = fpsM[1] + ' fps';
+      const durM = tech.match(/\b(\d{1,2})\s*seconds?\b/i);
+      if (durM) currentState.details.duration = durM[1] + ' seconds';
+      const lensM = tech.match(/\b(\d{2,3}\s*mm[^,]*)/i);
+      if (lensM) currentState.details.lens = clean(lensM[1]);
+    }
+    const matchedMood = prof.moods.find(m => $('rev-mood').value.toLowerCase().includes(m.toLowerCase()));
+    if (matchedMood) currentState.mood = matchedMood;
+    if ($('rev-exclude').value.trim()) currentState.details.exclude = formatExclusions($('rev-exclude').value);
+    currentState.selected.clear();
+    for (const {cue} of prof.entries) {
+      if (cue.length >= 3 && combinedLower.includes(cue.toLowerCase())) currentState.selected.set(cue, false);
+    }
+    renderVisualWorkspace();
+    saveVisual();
+    $('reverse-dialog').close();
+    if (hadContent) {
+      $('visual-undo-text').textContent = `Loaded reverse-engineered parts into ${prof.name} Studio.`;
+      $('visual-undo-banner').hidden = false;
+    }
+    visual('status').textContent = `Loaded ${currentState.selected.size} matched palette cue(s) and extracted specs into ${prof.name} Studio.`;
+    return;
+  }
+
   setWorkspace('music');
   const prevSnap = captureMusicSnapshot();
   const hadContent = Boolean($('output').value.trim() || selected.size);
-  const combined=revFields.map(f=>$('rev-'+f).value).join(', ');
-  const combinedLower=combined.toLowerCase();
   $('idea').value = $('rev-theme').value.trim() ? clean($('rev-theme').value) : '';
   if (/instrumental|no vocal/i.test($('rev-voice').value)) $('voice').value='instrumental, no vocals';
   else if (/intimate.*vocal/i.test($('rev-voice').value)) $('voice').value='intimate lead vocal';
