@@ -58,9 +58,13 @@ node tests/verify.mjs --screenshot screenshot.png
 3. **Every new feature must add corresponding assertions** to `tests/verify.mjs` including hostile/edge inputs.
 4. **Update visible `#app-version` badge** on every shipped pass so UI, Git commit, and docs stay in lockstep.
 5. **Focus Return on Close (Added after Pass 1):** Any toggle that closes/hides a panel or drawer MUST return focus to its trigger control so keyboard users and global shortcuts never strand focus inside a hidden subtree.
+6. **Zero Dead Buttons on Partial Data (Added after Pass 2):** Whenever rendering action buttons from persisted or imported JSON, disable actions whose required nested payload is absent and provide a clear tooltip directing to the working fallback.
 
 ## Pass History
 - *Phase 0 (`7ccf813`)* — Baseline anchored, headless Edge CDP verification harness (`tests/verify.mjs`) created, baseline screenshot captured and audited.
 - *Pass 1 (`v1.1.0`)* — **KEEP.**
   - **Shipped:** Visible `#app-version` badge (`v1.1.0`), compact header `Display` & `Help` toggles (reclaimed ~140 px above the fold, `heroTopY=80px`), non-destructive 1-click Undo for Music/Art/Cinema Reset, single-source base64 WebP avatar deduplication (`duplicateDataUriBytes: 9,070 → 0`), `@media (prefers-reduced-motion: reduce)`, ElevenLabs Music/SFX & Hedra Character/Video generator presets, live accessible character-budget progress bar, and keyboard shortcuts (`Alt+1/2/3`, `/`, `Ctrl+Shift+C`).
   - **Evidence:** `19/19` headless CDP tests passing, `0` console/page errors, `musicFlow=1.9 ms`, `torture=13.1 ms`, `pass1.png` visual diff confirmed full Creative Brief + Output + Copy button above the fold.
+- *Pass 2 (`v1.2.0`)* — **KEEP (Expansive Leap).**
+  - **Shipped:** Full-snapshot **Local Prompt Vault** (`Vault (N)` header button, `Alt+V`, `Save to Vault` in Music/Art/Cinema, workspace filter chips, instant search, 1-click Load into Studio restoring full editable state, Copy, Delete + 1-click Undo, local `.json` Export/Import), non-destructive Undo for Reverse-Engineer → Studio loading, and version bump to `v1.2.0`.
+  - **Evidence:** `21/21` headless CDP tests passing, `Vault 50-item render = 0.6 ms`, XSS injection neutralized (`textContent`-only DOM construction), corrupt vault `localStorage` recovered cleanly, zero console/page errors.

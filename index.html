@@ -86,6 +86,16 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 .budget-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.75rem;color:var(--muted);margin-bottom:10px}
 .undo-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;padding:10px 12px;border:1px solid var(--accent);border-radius:10px;background:var(--control);color:var(--ink);font-size:.875rem}
 .kbd{display:inline-block;padding:1px 5px;border:1px solid var(--edge);border-radius:5px;background:var(--control);font:.75rem ui-monospace,monospace;color:var(--ink)}
+.vault-list{display:grid;gap:10px;margin-top:12px;max-height:52vh;overflow:auto;padding-right:2px}
+.vault-item{padding:12px 14px;border:1px solid var(--edge);border-radius:11px;background:var(--control);display:grid;gap:8px}
+.vault-item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.vault-item-title{font-weight:700;color:var(--ink);font-size:.9375rem;margin:0}
+.vault-item-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.75rem;color:var(--muted)}
+.vault-item-preview{margin:0;font-size:.8125rem;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.vault-empty{padding:18px;text-align:center;border:1px dashed var(--edge);border-radius:11px;color:var(--muted);font-size:.875rem}
+.vault-badge-art{border-color:var(--art-accent);color:var(--art-accent)}
+.vault-badge-cinema{border-color:var(--cinema-accent);color:var(--cinema-accent)}
+.vault-badge-music{border-color:var(--accent);color:var(--accent)}
 @media(max-width:480px){.brand-title{font-size:.8125rem}.charlie-avatar{width:36px;height:36px}.charlie-footer{justify-content:center;text-align:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){
@@ -101,7 +111,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </nav>
 
 <main>
-<header><div class="brand-lockup" title="Professor Charlie · Intelligence Architecture"><img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-avatar" width="42" height="42"><div class="brand-text"><span class="brand-title">CREATIVE PROMPT STUDIO <span id="app-version" class="version-pill" title="Creative Prompt Studio build version">v1.1.0</span></span><span class="brand-sub">Professor Charlie · <a href="https://www.thisiscrazy.ai/" target="_blank" rel="noopener noreferrer">THISISCRAZY.AI ↗</a></span></div></div><nav class="row workspace-nav" aria-label="Creative workspace"><button type="button" data-workspace="art" aria-pressed="false" title="Art workspace (Alt+1)">Art</button><button type="button" data-workspace="cinema" aria-pressed="false" title="Cinema workspace (Alt+2)">Cinema</button><button type="button" data-workspace="music" aria-pressed="true" title="Music workspace (Alt+3)">Music</button></nav><div class="row" role="group" aria-label="Editing mode and studio actions"><button type="button" data-mode="basic" aria-pressed="true" title="Guided mode with essential controls">Muggle</button><button type="button" data-mode="advanced" aria-pressed="false" title="Show technical craft controls">Advanced</button><button id="display-toggle" type="button" aria-expanded="false" aria-controls="studio-preferences" title="Theme, text size, and accessibility">Display</button><button id="help-toggle" type="button" aria-expanded="false" aria-controls="studio-help">Help</button><button id="reset-all" type="button" aria-expanded="false" aria-controls="reset-confirmation">Reset all</button></div></header>
+<header><div class="brand-lockup" title="Professor Charlie · Intelligence Architecture"><img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-avatar" width="42" height="42"><div class="brand-text"><span class="brand-title">CREATIVE PROMPT STUDIO <span id="app-version" class="version-pill" title="Creative Prompt Studio build version">v1.2.0</span></span><span class="brand-sub">Professor Charlie · <a href="https://www.thisiscrazy.ai/" target="_blank" rel="noopener noreferrer">THISISCRAZY.AI ↗</a></span></div></div><nav class="row workspace-nav" aria-label="Creative workspace"><button type="button" data-workspace="art" aria-pressed="false" title="Art workspace (Alt+1)">Art</button><button type="button" data-workspace="cinema" aria-pressed="false" title="Cinema workspace (Alt+2)">Cinema</button><button type="button" data-workspace="music" aria-pressed="true" title="Music workspace (Alt+3)">Music</button></nav><div class="row" role="group" aria-label="Editing mode and studio actions"><button type="button" data-mode="basic" aria-pressed="true" title="Guided mode with essential controls">Muggle</button><button type="button" data-mode="advanced" aria-pressed="false" title="Show technical craft controls">Advanced</button><button id="vault-toggle" type="button" title="Open Local Prompt Vault (Alt+V)">Vault (<span id="vault-count">0</span>)</button><button id="display-toggle" type="button" aria-expanded="false" aria-controls="studio-preferences" title="Theme, text size, and accessibility">Display</button><button id="help-toggle" type="button" aria-expanded="false" aria-controls="studio-help">Help</button><button id="reset-all" type="button" aria-expanded="false" aria-controls="reset-confirmation">Reset all</button></div></header>
 <details id="studio-preferences" class="panel preferences" hidden>
 <summary>Appearance and accessibility</summary>
 <div class="grid dialog-actions">
@@ -124,7 +134,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <li><strong>4. Match your generator:</strong> Select your target generator (Suno, Udio, Magnific, Midjourney, Runway, Veo, Luma, or custom) to set the character budget automatically, then copy, save as <code>.txt</code>, or hand off.</li>
 </ul>
 <h3>Appearance, accessibility &amp; keyboard shortcuts</h3>
-<p>Click <strong>Display</strong> in the header to switch between Dark, Light, High contrast, and Match device themes, enlarge text or click/touch targets (44×44 px), or turn off sticky output. Keyboard users can press <code>Tab</code> at the top of the page for skip links, press <span class="kbd">/</span> to search the active palette, <span class="kbd">Alt+1</span> / <span class="kbd">Alt+2</span> / <span class="kbd">Alt+3</span> to switch Art / Cinema / Music, <span class="kbd">Ctrl+Shift+C</span> to copy the active prompt, and <span class="kbd">Esc</span> to close dialogs or confirmations.</p>
+<p>Click <strong>Display</strong> in the header to switch between Dark, Light, High contrast, and Match device themes, enlarge text or click/touch targets (44×44 px), or turn off sticky output. Keyboard users can press <code>Tab</code> at the top of the page for skip links, press <span class="kbd">/</span> to search the active palette, <span class="kbd">Alt+1</span> / <span class="kbd">Alt+2</span> / <span class="kbd">Alt+3</span> to switch Art / Cinema / Music, <span class="kbd">Alt+V</span> to open the Local Prompt Vault, <span class="kbd">Ctrl+Shift+C</span> to copy the active prompt, and <span class="kbd">Esc</span> to close dialogs or confirmations.</p>
 <h3>Negative prompts</h3>
 <p>Enter exclusions separated by commas, semicolons, or new lines. <code>No piano, no strings</code> becomes <code>piano, strings</code>. Copy the formatted list into a generator’s negative prompt field (such as Suno’s Exclude Styles), or choose <strong>Also include in the main prompt</strong> to add an “avoid” clause within the main character budget.</p>
 <h3>Big band vs. 1940s radio studio orchestra</h3>
@@ -242,7 +252,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </div>
 <small id="generator-note" class="generator-note"></small>
 <label style="margin-top:12px">Generated prompt<textarea id="output" readonly spellcheck="false"></textarea></label>
-<div class="row"><button id="copy" class="primary">Copy prompt</button><button id="save-text" disabled>Save as .txt</button><button id="notion" disabled>Add to Notion</button><button id="variant">Create variant</button><button id="reverse-output" type="button">Analyze / edit parts</button><button id="handoff">AI handoff</button></div>
+<div class="row"><button id="copy" class="primary">Copy prompt</button><button id="save-vault" type="button" disabled>Save to Vault</button><button id="save-text" disabled>Save as .txt</button><button id="notion" disabled>Add to Notion</button><button id="variant">Create variant</button><button id="reverse-output" type="button">Analyze / edit parts</button><button id="handoff">AI handoff</button></div>
 <div class="negative-panel">
 <h2>Negative prompt</h2>
 <label>What to exclude<textarea id="exclude" rows="2" maxlength="1000" placeholder="No piano, no strings, no trap hats"></textarea></label>
@@ -299,7 +309,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </div>
 <small id="visual-generator-note" class="generator-note"></small>
 <label style="margin-top:12px">Generated prompt<textarea id="visual-output" readonly spellcheck="false"></textarea></label>
-<div class="row"><button class="primary" id="visual-copy">Copy prompt</button><button id="visual-save-text" disabled>Save as .txt</button><button id="visual-notion" disabled>Add to Notion</button><button id="visual-variant">Create variant</button><button id="visual-handoff">AI handoff</button></div>
+<div class="row"><button class="primary" id="visual-copy">Copy prompt</button><button id="visual-save-vault" type="button" disabled>Save to Vault</button><button id="visual-save-text" disabled>Save as .txt</button><button id="visual-notion" disabled>Add to Notion</button><button id="visual-variant">Create variant</button><button id="visual-handoff">AI handoff</button></div>
 <div class="negative-panel">
 <h2>Negative prompt</h2>
 <label>What to exclude<textarea id="visual-input-exclude" rows="2" maxlength="1000" placeholder="No watermark, no text, no camera shake"></textarea></label>
@@ -431,13 +441,42 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <div id="rev-status" class="notice" role="status"></div>
 </dialog>
 
+<dialog id="vault-dialog" class="wide-dialog" aria-labelledby="vault-title">
+<div class="row spread"><h2 id="vault-title">Local Prompt Vault</h2><span id="vault-summary" class="stat"></span></div>
+<p>Save, search, and reload full editable studio snapshots (brief, cues, pins, exclusions, and generator) across Music, Art, and Cinema — stored 100% locally in your browser or exported as <code>.json</code>.</p>
+<div class="row dialog-actions">
+<input id="vault-title-input" maxlength="80" placeholder="Optional snapshot title (defaults to idea/subject)" style="flex:1;min-width:200px">
+<button id="vault-save-current" class="primary" type="button">Save active draft</button>
+</div>
+<div class="row spread dialog-actions">
+<div id="vault-filters" class="row chips" role="group" aria-label="Filter vault by workspace">
+<button type="button" data-vault-filter="all" aria-pressed="true">All</button>
+<button type="button" data-vault-filter="music" aria-pressed="false">Music</button>
+<button type="button" data-vault-filter="art" aria-pressed="false">Art</button>
+<button type="button" data-vault-filter="cinema" aria-pressed="false">Cinema</button>
+</div>
+<input id="vault-search" type="search" placeholder="Search saved prompts..." style="max-width:260px">
+</div>
+<div id="vault-undo-banner" class="undo-banner" role="status" hidden><span id="vault-undo-text">Snapshot deleted.</span><button id="vault-undo-btn" type="button">Undo delete</button></div>
+<div id="vault-list" class="vault-list"></div>
+<div class="row spread dialog-actions">
+<div class="row">
+<button id="vault-export" type="button">Export Vault .json</button>
+<button id="vault-import" type="button">Import .json</button>
+<input id="vault-file" type="file" accept=".json,application/json" hidden>
+</div>
+<button data-close="vault-dialog" type="button">Close</button>
+</div>
+<div id="vault-status" class="notice" role="status"></div>
+</dialog>
+
 
 <footer class="panel charlie-footer" aria-label="Professor Charlie attribution">
 <div class="charlie-footer-brand">
 <img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-footer-avatar" width="38" height="38">
 <div class="brand-text">
 <strong style="color:var(--ink)">Professor Charlie Intelligence Architecture</strong>
-<span class="brand-sub">Creative Prompt Studio <span id="footer-version">v1.1.0</span> · Music, Art &amp; Cinema</span>
+<span class="brand-sub">Creative Prompt Studio <span id="footer-version">v1.2.0</span> · Music, Art &amp; Cinema</span>
 </div>
 </div>
 <div class="charlie-footer-meta">
@@ -451,7 +490,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </main>
 <script>
 'use strict';
-const APP_VERSION = 'v1.1.0';
+const APP_VERSION = 'v1.2.0';
 const charlieIconHref = document.querySelector('link[rel="icon"]')?.getAttribute('href') || '';
 if (charlieIconHref) {
   document.querySelectorAll('[data-charlie-avatar]').forEach(img => { img.src = charlieIconHref; });
@@ -742,6 +781,7 @@ function build() {
   if (!result.text && clauses.length) trimmed.push('Increase the budget or use shorter cues.');
   $('omitted').textContent = trimmed.join('  •  ');
   $('copy').disabled = !result.text;
+  $('save-vault').disabled = !result.text;
   $('save-text').disabled=!result.text;
   $('notion').disabled=!result.text;
   showNegative($('negative-output'),$('copyExclude'),exclude);
@@ -1175,6 +1215,7 @@ function buildVisual() {
   visual('count').textContent=meta?result.text.length+' chars':result.text.length+' / '+budget;
   renderBudgetMeter('visual-budget-bar','visual-budget-fill','visual-budget-label',result.text.length,budget,meta);
   visual('copy').disabled=!result.text;
+  visual('save-vault').disabled=!result.text;
   visual('save-text').disabled=!result.text;
   visual('notion').disabled=!result.text;
   showNegative(visual('negative-output'),visual('copy-exclude'),exclusions);
@@ -1369,6 +1410,7 @@ document.addEventListener('keydown', event => {
     if (event.key === '1') { event.preventDefault(); setWorkspace('art'); return; }
     if (event.key === '2') { event.preventDefault(); setWorkspace('cinema'); return; }
     if (event.key === '3') { event.preventDefault(); setWorkspace('music'); return; }
+    if (event.key.toLowerCase() === 'v') { event.preventDefault(); openVault(); return; }
   }
   if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === 'c') {
     const out = activeOutput();
@@ -2108,9 +2150,11 @@ $('rev-rebuild').addEventListener('click',()=>{
 $('rev-copy').addEventListener('click',()=>copy($('rev-output').value,$('rev-output'),$('rev-status')));
 $('rev-load-studio').addEventListener('click',()=>{
   setWorkspace('music');
+  const prevSnap = captureMusicSnapshot();
+  const hadContent = Boolean($('output').value.trim() || selected.size);
   const combined=revFields.map(f=>$('rev-'+f).value).join(', ');
   const combinedLower=combined.toLowerCase();
-  if ($('rev-theme').value.trim()) $('idea').value=clean($('rev-theme').value);
+  $('idea').value = $('rev-theme').value.trim() ? clean($('rev-theme').value) : '';
   if (/instrumental|no vocal/i.test($('rev-voice').value)) $('voice').value='instrumental, no vocals';
   else if (/intimate.*vocal/i.test($('rev-voice').value)) $('voice').value='intimate lead vocal';
   else if (/powerful.*vocal/i.test($('rev-voice').value)) $('voice').value='powerful lead vocal';
@@ -2130,19 +2174,271 @@ $('rev-load-studio').addEventListener('click',()=>{
   const keyM=tech.match(/\b([A-G](?:#|b)?\s+(?:major|minor|dorian|mixolydian|lydian|phrygian|aeolian|ionian))\b/i);
   if (keyM) $('key').value=keyM[1];
 
-  if ($('rev-mood').value.trim()) $('harmony').value=clean($('rev-mood').value).slice(0,100);
-  if ($('rev-instruments').value.trim()) $('arrangement').value=clean($('rev-instruments').value).slice(0,180);
-  if ($('rev-exclude').value.trim()) $('exclude').value=formatExclusions($('rev-exclude').value);
-
   selected.clear();
   for (const item of all) {
     if (item.name.length>=3 && combinedLower.includes(item.name.toLowerCase())) {
       selected.set(item.name,false);
     }
   }
+  if ($('rev-mood').value.trim() && !selected.size) $('harmony').value=clean($('rev-mood').value).slice(0,100);
+  if ($('rev-instruments').value.trim()) $('arrangement').value=clean($('rev-instruments').value).slice(0,180);
+  if ($('rev-exclude').value.trim()) $('exclude').value=formatExclusions($('rev-exclude').value);
+
   renderPalette();renderSelections();update();
   $('reverse-dialog').close();
+  if (hadContent) {
+    lastMusicSnapshot = prevSnap;
+    $('music-undo-text').textContent = 'Loaded reverse-engineered parts into Music Studio.';
+    $('music-undo-banner').hidden = false;
+  }
   $('status').textContent='Loaded '+selected.size+' matched palette cue(s) and edited parts into Music Studio.';
+});
+
+/* Local Prompt Vault (full editable snapshots across Music, Art, Cinema) */
+const vaultStoreKey = 'creative-prompt-studio-vault-v1';
+let vaultItems = [];
+let vaultFilter = 'all';
+let lastDeletedVaultItem = null;
+
+function readVault() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(vaultStoreKey) || '[]');
+    if (Array.isArray(parsed)) {
+      vaultItems = parsed.filter(item => item && typeof item === 'object' && typeof item.id === 'string' && typeof item.workspace === 'string' && typeof item.prompt === 'string');
+      return;
+    }
+  } catch {}
+  vaultItems = [];
+}
+function writeVault() {
+  try {
+    localStorage.setItem(vaultStoreKey, JSON.stringify(vaultItems));
+    return true;
+  } catch {
+    return false;
+  }
+}
+function updateVaultBadge() {
+  const badge = $('vault-count');
+  if (badge) badge.textContent = String(vaultItems.length);
+}
+function captureActiveSnapshot(customTitle = '') {
+  const out = activeOutput();
+  const promptText = out.field.value.trim();
+  if (!promptText) return null;
+  const ws = workspace;
+  const fallbackTitle = ws === 'music'
+    ? (clean($('idea').value) || $('preset').value || 'Music prompt')
+    : (clean(draft().subject) || visual('recipe').value || (ws === 'art' ? 'Art prompt' : 'Cinema prompt'));
+  const title = clean(customTitle) || fallbackTitle.slice(0, 72);
+  const state = ws === 'music'
+    ? captureMusicSnapshot()
+    : { ...draft(), selected: [...draft().selected], details: { ...draft().details } };
+  return {
+    id: 'v_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7),
+    title,
+    workspace: ws,
+    generator: generatorLabel(),
+    prompt: promptText,
+    exclusions: out.exclusions.trim(),
+    savedAt: new Date().toISOString(),
+    state
+  };
+}
+function saveActiveToVault(customTitle = '', statusEl = null) {
+  const snap = captureActiveSnapshot(customTitle);
+  if (!snap) {
+    if (statusEl) statusEl.textContent = 'Build a prompt before saving to the Vault.';
+    return false;
+  }
+  vaultItems.unshift(snap);
+  if (vaultItems.length > 200) vaultItems.length = 200;
+  const persisted = writeVault();
+  updateVaultBadge();
+  const msg = persisted
+    ? 'Saved "' + snap.title + '" to Local Prompt Vault (' + vaultItems.length + ' total).'
+    : 'Saved "' + snap.title + '" in session Vault (storage restricted — use Export Vault .json).';
+  if (statusEl) statusEl.textContent = msg;
+  return true;
+}
+function loadVaultSnapshot(item) {
+  if (!item || !item.state) return;
+  if (item.workspace === 'music') {
+    setWorkspace('music');
+    restoreMusicSnapshot(item.state);
+    $('music-undo-banner').hidden = true;
+    $('status').textContent = 'Loaded "' + item.title + '" from Vault.';
+  } else if (Object.hasOwn(visualProfiles, item.workspace)) {
+    const s = item.state;
+    visualDrafts[item.workspace] = {
+      ...blankVisual(),
+      mode: s.mode === 'advanced' ? 'advanced' : 'basic',
+      subject: typeof s.subject === 'string' ? s.subject : '',
+      goal: typeof s.goal === 'string' ? s.goal : '',
+      mood: typeof s.mood === 'string' ? s.mood : '',
+      season: typeof s.season === 'string' ? s.season : '',
+      occasion: typeof s.occasion === 'string' ? s.occasion : '',
+      generator: typeof s.generator === 'string' ? s.generator : '',
+      target: typeof s.target === 'string' ? s.target : 'description',
+      limit: normalizeBudget(s.limit, 1000),
+      negativePlacement: s.negativePlacement === 'inline' ? 'inline' : 'separate',
+      details: s.details && typeof s.details === 'object' ? { ...s.details } : {},
+      selected: new Map((Array.isArray(s.selected) ? s.selected : []).filter(([cue]) => visualProfiles[item.workspace].byCue.has(cue)).map(([cue, pinned]) => [cue, Boolean(pinned)]))
+    };
+    setWorkspace(item.workspace);
+    saveVisual();
+    $('visual-undo-banner').hidden = true;
+    visual('status').textContent = 'Loaded "' + item.title + '" from Vault.';
+  }
+  $('vault-dialog').close();
+}
+function renderVault() {
+  const query = clean($('vault-search').value).toLowerCase();
+  const filtered = vaultItems.filter(item => {
+    if (vaultFilter !== 'all' && item.workspace !== vaultFilter) return false;
+    if (!query) return true;
+    return (item.title + ' ' + item.prompt + ' ' + item.generator + ' ' + item.workspace).toLowerCase().includes(query);
+  });
+  $('vault-summary').textContent = filtered.length + ' of ' + vaultItems.length + ' saved';
+  const list = $('vault-list');
+  if (!filtered.length) {
+    const empty = document.createElement('div');
+    empty.className = 'vault-empty';
+    empty.textContent = vaultItems.length ? 'No saved prompts match your filter.' : 'Your Local Prompt Vault is empty. Click "Save to Vault" on any prompt to keep a full editable snapshot.';
+    list.replaceChildren(empty);
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  for (const item of filtered) {
+    const card = document.createElement('article');
+    card.className = 'vault-item';
+
+    const head = document.createElement('div');
+    head.className = 'vault-item-head';
+    const titleEl = document.createElement('h3');
+    titleEl.className = 'vault-item-title';
+    titleEl.textContent = item.title;
+
+    const meta = document.createElement('div');
+    meta.className = 'vault-item-meta';
+    const wsBadge = document.createElement('span');
+    wsBadge.className = 'era-badge vault-badge-' + item.workspace;
+    wsBadge.textContent = item.workspace[0].toUpperCase() + item.workspace.slice(1);
+    const genBadge = document.createElement('span');
+    genBadge.className = 'era-badge';
+    genBadge.textContent = item.generator + ' · ' + item.prompt.length + ' chars';
+    meta.append(wsBadge, genBadge);
+    head.append(titleEl, meta);
+
+    const preview = document.createElement('p');
+    preview.className = 'vault-item-preview';
+    preview.textContent = item.prompt;
+
+    const actions = document.createElement('div');
+    actions.className = 'row';
+    const loadBtn = button('Load into Studio', () => loadVaultSnapshot(item));
+    loadBtn.className = 'primary';
+    if (!item.state) { loadBtn.disabled = true; loadBtn.title = 'Imported text-only entry (use Copy)'; }
+    const copyBtn = button('Copy', () => copy(item.prompt, activeOutput().field, $('vault-status')));
+    const delBtn = button('Delete', () => {
+      const idx = vaultItems.findIndex(v => v.id === item.id);
+      if (idx < 0) return;
+      lastDeletedVaultItem = { item: vaultItems[idx], index: idx };
+      vaultItems.splice(idx, 1);
+      writeVault();
+      updateVaultBadge();
+      $('vault-undo-text').textContent = 'Deleted "' + item.title + '".';
+      $('vault-undo-banner').hidden = false;
+      renderVault();
+    });
+    actions.append(loadBtn, copyBtn, delBtn);
+
+    card.append(head, preview, actions);
+    frag.append(card);
+  }
+  list.replaceChildren(frag);
+}
+function openVault() {
+  $('vault-status').textContent = '';
+  $('vault-title-input').value = '';
+  $('vault-undo-banner').hidden = !lastDeletedVaultItem;
+  renderVault();
+  $('vault-dialog').showModal();
+}
+
+readVault();
+updateVaultBadge();
+$('vault-toggle').addEventListener('click', openVault);
+$('save-vault').addEventListener('click', () => saveActiveToVault('', $('status')));
+$('visual-save-vault').addEventListener('click', () => saveActiveToVault('', visual('status')));
+$('vault-save-current').addEventListener('click', () => {
+  if (saveActiveToVault($('vault-title-input').value, $('vault-status'))) {
+    $('vault-title-input').value = '';
+    renderVault();
+  }
+});
+$('vault-search').addEventListener('input', renderVault);
+document.querySelectorAll('[data-vault-filter]').forEach(btn => btn.addEventListener('click', () => {
+  vaultFilter = btn.dataset.vaultFilter;
+  document.querySelectorAll('[data-vault-filter]').forEach(el => el.setAttribute('aria-pressed', String(el === btn)));
+  renderVault();
+}));
+$('vault-undo-btn').addEventListener('click', () => {
+  if (!lastDeletedVaultItem) return;
+  const { item, index } = lastDeletedVaultItem;
+  vaultItems.splice(Math.min(index, vaultItems.length), 0, item);
+  lastDeletedVaultItem = null;
+  writeVault();
+  updateVaultBadge();
+  $('vault-undo-banner').hidden = true;
+  renderVault();
+  $('vault-status').textContent = 'Restored "' + item.title + '".';
+});
+$('vault-export').addEventListener('click', () => {
+  if (!vaultItems.length) {
+    $('vault-status').textContent = 'Vault is empty — save at least one prompt before exporting.';
+    return;
+  }
+  const payload = JSON.stringify({ version: 1, appVersion: APP_VERSION, exportedAt: new Date().toISOString(), items: vaultItems }, null, 2);
+  saveText(payload, 'creative-prompt-studio-vault.json', $('vault-status'));
+});
+$('vault-import').addEventListener('click', () => $('vault-file').click());
+$('vault-file').addEventListener('change', async event => {
+  const file = event.target.files?.[0];
+  event.target.value = '';
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    const incoming = Array.isArray(parsed?.items) ? parsed.items : Array.isArray(parsed) ? parsed : null;
+    if (!incoming) throw new Error('Invalid vault JSON format.');
+    const existingIds = new Set(vaultItems.map(v => v.id));
+    let added = 0;
+    for (const raw of incoming) {
+      if (raw && typeof raw === 'object' && typeof raw.prompt === 'string' && raw.prompt.trim() && ['music','art','cinema'].includes(raw.workspace)) {
+        const id = typeof raw.id === 'string' && !existingIds.has(raw.id) ? raw.id : 'v_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+        existingIds.add(id);
+        vaultItems.push({
+          id,
+          title: clean(String(raw.title || 'Imported prompt')).slice(0, 80),
+          workspace: raw.workspace,
+          generator: clean(String(raw.generator || 'Custom generator')).slice(0, 60),
+          prompt: raw.prompt,
+          exclusions: typeof raw.exclusions === 'string' ? raw.exclusions : '',
+          savedAt: typeof raw.savedAt === 'string' ? raw.savedAt : new Date().toISOString(),
+          state: raw.state && typeof raw.state === 'object' ? raw.state : null
+        });
+        added++;
+      }
+    }
+    if (!added) throw new Error('No valid snapshots found in file.');
+    if (vaultItems.length > 200) vaultItems.length = 200;
+    writeVault();
+    updateVaultBadge();
+    renderVault();
+    $('vault-status').textContent = 'Imported ' + added + ' snapshot(s) from ' + file.name + '.';
+  } catch (err) {
+    $('vault-status').textContent = 'Could not import vault: ' + err.message;
+  }
 });
 document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>$(button.dataset.close).close()));
 document.querySelectorAll('dialog').forEach(dlg=>dlg.addEventListener('click',event=>{if (event.target===dlg) dlg.close();}));

@@ -339,6 +339,72 @@ async function runBrowserSuite() {
     `);
     assertCheck('Art & Cinema workspaces + Advanced mode + draft isolation', visualFlow.advVisible && visualFlow.artLen > 30 && visualFlow.cineLen > 30 && visualFlow.artPersisted);
 
+    // 5b. Local Prompt Vault: save Music + Art, filter, search, XSS check, delete+undo, load round-trip, 50-item perf
+    const vaultFlow = await cdp.eval(`
+      // Save current Music prompt to Vault
+      const musicOutBefore = document.getElementById('output').value;
+      document.getElementById('save-vault').click();
+      const countAfterMusic = Number(document.getElementById('vault-count').textContent);
+
+      // Switch to Art, save with XSS-attempt title via Vault dialog
+      document.querySelector('[data-workspace="art"]').click();
+      const artOutBefore = document.getElementById('visual-output').value;
+      document.getElementById('vault-toggle').click();
+      document.getElementById('vault-title-input').value = '<img src=x onerror="window.__xss=1"> Editorial Hero';
+      document.getElementById('vault-save-current').click();
+      const countAfterArt = Number(document.getElementById('vault-count').textContent);
+      const xssTriggered = Boolean(window.__xss);
+
+      // Filter by Music & search
+      document.querySelector('[data-vault-filter="music"]').click();
+      const musicFilteredCount = document.querySelectorAll('#vault-list .vault-item').length;
+      document.querySelector('[data-vault-filter="all"]').click();
+
+      // Delete first item & Undo
+      document.querySelector('#vault-list .vault-item button:last-child').click();
+      const countAfterDelete = Number(document.getElementById('vault-count').textContent);
+      document.getElementById('vault-undo-btn').click();
+      const countAfterUndo = Number(document.getElementById('vault-count').textContent);
+
+      // Reset Music, then Load saved Music snapshot back from Vault
+      document.getElementById('vault-dialog').close();
+      document.querySelector('[data-workspace="music"]').click();
+      document.getElementById('reset').click();
+      const resetEmpty = document.getElementById('output').value === '';
+      document.getElementById('vault-toggle').click();
+      document.querySelector('[data-vault-filter="music"]').click();
+      document.querySelector('#vault-list .vault-item .primary').click();
+      const loadedMusicMatches = document.getElementById('output').value === musicOutBefore;
+
+      // 50-item Vault render speed test
+      for (let i = 0; i < 48; i++) {
+        vaultItems.push({
+          id: 'perf_' + i,
+          title: 'Perf Prompt ' + i,
+          workspace: ['music','art','cinema'][i % 3],
+          generator: 'Suno · Styles',
+          prompt: 'Sample prompt body number ' + i + ' with atmospheric cues and tight rhythm.',
+          exclusions: '',
+          savedAt: new Date().toISOString(),
+          state: null
+        });
+      }
+      const t0 = performance.now();
+      document.querySelector('[data-vault-filter="all"]').click();
+      renderVault();
+      const render50Ms = Number((performance.now() - t0).toFixed(2));
+      const renderedCards = document.querySelectorAll('#vault-list .vault-item').length;
+      // Clean up test vault items
+      vaultItems = [];
+      writeVault();
+      updateVaultBadge();
+
+      return { countAfterMusic, countAfterArt, xssTriggered, musicFilteredCount, countAfterDelete, countAfterUndo, resetEmpty, loadedMusicMatches, render50Ms, renderedCards };
+    `);
+    results.metrics.vaultRender50Ms = vaultFlow.render50Ms;
+    assertCheck('Local Prompt Vault save/filter/delete+undo/round-trip restore', vaultFlow.countAfterMusic === 1 && vaultFlow.countAfterArt === 2 && !vaultFlow.xssTriggered && vaultFlow.musicFilteredCount === 1 && vaultFlow.countAfterDelete === 1 && vaultFlow.countAfterUndo === 2 && vaultFlow.resetEmpty && vaultFlow.loadedMusicMatches, `render50=${vaultFlow.render50Ms}ms`);
+    assertCheck('Vault 50-item render < 50ms & XSS-safe', !vaultFlow.xssTriggered && vaultFlow.renderedCards === 50 && vaultFlow.render50Ms < 50, `${vaultFlow.render50Ms}ms, cards=${vaultFlow.renderedCards}`);
+
     // 6. Variant, Notion, and AI Handoff endpoint security + Local Key Manager
     const dialogsFlow = await cdp.eval(`
       document.getElementById('variant').click();
@@ -398,6 +464,7 @@ async function runBrowserSuite() {
       localStorage.setItem('music-prompt-studio-v1', '{corrupt json!!!');
       localStorage.setItem('creative-prompt-studio-art', '{corrupt');
       localStorage.setItem('creative-prompt-studio-appearance', 'not-json');
+      localStorage.setItem('creative-prompt-studio-vault-v1', '{corrupt-vault');
       return { elapsedMs, revLen, budgetRespected: revLen <= 1000 };
     `);
     results.metrics.tortureMs = torture.elapsedMs;
