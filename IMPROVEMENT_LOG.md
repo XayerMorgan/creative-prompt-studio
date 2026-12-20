@@ -59,6 +59,21 @@ node tests/verify.mjs --screenshot screenshot.png
 4. **Update visible `#app-version` badge** on every shipped pass so UI, Git commit, and docs stay in lockstep.
 5. **Focus Return on Close (Added after Pass 1):** Any toggle that closes/hides a panel or drawer MUST return focus to its trigger control so keyboard users and global shortcuts never strand focus inside a hidden subtree.
 6. **Zero Dead Buttons on Partial Data (Added after Pass 2):** Whenever rendering action buttons from persisted or imported JSON, disable actions whose required nested payload is absent and provide a clear tooltip directing to the working fallback.
+7. **Schema-Agnostic Custom Cue Persistence (Added after Pass 3):** Any feature that lets users add free-text cues must audit every persistence/restore boundary (`localStorage`, Undo snapshots, Vault load, and `build`/`buildVisual` priority maps) so custom values never fail built-in lookup guards or throw `undefined.group`.
+
+## Final Evidence-Capped Scorecard (`v1.3.0`)
+| Dimension | Baseline | Final | Hard Evidence |
+| --- | :---: | :---: | --- |
+| 1. Core Value | 7 | 9 | Added Local Prompt Vault (full editable snapshots + JSON export/import), Custom Cues across Music/Art/Cinema, ElevenLabs & Hedra presets (`23/23` E2E pass). |
+| 2. UX & Flow | 6 | 9 | Hero reclaimed ~140 px above the fold (`heroTopY=80px`), 1-click Undo Reset/Delete, instant `Copied ✓` feedback, keyboard shortcuts (`Alt+1/2/3`, `Alt+V`, `/`, `Ctrl+Shift+C`). |
+| 3. Visual Craft | 7 | 8 | Live accessible budget progress bar (`ok`/`tight`/`full`), crisp `v1.3.0` version pill, clean single-row header confirmed in updated `screenshot.png`. |
+| 4. Sound & Feedback | N/A | N/A | Silent creative utility by design. |
+| 5. Performance | 8 | 9 | Deduplicated `9,070` bytes of repeated base64 WebP (`duplicateBytes=0`), `musicFlow=2.9 ms`, `Vault 50-item render=0.6 ms`, `torture=7.3 ms`, zero external deps. |
+| 6. Code & Asset Health | 6 | 8 | Added zero-dependency headless Edge CDP suite (`tests/verify.mjs`, 23 assertions), eliminated 3× base64 duplication, zero duplicate IDs, zero syntax/console errors. |
+| 7. Resilience & Data Safety | 7 | 9 | Non-destructive Undo for Reset, Reverse-Engineer load, and Vault Delete; XSS-safe DOM rendering; corrupt `localStorage` recovery; 80-char custom cue cap; local `.json` Vault backup. |
+| 8. Accessibility | 7 | 9 | Added `@media (prefers-reduced-motion: reduce)`, focus return on Display/Help drawer close, ARIA progressbar budget meter, keyboard shortcuts, preserved Dark/Light/High Contrast & 44 px targets. |
+| 9. Identity | 8 | 9 | Crisp `v1.3.0` Professor Charlie · THISISCRAZY.AI header/footer QC badge and cohesive editorial hierarchy. |
+| 10. Signature Wow | 7 | 9 | Local Prompt Vault with full editable cross-workspace snapshot restore + custom cues + 1940s era-drift analyzer makes this a true local-first creative workstation. |
 
 ## Pass History
 - *Phase 0 (`7ccf813`)* — Baseline anchored, headless Edge CDP verification harness (`tests/verify.mjs`) created, baseline screenshot captured and audited.
@@ -68,3 +83,6 @@ node tests/verify.mjs --screenshot screenshot.png
 - *Pass 2 (`v1.2.0`)* — **KEEP (Expansive Leap).**
   - **Shipped:** Full-snapshot **Local Prompt Vault** (`Vault (N)` header button, `Alt+V`, `Save to Vault` in Music/Art/Cinema, workspace filter chips, instant search, 1-click Load into Studio restoring full editable state, Copy, Delete + 1-click Undo, local `.json` Export/Import), non-destructive Undo for Reverse-Engineer → Studio loading, and version bump to `v1.2.0`.
   - **Evidence:** `21/21` headless CDP tests passing, `Vault 50-item render = 0.6 ms`, XSS injection neutralized (`textContent`-only DOM construction), corrupt vault `localStorage` recovered cleanly, zero console/page errors.
+- *Pass 3 (`v1.3.0`)* — **KEEP.**
+  - **Shipped:** Custom palette cues (`+ Add "..." as custom cue`) across Music, Art, and Cinema with full `★` pinning, `fit()` priority budgeting, `localStorage`, Undo, and Vault round-trip support; instant `Copied ✓` button feedback (rapid-double-click safe); version bump to `v1.3.0`; updated `screenshot.png`, `README.md`, and `HELP.md`.
+  - **Evidence:** `23/23` headless CDP tests passing, `0` console/page errors, `torture=7.3 ms`, `screenshot.png` visually verified.

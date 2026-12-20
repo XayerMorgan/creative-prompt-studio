@@ -1,6 +1,6 @@
-# Creative Prompt Studio — Professor Charlie Edition
+# Creative Prompt Studio — Professor Charlie Edition (`v1.3.0`)
 
-A single-file, zero-dependency HTML prompt builder for **Music**, **Art**, and **Cinema** — built for [THISISCRAZY.AI](https://www.thisiscrazy.ai/) with Professor Charlie Intelligence Architecture branding, built-in generator budgets, negative prompts, a Big Band reference guide, Catholic liturgical calendar cues, accessibility/theme controls, and local LM Studio handoff.
+A single-file, zero-dependency HTML prompt builder for **Music**, **Art**, and **Cinema** — built for [THISISCRAZY.AI](https://www.thisiscrazy.ai/) with Professor Charlie Intelligence Architecture branding, built-in generator budgets, custom palette cues, a Local Prompt Vault, negative prompts, a Big Band vs. 1940s Radio Studio Orchestra reference guide, Catholic liturgical calendar cues, accessibility/theme controls, and privacy-first loopback/CORS AI handoff.
 
 **Live Demo (GitHub Pages):** https://xayermorgan.github.io/creative-prompt-studio/  
 **Featured on:** https://www.thisiscrazy.ai/
@@ -15,12 +15,13 @@ A single-file, zero-dependency HTML prompt builder for **Music**, **Art**, and *
   - **Art** — Subject, emotional goal, mood, starter recipes, visual palette, Catholic liturgical motifs, and Advanced craft controls.
   - **Cinema** — Scene brief, pacing, mood, starter recipes, cinematography palette, Catholic liturgical framing cues, and Advanced camera/lighting controls.
 - **Muggle vs. Advanced Mode** — Switch seamlessly between a guided workflow (`Muggle`) and full technical controls (`Advanced`).
-- **Smart Character Budgets & Pinning (`★`)** — Built-in presets for Suno, Udio, Magnific (image & video), Midjourney, OpenAI GPT Image, Runway, Google Veo, and Luma Dream Machine. Pin (`★`) must-keep cues so tighter character budgets preserve them first.
+- **Smart Character Budgets, Live Meter & Pinning (`★`)** — Built-in presets for Suno, Udio, **ElevenLabs (Music / SFX)**, Magnific (image & video), Midjourney, OpenAI GPT Image, Runway, Google Veo, Luma Dream Machine, and **Hedra (Character / Video)**. Includes a live accessible budget meter, custom cue creation right from palette search, and `★` pinning so tighter budgets preserve essentials first.
+- **Local Prompt Vault & Non-Destructive Undo** — Save full editable studio snapshots (brief, cues, custom cues, pins, exclusions, generator) across Music, Art, and Cinema in `localStorage` or export/import as `.json`. Filter, search, 1-click Load back into the studio, or Undo accidental resets and deletes.
 - **Negative Prompts** — Enter natural exclusions (`No piano, no strings`) and copy a clean formatted exclusion list or include an inline "avoid" clause inside the main budget.
-- **Export, Variants & Privacy-First AI Handoff**
-  - Copy prompt, save as `.txt`, format a Notion card, or generate directed prompt variants.
-  - Hand off to ChatGPT, Gemini, or a **local LM Studio** server (strictly restricted to loopback addresses such as `http://127.0.0.1:1234`).
-- **Accessibility & Themes (WCAG 2.2 AA)** — Dark, Light, High Contrast, and Match Device themes; Standard / Large / Extra Large text; 44×44 px large click/touch targets; sticky-output toggle; keyboard skip links; and a consistent header **Help** button.
+- **Reverse-Engineer, Variants & Privacy-First AI Handoff**
+  - Copy prompt (with instant `Copied ✓` feedback), save as `.txt`, format a Notion card, build directed prompt variants, or reverse-engineer pasted prompts for era/ensemble drift (including Classic 1940s Big Band vs. 1940s Radio Studio Orchestra).
+  - Hand off to ChatGPT, Gemini, loopback LLMs (**LM Studio** `:1234`, **Ollama** `:11434`), or explicit `https://` CORS APIs with a local `.json` key/profile manager.
+- **Accessibility, Themes & Shortcuts (WCAG 2.2 AA)** — Dark, Light, High Contrast, and Match Device themes via the compact **Display** header toggle; Standard / Large / Extra Large text; 44×44 px large click/touch targets; `prefers-reduced-motion` support; sticky-output toggle; keyboard skip links; and shortcuts (`Alt+1/2/3`, `Alt+V`, `/`, `Ctrl+Shift+C`, `Esc`).
 
 ## Running Locally (Privacy-First)
 
@@ -58,11 +59,13 @@ No build step, server, or internet connection required:
 
 ```text
 .
-├── index.html       # Complete, self-contained single-file app + embedded help guide
-├── screenshot.png   # Live application preview
-├── README.md        # Project overview, local run & secure embed guide
-├── HELP.md          # Standalone Markdown copy of the in-app Help & Reference Guide
-└── LICENSE          # MIT License
+├── index.html         # Complete, self-contained single-file app (v1.3.0) + embedded help guide
+├── screenshot.png     # Live application preview
+├── README.md          # Project overview, local run & secure embed guide
+├── HELP.md            # Standalone Markdown copy of the in-app Help & Reference Guide
+├── IMPROVEMENT_LOG.md # Recursive self-improvement baseline, scorecard & pass history
+├── tests/verify.mjs   # Zero-dependency headless Edge/Chromium CDP verification suite
+└── LICENSE            # MIT License
 ```
 
 ## License

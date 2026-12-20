@@ -69,15 +69,22 @@ Available across **Music**, **Art**, and **Cinema**:
 - **Art** suggests visual motifs and liturgical colors; **Cinema** suggests framing, pacing, and sound.
 - *Note:* These are creative cues. For actual worship planning, confirm prescribed texts and local observances with your parish ([USCCB Liturgical Year and Calendar](https://www.usccb.org/prayer-worship/liturgical-year)).
 
-## Appearance & Accessibility
+## Appearance, Accessibility & Keyboard Shortcuts
 
-Open **Appearance and accessibility** to adjust:
+Click **Display** in the header to adjust:
 
 - **Color theme:** Dark, Light, High contrast, or Match device.
 - **Text size:** Standard, Large (112.5%), or Extra large (125%).
 - **Larger click and touch targets:** Enlarges controls to at least 44×44 CSS px.
 - **Keep output in page flow:** Turns off sticky positioning on the Prompt Output column.
-- **Keyboard navigation:** Press `Tab` at the top of the page for skip links to the active creative brief or prompt output; press `Esc` to close dialogs or reset confirmations.
+- **Reduced motion:** Automatically respects your OS `prefers-reduced-motion` preference.
+- **Keyboard shortcuts:** Press `Tab` at the top of the page for skip links, `/` to focus palette search (and add custom cues), `Alt+1` / `Alt+2` / `Alt+3` to switch Art / Cinema / Music, `Alt+V` to open the Local Prompt Vault, `Ctrl+Shift+C` to copy the active prompt, and `Esc` to close dialogs or confirmations.
+
+## Local Prompt Vault, Custom Cues & Undo (`v1.3.0`)
+
+- **Local Prompt Vault (`Vault` / `Alt+V`):** Click **Save to Vault** on any prompt to save a full editable snapshot (brief, selected & custom cues, pins, exclusions, and generator) in your browser's `localStorage`. Filter by workspace, search, 1-click **Load into Studio**, **Copy**, **Delete** (with 1-click Undo), or **Export / Import `.json`** backups locally.
+- **Custom Palette Cues:** Type any term in **Search palette** across Music, Art, or Cinema — if it isn't in the built-in catalog, click **+ Add "..." as custom cue** to add, pin (`★`), and persist it alongside built-in cues.
+- **Non-Destructive Undo:** Clicking **Reset** (or loading Reverse-Engineered parts into Music Studio) offers a 1-click **Undo** banner so you never lose a draft by mistake.
 
 ## Export, Reverse-Engineering & Loopback / CORS / API Key Handoff
 
