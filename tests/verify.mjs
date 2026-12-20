@@ -494,6 +494,38 @@ async function runBrowserSuite() {
     assertCheck('Custom cues work across Music & Art and round-trip via Vault', pass3Flow.musicAddVisible && pass3Flow.musicHasCustom && pass3Flow.artHasCustom && pass3Flow.artCustomRestoredFromVault && pass3Flow.longCueCapped, JSON.stringify(pass3Flow));
     assertCheck('Copy button flash feedback preserves original label on rapid double-click', pass3Flow.flashedText === 'Copied ✓' && pass3Flow.origPreserved);
 
+    // 5d. Pin-aware Inspire / Remix across Music & Art + Undo
+    const inspireFlow = await cdp.eval(`
+      const t0 = performance.now();
+      document.querySelector('[data-workspace="music"]').click();
+      document.getElementById('reset').click();
+      selected.set('Muted trumpet', true);
+      selected.set('Synthwave', false);
+      renderSelections(); update();
+      const beforeRemix = document.getElementById('output').value;
+      document.getElementById('inspire').click();
+      const keptPinnedMusic = selected.has('Muted trumpet') && selected.get('Muted trumpet') === true;
+      const musicRemixedCount = selected.size;
+      const musicBadge = document.getElementById('selection-count').textContent;
+      document.getElementById('music-undo-btn').click();
+      const musicUndoExact = document.getElementById('output').value === beforeRemix;
+
+      document.querySelector('[data-workspace="art"]').click();
+      draft().selected.clear();
+      draft().selected.set('Window light', true);
+      renderVisualSelection(); updateVisual();
+      const beforeArtRemix = document.getElementById('visual-output').value;
+      document.getElementById('visual-inspire').click();
+      const keptPinnedArt = draft().selected.has('Window light') && draft().selected.get('Window light') === true;
+      const artRemixedCount = draft().selected.size;
+      document.getElementById('visual-undo-btn').click();
+      const artUndoExact = document.getElementById('visual-output').value === beforeArtRemix;
+      document.querySelector('[data-workspace="music"]').click();
+      const elapsedMs = Number((performance.now() - t0).toFixed(2));
+      return { keptPinnedMusic, musicRemixedCount, musicBadge, musicUndoExact, keptPinnedArt, artRemixedCount, artUndoExact, elapsedMs };
+    `);
+    assertCheck('Pin-aware Inspire / Remix preserves ★ pins & supports 1-click Undo (Music & Art)', inspireFlow.keptPinnedMusic && inspireFlow.musicRemixedCount >= 5 && inspireFlow.musicBadge.includes('★') && inspireFlow.musicUndoExact && inspireFlow.keptPinnedArt && inspireFlow.artRemixedCount >= 5 && inspireFlow.artUndoExact, `${inspireFlow.elapsedMs}ms, music=${inspireFlow.musicRemixedCount}, art=${inspireFlow.artRemixedCount}`);
+
     // 6. Variant, Notion, and AI Handoff endpoint security + Local Key Manager
     const dialogsFlow = await cdp.eval(`
       document.getElementById('variant').click();

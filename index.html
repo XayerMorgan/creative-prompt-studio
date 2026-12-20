@@ -120,7 +120,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </nav>
 
 <main>
-<header><div class="brand-lockup" title="Professor Charlie · Intelligence Architecture"><img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-avatar" width="42" height="42"><div class="brand-text"><span class="brand-title">CREATIVE PROMPT STUDIO <span id="app-version" class="version-pill" title="Creative Prompt Studio build version">v1.5.0</span></span><span class="brand-sub">Professor Charlie · <a href="https://www.thisiscrazy.ai/" target="_blank" rel="noopener noreferrer">THISISCRAZY.AI ↗</a></span></div></div><nav class="row workspace-nav" aria-label="Creative workspace"><button type="button" data-workspace="art" aria-pressed="false" title="Art workspace (Alt+1)">Art</button><button type="button" data-workspace="cinema" aria-pressed="false" title="Cinema workspace (Alt+2)">Cinema</button><button type="button" data-workspace="music" aria-pressed="true" title="Music workspace (Alt+3)">Music</button></nav><div class="row" role="group" aria-label="Editing mode and studio actions"><button type="button" data-mode="basic" aria-pressed="true" title="Guided mode with essential controls">Muggle</button><button type="button" data-mode="advanced" aria-pressed="false" title="Show technical craft controls">Advanced</button><button id="vault-toggle" type="button" title="Open Local Prompt Vault (Alt+V)">Vault (<span id="vault-count">0</span>)</button><button id="display-toggle" type="button" aria-expanded="false" aria-controls="studio-preferences" title="Theme, text size, and accessibility">Display</button><button id="help-toggle" type="button" aria-expanded="false" aria-controls="studio-help">Help</button><button id="reset-all" type="button" aria-expanded="false" aria-controls="reset-confirmation">Reset all</button></div></header>
+<header><div class="brand-lockup" title="Professor Charlie · Intelligence Architecture"><img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-avatar" width="42" height="42"><div class="brand-text"><span class="brand-title">CREATIVE PROMPT STUDIO <span id="app-version" class="version-pill" title="Creative Prompt Studio build version">v1.6.0</span></span><span class="brand-sub">Professor Charlie · <a href="https://www.thisiscrazy.ai/" target="_blank" rel="noopener noreferrer">THISISCRAZY.AI ↗</a></span></div></div><nav class="row workspace-nav" aria-label="Creative workspace"><button type="button" data-workspace="art" aria-pressed="false" title="Art workspace (Alt+1)">Art</button><button type="button" data-workspace="cinema" aria-pressed="false" title="Cinema workspace (Alt+2)">Cinema</button><button type="button" data-workspace="music" aria-pressed="true" title="Music workspace (Alt+3)">Music</button></nav><div class="row" role="group" aria-label="Editing mode and studio actions"><button type="button" data-mode="basic" aria-pressed="true" title="Guided mode with essential controls">Muggle</button><button type="button" data-mode="advanced" aria-pressed="false" title="Show technical craft controls">Advanced</button><button id="vault-toggle" type="button" title="Open Local Prompt Vault (Alt+V)">Vault (<span id="vault-count">0</span>)</button><button id="display-toggle" type="button" aria-expanded="false" aria-controls="studio-preferences" title="Theme, text size, and accessibility">Display</button><button id="help-toggle" type="button" aria-expanded="false" aria-controls="studio-help">Help</button><button id="reset-all" type="button" aria-expanded="false" aria-controls="reset-confirmation">Reset all</button></div></header>
 <details id="studio-preferences" class="panel preferences" hidden>
 <summary>Appearance and accessibility</summary>
 <div class="grid dialog-actions">
@@ -216,7 +216,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <div class="layout">
 <div class="stack">
 <section class="panel">
-<div class="row spread"><h2>Creative brief</h2><div class="row"><button id="open-reverse" type="button">Reverse-engineer prompt</button><button id="reset" type="button">Reset</button></div></div>
+<div class="row spread"><h2>Creative brief</h2><div class="row"><button id="inspire" type="button" title="Remix unpinned cues while keeping ★ pinned cues">Inspire / Remix</button><button id="open-reverse" type="button">Reverse-engineer prompt</button><button id="reset" type="button">Reset</button></div></div>
 <div class="grid">
 <label class="wide">Song idea<input id="idea" maxlength="500" placeholder="A long drive home after years away"></label>
 <label>Emotional goal<select id="goal"></select></label>
@@ -248,7 +248,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <div id="matches" class="row chips"></div>
 <div class="row spread"><small id="resultCount"></small><button id="more" hidden>Show more</button></div>
 </section>
-<section class="panel"><h2>Selected sounds</h2><small>Pin a sound to give it priority when space is tight.</small><div id="selection" class="row chips"></div></section>
+<section class="panel"><div class="row spread"><h2>Selected sounds</h2><span id="selection-count" class="stat"></span></div><small>Pin a sound to give it priority when space is tight or when remixing.</small><div id="selection" class="row chips"></div></section>
 </div>
 <div class="panel output">
 <div class="row spread"><h2>Prompt output</h2><span id="count" class="stat"></span></div>
@@ -281,7 +281,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <div class="layout">
 <div class="stack">
 <section class="panel">
-<div class="row spread"><h2>Creative brief</h2><div class="row"><button id="visual-open-reverse" type="button">Reverse-engineer prompt</button><button id="visual-reset">Reset</button></div></div>
+<div class="row spread"><h2>Creative brief</h2><div class="row"><button id="visual-inspire" type="button" title="Remix unpinned cues while keeping ★ pinned cues">Inspire / Remix</button><button id="visual-open-reverse" type="button">Reverse-engineer prompt</button><button id="visual-reset">Reset</button></div></div>
 <div class="grid">
 <label class="wide"><span id="visual-subject-label"></span><input id="visual-subject" maxlength="500"></label>
 <label>Emotional goal<select id="visual-goal"></select></label>
@@ -305,7 +305,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <div id="visual-matches" class="row chips"></div>
 <div class="row spread"><small id="visual-results"></small><button id="visual-more" hidden>Show more</button></div>
 </section>
-<section class="panel"><h2>Selected cues</h2><small>Pin a cue to give it priority when space is tight.</small><div id="visual-selection" class="row chips"></div></section>
+<section class="panel"><div class="row spread"><h2>Selected cues</h2><span id="visual-selection-count" class="stat"></span></div><small>Pin a cue to give it priority when space is tight or when remixing.</small><div id="visual-selection" class="row chips"></div></section>
 </div>
 <section class="panel output">
 <div class="row spread"><h2>Prompt output</h2><span id="visual-count" class="stat"></span></div>
@@ -493,7 +493,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-footer-avatar" width="38" height="38">
 <div class="brand-text">
 <strong style="color:var(--ink)">Professor Charlie Intelligence Architecture</strong>
-<span class="brand-sub">Creative Prompt Studio <span id="footer-version">v1.5.0</span> · Music, Art &amp; Cinema</span>
+<span class="brand-sub">Creative Prompt Studio <span id="footer-version">v1.6.0</span> · Music, Art &amp; Cinema</span>
 </div>
 </div>
 <div class="charlie-footer-meta">
@@ -507,7 +507,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </main>
 <script>
 'use strict';
-const APP_VERSION = 'v1.5.0';
+const APP_VERSION = 'v1.6.0';
 const charlieIconHref = document.querySelector('link[rel="icon"]')?.getAttribute('href') || '';
 if (charlieIconHref) {
   document.querySelectorAll('[data-charlie-avatar]').forEach(img => { img.src = charlieIconHref; });
@@ -843,6 +843,8 @@ function renderPalette() {
   $('more').hidden=visible>=candidates.length;
 }
 function renderSelections(){
+  const pinnedCount = [...selected.values()].filter(Boolean).length;
+  if ($('selection-count')) $('selection-count').textContent = selected.size ? `${selected.size} selected${pinnedCount ? ` · ${pinnedCount} ★` : ''}` : '';
   $('selection').replaceChildren(...[...selected].map(([name,pinned])=>{
     const element=document.createElement('span');
     element.className='token';
@@ -947,6 +949,41 @@ $('music-undo-btn').addEventListener('click',()=>{
   lastMusicSnapshot = null;
   $('music-undo-banner').hidden = true;
   $('status').textContent = 'Music draft restored.';
+});
+function pickRandom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+$('inspire').addEventListener('click',()=>{
+  const prevSnap = captureMusicSnapshot();
+  const hadContent = Boolean($('output').value.trim() || selected.size);
+  const pinnedEntries = [...selected.entries()].filter(([,p]) => p);
+  selected.clear();
+  for (const [k, p] of pinnedEntries) selected.set(k, p);
+  if (!$('goal').value) {
+    const goalKeys = Object.keys(goals).filter(Boolean);
+    $('goal').value = pickRandom(goalKeys);
+  }
+  const instrumental = $('voice').value === 'instrumental, no vocals';
+  const hasNoDrums = selected.has('No drums');
+  const groups = ['Genre','Era','Mood','Instrument','Production','Groove'];
+  let added = 0;
+  for (const g of groups) {
+    if (added >= 4) break;
+    if (g === 'Groove' && hasNoDrums) continue;
+    const pool = (palette[g] || []).filter(name => !selected.has(name) && !(instrumental && /choir|vocoder/i.test(name)) && name !== 'No drums');
+    if (pool.length) {
+      selected.set(pickRandom(pool), false);
+      added++;
+    }
+  }
+  $('preset').value = '';
+  renderPalette(); renderSelections(); update();
+  if (hadContent) {
+    lastMusicSnapshot = prevSnap;
+    $('music-undo-text').textContent = `Remixed ${added} fresh cues (kept ${pinnedEntries.length} ★ pinned).`;
+    $('music-undo-banner').hidden = false;
+  }
+  $('status').textContent = `Inspired ${added} new cues${pinnedEntries.length ? ` while keeping ${pinnedEntries.length} ★ pinned` : ''}.`;
 });
 function flashCopiedButton(btn) {
   if (!btn) return;
@@ -1216,6 +1253,8 @@ function renderVisualPalette() {
 }
 function renderVisualSelection() {
   const state=draft();
+  const pinnedCount = [...state.selected.values()].filter(Boolean).length;
+  if ($('visual-selection-count')) $('visual-selection-count').textContent = state.selected.size ? `${state.selected.size} selected${pinnedCount ? ` · ${pinnedCount} ★` : ''}` : '';
   visual('selection').replaceChildren(...[...state.selected].map(([cue,pinned])=>{
     const element=document.createElement('span');
     element.className='token';
@@ -1378,6 +1417,43 @@ $('visual-undo-btn').addEventListener('click',()=>{
   renderVisualWorkspace();
   saveVisual();
   visual('status').textContent = profile().name + ' draft restored.';
+});
+$('visual-inspire').addEventListener('click',()=>{
+  const state = draft(), prof = profile();
+  const hadContent = Boolean(visual('output').value.trim() || state.selected.size);
+  if (hadContent) {
+    lastVisualSnapshots[workspace] = {
+      ...state,
+      selected: new Map(state.selected),
+      details: { ...state.details }
+    };
+  }
+  const pinnedEntries = [...state.selected.entries()].filter(([,p]) => p);
+  state.selected.clear();
+  for (const [k, p] of pinnedEntries) state.selected.set(k, p);
+  if (!state.goal) state.goal = pickRandom(prof.goals);
+  if (!state.mood) state.mood = pickRandom(prof.moods);
+  const pinnedLower = pinnedEntries.map(([k]) => k.toLowerCase()).join(' ');
+  const hasLockedOff = /locked-off camera/.test(pinnedLower);
+  const hasHighKey = /high-key/.test(pinnedLower);
+  const hasLowKey = /low-key/.test(pinnedLower);
+  const groups = Object.keys(prof.palette);
+  let added = 0;
+  for (const g of groups) {
+    if (added >= 4) break;
+    const pool = prof.entries.filter(e => e.group === g && !state.selected.has(e.cue) && !(hasLockedOff && /dolly|handheld|pan|tilt|tracking|orbit|crane|aerial/i.test(e.cue)) && !(hasHighKey && /low-key/i.test(e.cue)) && !(hasLowKey && /high-key/i.test(e.cue)));
+    if (pool.length) {
+      state.selected.set(pickRandom(pool).cue, false);
+      added++;
+    }
+  }
+  renderVisualWorkspace();
+  saveVisual();
+  if (hadContent) {
+    $('visual-undo-text').textContent = `Remixed ${added} fresh ${prof.name} cues (kept ${pinnedEntries.length} ★ pinned).`;
+    $('visual-undo-banner').hidden = false;
+  }
+  visual('status').textContent = `Inspired ${added} new ${prof.name} cues${pinnedEntries.length ? ` while keeping ${pinnedEntries.length} ★ pinned` : ''}.`;
 });
 document.querySelectorAll('[data-workspace]').forEach(el=>el.addEventListener('click',()=>setWorkspace(el.dataset.workspace)));
 let initialWorkspace='music';
