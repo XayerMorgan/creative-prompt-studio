@@ -57,6 +57,10 @@ node tests/verify.mjs --screenshot screenshot.png
 2. **Keep `index.html` 100% self-contained** (zero external scripts/styles/fonts, zero native `alert()`/`confirm()`/`prompt()`).
 3. **Every new feature must add corresponding assertions** to `tests/verify.mjs` including hostile/edge inputs.
 4. **Update visible `#app-version` badge** on every shipped pass so UI, Git commit, and docs stay in lockstep.
+5. **Focus Return on Close (Added after Pass 1):** Any toggle that closes/hides a panel or drawer MUST return focus to its trigger control so keyboard users and global shortcuts never strand focus inside a hidden subtree.
 
 ## Pass History
 - *Phase 0 (`7ccf813`)* — Baseline anchored, headless Edge CDP verification harness (`tests/verify.mjs`) created, baseline screenshot captured and audited.
+- *Pass 1 (`v1.1.0`)* — **KEEP.**
+  - **Shipped:** Visible `#app-version` badge (`v1.1.0`), compact header `Display` & `Help` toggles (reclaimed ~140 px above the fold, `heroTopY=80px`), non-destructive 1-click Undo for Music/Art/Cinema Reset, single-source base64 WebP avatar deduplication (`duplicateDataUriBytes: 9,070 → 0`), `@media (prefers-reduced-motion: reduce)`, ElevenLabs Music/SFX & Hedra Character/Video generator presets, live accessible character-budget progress bar, and keyboard shortcuts (`Alt+1/2/3`, `/`, `Ctrl+Shift+C`).
+  - **Evidence:** `19/19` headless CDP tests passing, `0` console/page errors, `musicFlow=1.9 ms`, `torture=13.1 ms`, `pass1.png` visual diff confirmed full Creative Brief + Output + Copy button above the fold.

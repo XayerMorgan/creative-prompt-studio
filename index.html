@@ -78,7 +78,16 @@ button:disabled{cursor:default}
 .local-guide li{margin:.3em 0}
 .local-guide code{background:var(--panel);border:1px solid var(--edge);border-radius:4px;padding:1px 5px;font-size:.82em;color:var(--ink)}
 dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
+.version-pill{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;border:1px solid var(--edge);background:var(--panel);color:var(--accent);font:700 .6875rem ui-monospace,monospace;letter-spacing:.04em;vertical-align:middle;margin-left:6px}
+.budget-bar{position:relative;height:7px;border-radius:999px;background:var(--control);border:1px solid var(--edge);overflow:hidden;margin:8px 0 4px}
+.budget-fill{height:100%;width:0%;background:var(--accent);transition:width .18s ease}
+.budget-bar[data-state=tight] .budget-fill{background:#f5c451}
+.budget-bar[data-state=full] .budget-fill{background:#ff7b72}
+.budget-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.75rem;color:var(--muted);margin-bottom:10px}
+.undo-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;padding:10px 12px;border:1px solid var(--accent);border-radius:10px;background:var(--control);color:var(--ink);font-size:.875rem}
+.kbd{display:inline-block;padding:1px 5px;border:1px solid var(--edge);border-radius:5px;background:var(--control);font:.75rem ui-monospace,monospace;color:var(--ink)}
 @media(max-width:480px){.brand-title{font-size:.8125rem}.charlie-avatar{width:36px;height:36px}.charlie-footer{justify-content:center;text-align:center}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){
   button[aria-pressed=true],.primary{outline:2px solid Highlight;outline-offset:-3px}
   :where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid Highlight;outline-offset:3px}
@@ -92,8 +101,8 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </nav>
 
 <main>
-<header><div class="brand-lockup" title="Professor Charlie · Intelligence Architecture"><img src="data:image/webp;base64,UklGRi4NAABXRUJQVlA4ICINAAAQLwCdASpgAGAAPmEkjkUkIiEZyo6QQAYEsZaGQWv7NLA84c0/tt1hDW/f/Od+T0kbcPnrdOn9ADpqbOz3bfcfAnxje2f2v9z/Od7ovRXmF9Nn3X9588P+F4J/FLUR/Hv5z/sPRc+I7UnXv8p6Avup9b/3nhj/4Xo79jfYD4H30j2AP0L6sP97/8fMl9Sf+X/SfAj/M/7l/3OCXWa18LqVPLm80pOi7zOWx6+Sz/92hywQ7BMqsLTlPexvso2NFHyMjGrOD3B41vwME+jOyDf+T3yujg/YB54phjlA7vB7dNSbAYifC2W0goKvBNco18oiWLkOOXbI/m1YMCuC1SuB00wGsyXmG9o+YdwlbSwb/IPBlM6bwQ6UC+IR0yuioavWWaog0Fzl0b4bwFsndaynvoQQ37GGdoAx/Ns6UR4a7oi8JC5BHJCdfAP264HiVberdVn1ryfZ00QhQIj6Bt/ViK180G8byGLpxvQyeK2dhT6ZOKE/etDew3n+vnUuK4XgAP7+S9oiVJ9hXY8FCjrbdcB52/fS59nulLQHV6g2HnTWZzibA3O1Z2yxBm86UFejiSs8+xbc0JkiJKQ75KyQEizNOYUGkZ7TlUYItNIm2v7C919aQOD8JzT6t5cJCmK9Ob4YzyKxveu1Y5YsYwXLoKIcJBi4FRi4i3XoEgLifyyIbDKbAmrXyE/1FGTZvyp8tUSULq4Y6Lx5LY2sZdBi3ja0jL7JN1HK3yebl3sCBZGiemIIZdwEEByMapcRwCYUDKAIEWouhTMgaMspskcYxB7LZewzPICKB79SSfrU4ZmfIWbwDMOcvfn92EKVnNWsvd1bkEm8Bkke0/mzWQEalbkMOaK2m8v4IidPWA9kon0GJeUxic7F5qj3zmUrbpy36xkiBW00U/Lp/EGFlQV3n32o+Fmpmo8s6G1BgGDktSwzuihppYGcbkusEi6GJc7boRTykoddhWmaWH6rfbuP/k9O23mB1eR2wrcxAgv/ItQimfQdCV7dH3Td+bXTIIwxa83ZKbrnUqZeIKZ0XT3O2t/k0koVQVSr3eNkILgLBHAG5PVZ6+RCmJ1xqIdgGXEyws4JFqYOFelUdTPs4XBwrfFQ/6ntMjtPFxe39m2Q/Yl/eB/zfSHuOBmsw8zAnUy263VzsGDx8+Bh2Xjyh3TTI6NHMpxJbTjfyc23wkQ76zLu5Cf3Uqtm3eqgUv7wu81qTaND5i2ZjwuOs09mPyRU9OUCpe4s5HgzlQUC549gi5YK9AZKVUaaUD8329wzlaszCRenYrXozlFLOCC5ZIJIxUfHTjVbtEJ1zxw7VGVFJaf3uA9QJ2Oh4wsBDjFdLC8tHGuGFFlOvTiI0QpjvOnKdWLaPMOi7gRS6gQ5tc8s5jbw1YTvH+WUYFA6OWnhKp9Pp1ZC1PZXveUi1ZSvZtezYWNbIDHefnCbyhfbWoub3Vp6f1hWdUmDcnb60DtbhQ47KHv4HToQAZ1QjV4UFuDPAM8Ex3Dtp2kENdH+SPF6meTVZKg9KxnTCmshQRZvjyyfoZP+MAH2wfJ+yMNqbgyelr05hXD7+KxYLmhafnIv0RZii/3lBn8dxb1wGCvM6Gs9+FZ7sFQbZULds8QUHlmy6r5gX/UMt/KgZDxtTnEL6AKfxZMYdbxvJQ8J16pxaf05qiuS4OEiz82tq4XqHCNYW+kUX4YO/h6E5SQ3wJ1Hx0dgvz6Dki1FruLSS9Q4to9nA9pT0vxxL3L4jf0A1QVMZNXYxATd0++9GmCJzwwfAMOxcME9j94+VgO0pvETuYJDz+7QBkVIdXbt7EpUxcx8We2r6D6CcQtvRhFCQ3B94LTT8+m+pqW6wGcKXEX9Bz9HGw33Uh7p4V6qwqQs0hcocQG0DdRtyujROjcl8bXX2ccYEU0PJMv1zw9WOySHjqM2+j1eWRJ290/SdApev6Z8Nr2b5e90ZwoLaGymQOQvvSobzvCZYGC5eAKNvF6Pk2SMvS7Vn99T07/bXv+wpmLxAJtJrUfL/h04HCkKHR3xX4JMG4ePxGeqylV8VarNLH3kAlGVARJ2R7L5HzFtrEmqy8df7Gjy7nsZCzanL4UGTo+62gOkAJVyT1KJeMxpDj+3psIGeSIR7VgoARrebKtH/2O2ECh2QOYFHDk4Exu+Moy+/ehmDXOCxIbx7BpVnAbexKu9RRwr9RGogVHgukFKiAYJiDuJIqW2XCr98dqOY1uV4ZazPhEjyqxEHjol9uX3QcIxxnY5kqZ0sZwq6oDExNVyVsHBfngKhmBX6IxipXSFc1r9EEdSZ13y65URKuCTax6Op8xtqIRFcD1OsBgfcL3aPqlLaHkIutHjmq2F42IFdb90zFrib27CXjUiOeSHxRwqCsnjwNOH1oa9qky0zt4DhIm7JKRw7Wu9wt8ldYiUh/V10asUiCAbqCEAN4Xq1EAe1ToqcSCgRqXuy6FkYyPmHOBOX9x0RUSe1WEq8Io4eWdgdyr3lufDgRhdrv49DsdPllbGotKBUD3N6WknRvEWxk5D7u3uCIxCXxiRwVYSPVP3weNHdeiiAdLJqfFBAyVk6wfH92unYigDsFzNXqE+I1D6uo910Lkn1LGo/ny82qguv2+oBo3fShbPdeGLPcioNS8H7VEEORqEhk1rCYfhYFdFMikOu9Vn3gJy1AHPBXqkzOuPQbMj8floa0M3tqxrs6fSyEGvmgDSLCwv5mFJkF+zedPfWtKWdQ8rWs3Q0ogwuMbZUFjsnqenkaU+HPgX/f38bWKe7vzRS/SF5wxKOoa8M4NuaezRHhT4bTJWKHXfRh9En1y0CVzHP7wWVcVDCBFol5otNP6+O+0GX2jCinJ0wtXYVXrefQlJuY8fKhHo4XgkcST37Y5RhoBz8w9jArmcMjSvJr1p7yHEWwl8nlhw3t+7WO0xoZmLgTr9cHvpkI16qDsZcg1uTFMoSQbBidMdueUfMhOlK+Dcc5jYy9MFK38VcxovGxJnK0Lkx9/kIxDVjyhzW8UILtcKDqG52VC6mDMOUFoZKw4filyUfSskggDWIzsLJQlsbxDu6ilv7u+cLF7aTGIddJEmerbTsNmOEAV2hEK0zJePW+yRDKeGlDap1SVL9ooLboh4AGWoXuATHuWDPvpeOv7fpLRdcZ+5vZqtmYv1PQ1q3GFPP58mxWipWCvM95h+KC763sE5dhLuUruLtIEqUIedl3mu/nQQpDQNyERJnv6WLWaP8p/NNxVNAifxFlfTEyLSCEhoo+3QpqRcOP/jVyk+AR9S4KDN7ZRKVO6d/MGusTsYq6A73VePtKu0rHNzXR2XyygCnu7k02Zl7/OyWlYjm0K00ppzxY1rDud0UICxgepBSzsQB4uKgvnQJsy0/mwJL+bUVjzrXpIcftz7ndhWGCsdODTWcSAoYzNSlagzyZ03GXT0V5jjk7ZK1hYWmLo8zCk//T4KJ+gvZ7vb7NYsHCl+bhhtTG/3A3hWnRo5iyMFIMQ9Xg1TIkt1BknOFoLoefldNLkXDwBDVsFbkzlqhv15x3a2wIGRiMeFcMCHbQgwha0RK3MqR/U1U8ZRsdaB96n6PfdesTX+vbgXo1j7ZnVkVTSdL4JdO63NmFyuwH/oeV5i6gTg02hdxS6PO3H5Cr2CX83dT65XHNa74ieiLFo2xXfOU4StU+aBEMLrrguk7B9O1a0h0W8GEFsVHFOgHM6LjDlwMH44FIPJMEKPO+9dSyC3f56K4VVeWJ6Fv9ZJSDy/atvULaBG790GOfHLka/1/mLt7eg1fAaVoqTvrIYdGrrUChlYtr5kNlueRTc0l8zAWwJ55Jf5N3gV5T8XHbncunFg1mNlPrWE3ZmB+XGUmUP5nEJVnpy5URCqMvF5gn0S2K9J3GsJ9lEtuow233ghpDyjz/Ix0d/kmr7jncwpei5qrszW+GEsL3n68bq8lgXGr9Pn9qTvf3z3+fFZPe25rTJuPkVvbluLj0GAj2osaKqa1Ugv9+Zz+pOObYVdrSpOHh+zFqxVw/wIarsG/ME9YUyPTp9meA+EKJqDk6hfLDJmQO2qwspFtKMyNeSltoNA4D12mutHIJn1wFtPnC/EVETmW7efUT6Zuc6avk1LQC7AwjIjOl3GuSiSLHc8jG9QWPgpBlWbfqcklU9MBeBVwcsMohBAYHPG24CixyzSjaIpUg57ixKoBWVX4P0nJ2g/XQUzrKXuI1+hKbv8vKS1//1+mITVo4xQK5PleLUYd07OcFN7mUzSX1vwcWz7jGoXgitLX/oAXAy38+RknoSIGCEjy2xaJARKQ/OhCBhx5RyMdj734zuTgAOm/Y+0rCx3FuQDVFLxboaDvjKM1zUko0yqROoqzj1on67tHowoqP3OwZW7yPwQD7zjAq26s3m9a0TBylqV49Jx/xb0CE6+B9JQ8vZopbIdvYgiSIsLwiOlyg7525+ND0W3zTVZGycsC09zuTW0COpWkSIt4yZ/EAW5VB7fRpcM6h9oAA==" alt="Professor Charlie" class="charlie-avatar" width="42" height="42"><div class="brand-text"><span class="brand-title">CREATIVE PROMPT STUDIO</span><span class="brand-sub">Professor Charlie · <a href="https://www.thisiscrazy.ai/" target="_blank" rel="noopener noreferrer">THISISCRAZY.AI ↗</a></span></div></div><nav class="row workspace-nav" aria-label="Creative workspace"><button type="button" data-workspace="art" aria-pressed="false">Art</button><button type="button" data-workspace="cinema" aria-pressed="false">Cinema</button><button type="button" data-workspace="music" aria-pressed="true">Music</button></nav><div class="row" role="group" aria-label="Editing mode and studio actions"><button type="button" data-mode="basic" aria-pressed="true" title="Guided mode with essential controls">Muggle</button><button type="button" data-mode="advanced" aria-pressed="false" title="Show technical craft controls">Advanced</button><button id="help-toggle" type="button" aria-expanded="false" aria-controls="studio-help">Help</button><button id="reset-all" type="button" aria-expanded="false" aria-controls="reset-confirmation">Reset all</button></div></header>
-<details class="panel preferences">
+<header><div class="brand-lockup" title="Professor Charlie · Intelligence Architecture"><img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-avatar" width="42" height="42"><div class="brand-text"><span class="brand-title">CREATIVE PROMPT STUDIO <span id="app-version" class="version-pill" title="Creative Prompt Studio build version">v1.1.0</span></span><span class="brand-sub">Professor Charlie · <a href="https://www.thisiscrazy.ai/" target="_blank" rel="noopener noreferrer">THISISCRAZY.AI ↗</a></span></div></div><nav class="row workspace-nav" aria-label="Creative workspace"><button type="button" data-workspace="art" aria-pressed="false" title="Art workspace (Alt+1)">Art</button><button type="button" data-workspace="cinema" aria-pressed="false" title="Cinema workspace (Alt+2)">Cinema</button><button type="button" data-workspace="music" aria-pressed="true" title="Music workspace (Alt+3)">Music</button></nav><div class="row" role="group" aria-label="Editing mode and studio actions"><button type="button" data-mode="basic" aria-pressed="true" title="Guided mode with essential controls">Muggle</button><button type="button" data-mode="advanced" aria-pressed="false" title="Show technical craft controls">Advanced</button><button id="display-toggle" type="button" aria-expanded="false" aria-controls="studio-preferences" title="Theme, text size, and accessibility">Display</button><button id="help-toggle" type="button" aria-expanded="false" aria-controls="studio-help">Help</button><button id="reset-all" type="button" aria-expanded="false" aria-controls="reset-confirmation">Reset all</button></div></header>
+<details id="studio-preferences" class="panel preferences" hidden>
 <summary>Appearance and accessibility</summary>
 <div class="grid dialog-actions">
 <label>Color theme<select id="studio-theme"><option value="dark">Dark</option><option value="light">Light</option><option value="contrast">High contrast</option><option value="system">Match device</option></select></label>
@@ -104,7 +113,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <div class="preferences-actions"><button id="studio-reset-preferences" type="button">Reset appearance</button></div>
 </details>
 
-<details id="studio-help" class="panel studio-help"><summary>Help, big-band guide &amp; security info</summary>
+<details id="studio-help" class="panel studio-help" hidden><summary>Help, big-band guide &amp; security info</summary>
 <h2>Creative Prompt Studio help</h2>
 <p>Choose <strong>Art</strong>, <strong>Cinema</strong>, or <strong>Music</strong> in the header, then start with a creative brief, a starter recipe, or cues from the searchable palette. <strong>Muggle</strong> mode keeps controls focused on intent and mood; <strong>Advanced</strong> mode adds technical craft controls (BPM, key, meter, lighting, lens, camera movement). Pin selected cues with <code>★</code> to keep them higher in the priority order when the character budget is tight.</p>
 <h3>Quick workflow</h3>
@@ -114,8 +123,8 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <li><strong>3. Layer cues &amp; pin essentials:</strong> Filter or search the palette, click cues to add them, and star (<code>★</code>) must-keep cues so shorter generator budgets never drop them first.</li>
 <li><strong>4. Match your generator:</strong> Select your target generator (Suno, Udio, Magnific, Midjourney, Runway, Veo, Luma, or custom) to set the character budget automatically, then copy, save as <code>.txt</code>, or hand off.</li>
 </ul>
-<h3>Appearance and accessibility</h3>
-<p>Open <strong>Appearance and accessibility</strong> to switch between Dark, Light, High contrast, and Match device themes, enlarge text or click/touch targets (44×44 px), or turn off sticky output. Keyboard users can press <code>Tab</code> at the top of the page to reveal skip links to the active creative brief or prompt output, and press <code>Esc</code> to close dialogs or confirmations.</p>
+<h3>Appearance, accessibility &amp; keyboard shortcuts</h3>
+<p>Click <strong>Display</strong> in the header to switch between Dark, Light, High contrast, and Match device themes, enlarge text or click/touch targets (44×44 px), or turn off sticky output. Keyboard users can press <code>Tab</code> at the top of the page for skip links, press <span class="kbd">/</span> to search the active palette, <span class="kbd">Alt+1</span> / <span class="kbd">Alt+2</span> / <span class="kbd">Alt+3</span> to switch Art / Cinema / Music, <span class="kbd">Ctrl+Shift+C</span> to copy the active prompt, and <span class="kbd">Esc</span> to close dialogs or confirmations.</p>
 <h3>Negative prompts</h3>
 <p>Enter exclusions separated by commas, semicolons, or new lines. <code>No piano, no strings</code> becomes <code>piano, strings</code>. Copy the formatted list into a generator’s negative prompt field (such as Suno’s Exclude Styles), or choose <strong>Also include in the main prompt</strong> to add an “avoid” clause within the main character budget.</p>
 <h3>Big band vs. 1940s radio studio orchestra</h3>
@@ -224,6 +233,8 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </div>
 <div class="panel output">
 <div class="row spread"><h2>Prompt output</h2><span id="count" class="stat"></span></div>
+<div id="music-budget-bar" class="budget-bar" role="progressbar" aria-label="Music prompt character budget" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-state="ok"><div id="music-budget-fill" class="budget-fill"></div></div>
+<div class="budget-meta"><span id="music-budget-label">0% of budget</span><span class="kbd" title="Shortcut to copy prompt">Ctrl+Shift+C</span></div>
 <div class="grid">
 <label class="wide">Generator<select id="music-generator"></select></label>
 <label>Output format<select id="target"><option value="suno">Suno · Styles</option><option value="description">Music generator · Description</option><option value="tags">Music generator · Tags</option><option value="meta">Meta prompt · For an AI assistant</option></select></label>
@@ -240,6 +251,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <button id="copyExclude" type="button" disabled>Copy negative prompt</button>
 </div>
 <div id="status" class="notice" role="status"></div>
+<div id="music-undo-banner" class="undo-banner" role="status" hidden><span id="music-undo-text">Draft reset.</span><button id="music-undo-btn" type="button">Undo reset</button></div>
 <small id="hint"></small>
 <p id="omitted"></p>
 </div>
@@ -278,6 +290,8 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </div>
 <section class="panel output">
 <div class="row spread"><h2>Prompt output</h2><span id="visual-count" class="stat"></span></div>
+<div id="visual-budget-bar" class="budget-bar" role="progressbar" aria-label="Visual prompt character budget" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-state="ok"><div id="visual-budget-fill" class="budget-fill"></div></div>
+<div class="budget-meta"><span id="visual-budget-label">0% of budget</span><span class="kbd" title="Shortcut to copy prompt">Ctrl+Shift+C</span></div>
 <div class="grid">
 <label class="wide">Generator<select id="visual-generator"></select></label>
 <label>Output format<select id="visual-target"></select></label>
@@ -294,6 +308,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <button id="visual-copy-exclude" type="button" disabled>Copy negative prompt</button>
 </div>
 <div id="visual-status" class="notice" role="status"></div>
+<div id="visual-undo-banner" class="undo-banner" role="status" hidden><span id="visual-undo-text">Draft reset.</span><button id="visual-undo-btn" type="button">Undo reset</button></div>
 <small id="visual-hint"></small><p id="visual-omitted"></p>
 </section>
 </div>
@@ -419,10 +434,10 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 
 <footer class="panel charlie-footer" aria-label="Professor Charlie attribution">
 <div class="charlie-footer-brand">
-<img src="data:image/webp;base64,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" alt="Professor Charlie" class="charlie-footer-avatar" width="38" height="38">
+<img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-footer-avatar" width="38" height="38">
 <div class="brand-text">
 <strong style="color:var(--ink)">Professor Charlie Intelligence Architecture</strong>
-<span class="brand-sub">Creative Prompt Studio · Music, Art &amp; Cinema</span>
+<span class="brand-sub">Creative Prompt Studio <span id="footer-version">v1.1.0</span> · Music, Art &amp; Cinema</span>
 </div>
 </div>
 <div class="charlie-footer-meta">
@@ -436,6 +451,11 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </main>
 <script>
 'use strict';
+const APP_VERSION = 'v1.1.0';
+const charlieIconHref = document.querySelector('link[rel="icon"]')?.getAttribute('href') || '';
+if (charlieIconHref) {
+  document.querySelectorAll('[data-charlie-avatar]').forEach(img => { img.src = charlieIconHref; });
+}
 const palette = {
 'Big band': '1920s early jazz and hot dance big band|1935–1946 swing-era big band|1940s–1950s progressive and bebop big band|Post-bop modern large jazz ensemble|Sweet ballroom big band|Hot swing big band|Kansas City blues big band|Latin and Afro-Cuban big band|Rhythm section (piano, bass, drums, guitar)|Reed section (saxes and clarinets)|Brass section (trumpets and trombones)|Gentle swing ballad pulse|Sectional soli writing|Live hotel ballroom remote broadcast|Armed Forces Radio Service broadcast|Glenn Miller clarinet-led reed voicing|1940s radio studio orchestra|1940s radio-drama underscoring|Low restrained strings foundation|Distant muted trumpet ballad|Uneasy close harmonies opening to warm woodwinds|Modest tender brass swell|Little big band (9–12 players)|Standard big band (17–18 players)|Symphonic or studio orchestra (25+ players)|Collective improvisation|Brass and reeds call and response|Blues head arrangements|Featured horn soloists|Lush sweet-band vibrato|Forceful brass punches|Modal large-ensemble harmony|Concert-hall jazz orchestration|Clave-led horn arrangements|Five saxophones, four trumpets, four trombones|Strings and French horn extensions',
 Genre: 'Synthwave|Dream pop|Indie pop|Art pop|Bedroom pop|Jangle pop|Power pop|Electropop|Bubblegum pop|Chamber pop|Downtempo|Trip-hop|Boom bap|Jazz rap|Cloud rap|Trap|Drill|G-funk|Electro funk|P-Funk|Neo-soul|Quiet storm|Motown soul|Northern soul|Gospel soul|Chicago blues|Delta blues|Texas blues|Jump blues|Blues rock|Garage rock|Surf rock|Psychedelic rock|Glam rock|Progressive rock|Krautrock|Space rock|Post-rock|Math rock|Noise rock|Shoegaze|Grunge|Emo|Pop punk|Hardcore punk|Post-punk|New wave|Darkwave|Coldwave|Industrial rock|Industrial techno|Acid techno|Detroit techno|Minimal techno|Deep house|Chicago house|French house|UK garage|Future garage|Jungle|Liquid drum and bass|Neurofunk|Breakbeat|Dubstep|Ambient dub|Dub reggae|Roots reggae|Rocksteady|Ska|Dancehall|Afrobeats|Afrobeat|Amapiano|Highlife|Afro house|Gqom|Soukous|Bossa nova|Samba|Choro|MPB|Tropicália|Salsa dura|Son cubano|Bolero|Bachata|Merengue|Reggaeton|Dembow|Cumbia|Tango nuevo|Flamenco|Fado|Bluegrass|Western swing|Honky-tonk|Outlaw country|Alt-country|Americana|Appalachian folk|Celtic folk|Indie folk|Folk rock|Hard bop|Bebop|Cool jazz|Modal jazz|Spiritual jazz|Jazz fusion|Gypsy jazz|Big band|Radio studio orchestra|Stride piano|Ragtime|Chamber music|Minimalism|Neoclassical|Baroque pop|Orchestral score|Ambient|Drone|Dungeon synth|Chiptune|Vaporwave|Future funk|Nu disco|Speed metal|Doom metal|Symphonic metal|Progressive metal|Funk metal|Sludge metal',
@@ -470,7 +490,8 @@ const generatorCatalog = {
   music: {
     suno: ['Suno · Styles',1000,'Reported from the Suno Styles counter. Paste into Custom → Styles.','https://music2prompt.app/blog/suno-v6-character-limits/'],
     'suno-simple': ['Suno · Simple description',1000,'Drafting budget. Match the counter in Suno’s Simple mode.','https://help.suno.com/en/articles/2462273'],
-    udio: ['Udio · Prompt',500,'Drafting budget. Udio’s guide recommends a short description.','https://help.udio.com/en/articles/10715838-create-your-first-song']
+    udio: ['Udio · Prompt',500,'Drafting budget. Udio’s guide recommends a short description.','https://help.udio.com/en/articles/10715838-create-your-first-song'],
+    'elevenlabs-music': ['ElevenLabs · Music / SFX',450,'Drafting budget for ElevenLabs Music & Sound Effects prompt fields.','https://elevenlabs.io/docs/overview']
   },
   art: {
     'magnific-auto': ['Magnific · Auto',10000,'Model limit from the Magnific image catalog.'],
@@ -498,7 +519,8 @@ const generatorCatalog = {
     runway: ['Runway · Video API',1000,'Documented Runway promptText limit measured in UTF-16 units.','https://docs.dev.runwayml.com/api/'],
     veo: ['Google · Veo 3.1',1500,'Drafting budget. Check the prompt field in your Veo interface.','https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate'],
     midjourney: ['Midjourney · Video prompt',500,'Drafting budget. Midjourney’s prompt guide recommends short prompts.','https://docs.midjourney.com/hc/en-us/articles/32023408776205-Prompt-Basics/'],
-    luma: ['Luma · Dream Machine',1000,'Drafting budget. Check the prompt field in Dream Machine.','https://docs.lumalabs.ai/docs/errors']
+    luma: ['Luma · Dream Machine',1000,'Drafting budget. Check the prompt field in Dream Machine.','https://docs.lumalabs.ai/docs/errors'],
+    hedra: ['Hedra · Character / Video',1000,'Drafting budget for Hedra character performance & scene direction prompts.','https://www.hedra.com/']
   }
 };
 const maxBudget=40000;
@@ -632,6 +654,17 @@ function showNegative(field,button,text) {
   field.value=text;
   button.disabled=!text;
 }
+function renderBudgetMeter(barId, fillId, labelId, length, budget, isMeta) {
+  const bar=$(barId), fill=$(fillId), label=$(labelId);
+  if (!bar || !fill || !label) return;
+  const pct = isMeta ? Math.min(100, Math.round((length / 8000) * 100)) : Math.min(100, Math.round((length / Math.max(1, budget)) * 100));
+  const state = !isMeta && pct >= 98 ? 'full' : !isMeta && pct >= 85 ? 'tight' : 'ok';
+  bar.dataset.state = state;
+  bar.setAttribute('aria-valuenow', String(pct));
+  fill.style.width = pct + '%';
+  const suffix = state === 'full' ? ' · At limit' : state === 'tight' ? ' · Tight' : '';
+  label.textContent = isMeta ? `${length} chars (AI prompt · target ≤ ${budget})` : `${pct}% of budget${suffix}`;
+}
 function build() {
   const value = id => clean($(id).value);
   const target = value('target');
@@ -702,6 +735,7 @@ function build() {
   }
   $('output').value = result.text;
   $('count').textContent = target === 'meta' ? result.text.length+' chars' : result.text.length+' / '+budget;
+  renderBudgetMeter('music-budget-bar','music-budget-fill','music-budget-label',result.text.length,budget,target==='meta');
   const trimmed = [result.shortened.length ? 'Shortened: '+result.shortened.join(' · ') : '', result.dropped.length ? 'Left out to fit: '+result.dropped.join(' · ') : ''].filter(Boolean);
   const conflict = (selected.has('No drums') && all.some(item => item.group==='Groove' && item.name!=='No drums' && selected.has(item.name))) || (voice==='instrumental, no vocals' && [...selected.keys()].some(name => /choir|vocoder/i.test(name)));
   if (conflict) trimmed.push('Conflicting cues: review the selected groove or vocal sounds. Unpinned groove or vocal conflicts may be skipped.');
@@ -795,6 +829,26 @@ $('preset').addEventListener('change',()=>{
   for (const name of sounds) if (!selected.has(name)) selected.set(name,false);
   renderPalette();renderSelections();update();
 });
+let lastMusicSnapshot = null;
+function captureMusicSnapshot() {
+  return {
+    mode,
+    preset: $('preset').value,
+    selected: [...selected],
+    values: Object.fromEntries(fields.map(id => [id, $(id).value]))
+  };
+}
+function restoreMusicSnapshot(snap) {
+  if (!snap) return;
+  for (const id of fields) if (typeof snap.values?.[id] === 'string') $(id).value = snap.values[id];
+  setLiturgicalOccasions($('liturgical-season').value, $('liturgical-occasion'), snap.values?.['liturgical-occasion'] || '');
+  $('liturgical-panel').open = Boolean($('liturgical-season').value || $('liturgical-use').value);
+  $('preset').value = snap.preset || '';
+  selected.clear();
+  for (const [name, pinned] of snap.selected || []) if (byName.has(name)) selected.set(name, Boolean(pinned));
+  setMode(snap.mode === 'advanced' ? 'advanced' : 'basic');
+  renderPalette(); renderSelections(); update();
+}
 function resetMusic() {
   for (const id of fields) $(id).value='';
   $('preset').value='';$('search').value='';$('target').value='suno';$('music-generator').value='suno';$('limit').value=1000;$('negative-placement').value='separate';
@@ -803,8 +857,22 @@ function resetMusic() {
   selected.clear();$('categories').firstElementChild.click();renderSelections();update();
 }
 $('reset').addEventListener('click',()=>{
+  const snap = captureMusicSnapshot();
+  const hasContent = Boolean($('output').value.trim() || $('exclude').value.trim() || selected.size);
   resetMusic();
+  if (hasContent) {
+    lastMusicSnapshot = snap;
+    $('music-undo-text').textContent = 'Music draft reset.';
+    $('music-undo-banner').hidden = false;
+  }
   $('status').textContent='Music draft reset.';
+});
+$('music-undo-btn').addEventListener('click',()=>{
+  if (!lastMusicSnapshot) return;
+  restoreMusicSnapshot(lastMusicSnapshot);
+  lastMusicSnapshot = null;
+  $('music-undo-banner').hidden = true;
+  $('status').textContent = 'Music draft restored.';
 });
 async function copy(value, field, status=$('status')) {
   try {
@@ -1105,6 +1173,7 @@ function buildVisual() {
   }
   visual('output').value=result.text;
   visual('count').textContent=meta?result.text.length+' chars':result.text.length+' / '+budget;
+  renderBudgetMeter('visual-budget-bar','visual-budget-fill','visual-budget-label',result.text.length,budget,meta);
   visual('copy').disabled=!result.text;
   visual('save-text').disabled=!result.text;
   visual('notion').disabled=!result.text;
@@ -1172,11 +1241,35 @@ visual('negative-placement').addEventListener('input',()=>{
   updateVisual();
 });
 visual('copy-exclude').addEventListener('click',()=>copy(visual('negative-output').value,visual('negative-output'),visual('status')));
+const lastVisualSnapshots = { art: null, cinema: null };
 visual('reset').addEventListener('click',()=>{
+  const currentState = draft();
+  const hasContent = Boolean(visual('output').value.trim() || currentState.selected.size || (currentState.details.exclude||'').trim());
+  if (hasContent) {
+    lastVisualSnapshots[workspace] = {
+      ...currentState,
+      selected: new Map(currentState.selected),
+      details: { ...currentState.details }
+    };
+  }
   visualDrafts[workspace]={...blankVisual(),mode:draft().mode};
   renderVisualWorkspace();
   saveVisual();
+  if (hasContent) {
+    $('visual-undo-text').textContent = profile().name + ' draft reset.';
+    $('visual-undo-banner').hidden = false;
+  }
   visual('status').textContent=profile().name+' draft reset.';
+});
+$('visual-undo-btn').addEventListener('click',()=>{
+  const snap = lastVisualSnapshots[workspace];
+  if (!snap) return;
+  visualDrafts[workspace] = { ...snap, selected: new Map(snap.selected), details: { ...snap.details } };
+  lastVisualSnapshots[workspace] = null;
+  $('visual-undo-banner').hidden = true;
+  renderVisualWorkspace();
+  saveVisual();
+  visual('status').textContent = profile().name + ' draft restored.';
 });
 document.querySelectorAll('[data-workspace]').forEach(el=>el.addEventListener('click',()=>setWorkspace(el.dataset.workspace)));
 let initialWorkspace='music';
@@ -1224,23 +1317,74 @@ $('studio-reset-preferences').addEventListener('click',()=>{
 });
 prefersDark.addEventListener?.('change',applyAppearance);
 applyAppearance();
+const prefPanel=$('studio-preferences');
+const displayToggle=$('display-toggle');
+if (prefPanel && displayToggle) {
+  prefPanel.addEventListener('toggle',()=>{
+    if (!prefPanel.open) prefPanel.hidden=true;
+    displayToggle.setAttribute('aria-expanded',String(prefPanel.open));
+    displayToggle.setAttribute('aria-pressed',String(prefPanel.open));
+  });
+  displayToggle.addEventListener('click',()=>{
+    const opening = prefPanel.hidden || !prefPanel.open;
+    prefPanel.hidden = !opening;
+    prefPanel.open = opening;
+    displayToggle.setAttribute('aria-expanded',String(opening));
+    displayToggle.setAttribute('aria-pressed',String(opening));
+    if (opening) {
+      prefPanel.scrollIntoView({block:'nearest'});
+      $('studio-theme')?.focus();
+    } else {
+      displayToggle.focus();
+    }
+  });
+}
 const helpPanel=$('studio-help');
 const helpToggle=$('help-toggle');
 if (helpPanel && helpToggle) {
   helpPanel.addEventListener('toggle',()=>{
+    if (!helpPanel.open) helpPanel.hidden=true;
     helpToggle.setAttribute('aria-expanded',String(helpPanel.open));
     helpToggle.setAttribute('aria-pressed',String(helpPanel.open));
   });
   helpToggle.addEventListener('click',()=>{
-    helpPanel.open=!helpPanel.open;
-    helpToggle.setAttribute('aria-expanded',String(helpPanel.open));
-    helpToggle.setAttribute('aria-pressed',String(helpPanel.open));
-    if (helpPanel.open) {
+    const opening = helpPanel.hidden || !helpPanel.open;
+    helpPanel.hidden = !opening;
+    helpPanel.open = opening;
+    helpToggle.setAttribute('aria-expanded',String(opening));
+    helpToggle.setAttribute('aria-pressed',String(opening));
+    if (opening) {
       helpPanel.scrollIntoView({block:'nearest'});
       helpPanel.querySelector('summary')?.focus();
+    } else {
+      helpToggle.focus();
     }
   });
 }
+document.addEventListener('keydown', event => {
+  if (document.querySelector('dialog[open]')) return;
+  const tag = document.activeElement?.tagName;
+  const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable;
+  if (event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+    if (event.key === '1') { event.preventDefault(); setWorkspace('art'); return; }
+    if (event.key === '2') { event.preventDefault(); setWorkspace('cinema'); return; }
+    if (event.key === '3') { event.preventDefault(); setWorkspace('music'); return; }
+  }
+  if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === 'c') {
+    const out = activeOutput();
+    if (out.field.value.trim()) {
+      event.preventDefault();
+      copy(out.field.value, out.field, out.status);
+    }
+    return;
+  }
+  if (!typing && !event.ctrlKey && !event.metaKey && !event.altKey && event.key === '/') {
+    event.preventDefault();
+    const searchEl = workspace === 'music' ? $('search') : visual('search');
+    searchEl?.focus();
+    searchEl?.select?.();
+  }
+});
 const skipLinks=[...document.querySelectorAll('[data-skip]')];
 function updateSkipLinks(workspaceName) {
   for (const link of skipLinks) {

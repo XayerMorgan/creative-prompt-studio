@@ -205,11 +205,16 @@ async function runBrowserSuite() {
         skipLinks: document.querySelectorAll('[data-skip]').length,
         paletteChoices: document.getElementById('total')?.textContent || '',
         copyDisabledInitially: document.getElementById('copy')?.disabled,
-        versionText: document.getElementById('app-version')?.textContent?.trim() || null
+        versionText: document.getElementById('app-version')?.textContent?.trim() || null,
+        heroTopY: Math.round(document.querySelector('#music-workspace .hero')?.getBoundingClientRect().top || 999),
+        avatarsHydrated: [...document.querySelectorAll('[data-charlie-avatar]')].every(img => img.src.startsWith('data:image/webp;base64,'))
       };
     `);
-    results.metrics = { wallLoadMs, dclMs: domInfo.dclMs, loadMs: domInfo.loadMs, domNodes: domInfo.domNodes };
+    results.metrics = { wallLoadMs, dclMs: domInfo.dclMs, loadMs: domInfo.loadMs, domNodes: domInfo.domNodes, heroTopY: domInfo.heroTopY };
     assertCheck('Zero duplicate DOM IDs', domInfo.dupIds.length === 0, domInfo.dupIds.join(', '));
+    assertCheck('Visible version badge present', /^v\d+\.\d+\.\d+$/.test(domInfo.versionText || ''), domInfo.versionText || 'missing');
+    assertCheck('Avatars hydrated from single embedded source', domInfo.avatarsHydrated);
+    assertCheck('Hero above-the-fold (top < 160px)', domInfo.heroTopY < 160, `heroTopY=${domInfo.heroTopY}px`);
     assertCheck('Skip links present', domInfo.skipLinks >= 2, `count=${domInfo.skipLinks}`);
     assertCheck('Empty initial state disables Copy', domInfo.copyDisabledInitially === true);
 
@@ -233,6 +238,53 @@ async function runBrowserSuite() {
     results.metrics.musicFlowMs = musicFlow.elapsedMs;
     assertCheck('Music recipe + brief + pin generates output', musicFlow.outLen > 50 && musicFlow.copyEnabled, `len=${musicFlow.outLen}, ${musicFlow.elapsedMs}ms`);
     assertCheck('Music input feedback < 100ms', musicFlow.elapsedMs < 100, `${musicFlow.elapsedMs}ms`);
+
+    // 2b. Budget meter, ElevenLabs/Hedra presets, Undo Reset, Display toggle, Keyboard shortcuts
+    const pass1Flow = await cdp.eval(`
+      // Budget meter & ElevenLabs preset
+      const beforeResetOut = document.getElementById('output').value;
+      const gen = document.getElementById('music-generator');
+      gen.value = 'elevenlabs-music';
+      gen.dispatchEvent(new Event('input', { bubbles: true }));
+      const elevenBudget = Number(document.getElementById('limit').value);
+      const meterPct = Number(document.getElementById('music-budget-bar').getAttribute('aria-valuenow'));
+      const meterState = document.getElementById('music-budget-bar').dataset.state;
+      gen.value = 'suno';
+      gen.dispatchEvent(new Event('input', { bubbles: true }));
+
+      // Music Undo Reset
+      const preReset = document.getElementById('output').value;
+      document.getElementById('reset').click();
+      const clearedAfterReset = document.getElementById('output').value === '';
+      const undoVisible = !document.getElementById('music-undo-banner').hidden;
+      document.getElementById('music-undo-btn').click();
+      const restoredExact = document.getElementById('output').value === preReset;
+
+      // Display drawer toggle
+      document.getElementById('display-toggle').click();
+      const displayOpened = !document.getElementById('studio-preferences').hidden && document.getElementById('studio-preferences').open;
+      document.getElementById('display-toggle').click();
+      const displayClosed = document.getElementById('studio-preferences').hidden;
+
+      // Keyboard shortcuts: Alt+2 -> Cinema + Hedra preset, / -> search focus, Alt+3 -> Music
+      document.body.focus();
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: '2', altKey: true, bubbles: true }));
+      const switchedCinema = !document.getElementById('visual-workspace').hidden && document.querySelector('[data-workspace="cinema"]').getAttribute('aria-pressed') === 'true';
+      const vGen = document.getElementById('visual-generator');
+      vGen.value = 'hedra';
+      vGen.dispatchEvent(new Event('input', { bubbles: true }));
+      const hedraBudget = Number(document.getElementById('visual-limit').value);
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: '3', altKey: true, bubbles: true }));
+      const switchedMusic = !document.getElementById('music-workspace').hidden;
+      document.body.focus();
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: '/', bubbles: true }));
+      const slashFocusedSearch = document.activeElement?.id === 'search';
+
+      return { elevenBudget, meterPct, meterState, clearedAfterReset, undoVisible, restoredExact, displayOpened, displayClosed, switchedCinema, hedraBudget, switchedMusic, slashFocusedSearch };
+    `);
+    assertCheck('ElevenLabs & Hedra presets + live budget meter', pass1Flow.elevenBudget === 450 && pass1Flow.hedraBudget === 1000 && pass1Flow.meterPct > 0, `eleven=${pass1Flow.elevenBudget}, hedra=${pass1Flow.hedraBudget}, pct=${pass1Flow.meterPct}%(${pass1Flow.meterState})`);
+    assertCheck('Non-destructive Undo Reset restores exact prompt', pass1Flow.clearedAfterReset && pass1Flow.undoVisible && pass1Flow.restoredExact);
+    assertCheck('Display drawer toggle & keyboard shortcuts (Alt+2/3, /)', pass1Flow.displayOpened && pass1Flow.displayClosed && pass1Flow.switchedCinema && pass1Flow.switchedMusic && pass1Flow.slashFocusedSearch, JSON.stringify(pass1Flow));
 
     // 3. Negative prompt (separate & inline)
     const negFlow = await cdp.eval(`
@@ -407,7 +459,7 @@ if (jsonOutput) {
   console.log(`Visible version: ${stat.visibleVersion || 'NONE'}`);
   console.log(`Static: JS syntax=${stat.jsSyntaxOk ? 'OK' : 'FAIL'}, extScripts=${stat.externalScripts}, extStyles=${stat.externalStyles}, nativePopups=${stat.nativePopups}`);
   console.log(`Assets: dataURIs=${stat.dataUriCount} (unique=${stat.uniqueDataUriCount}, duplicateBytes=${stat.duplicateDataUriBytes}), prefers-reduced-motion=${stat.hasReducedMotion}`);
-  console.log(`Browser metrics: wallLoad=${browser.metrics.wallLoadMs}ms, DCL=${browser.metrics.dclMs}ms, load=${browser.metrics.loadMs}ms, musicFlow=${browser.metrics.musicFlowMs}ms, torture=${browser.metrics.tortureMs}ms, domNodes=${browser.metrics.domNodes}`);
+  console.log(`Browser metrics: wallLoad=${browser.metrics.wallLoadMs}ms, DCL=${browser.metrics.dclMs}ms, load=${browser.metrics.loadMs}ms, musicFlow=${browser.metrics.musicFlowMs}ms, torture=${browser.metrics.tortureMs}ms, heroTopY=${browser.metrics.heroTopY}px, domNodes=${browser.metrics.domNodes}`);
   for (const c of browser.checks) {
     console.log(`  [${c.ok ? 'PASS' : 'FAIL'}] ${c.name}${c.detail ? ' — ' + c.detail : ''}`);
   }
