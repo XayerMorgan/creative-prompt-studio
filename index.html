@@ -111,7 +111,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </nav>
 
 <main>
-<header><div class="brand-lockup" title="Professor Charlie · Intelligence Architecture"><img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-avatar" width="42" height="42"><div class="brand-text"><span class="brand-title">CREATIVE PROMPT STUDIO <span id="app-version" class="version-pill" title="Creative Prompt Studio build version">v1.2.0</span></span><span class="brand-sub">Professor Charlie · <a href="https://www.thisiscrazy.ai/" target="_blank" rel="noopener noreferrer">THISISCRAZY.AI ↗</a></span></div></div><nav class="row workspace-nav" aria-label="Creative workspace"><button type="button" data-workspace="art" aria-pressed="false" title="Art workspace (Alt+1)">Art</button><button type="button" data-workspace="cinema" aria-pressed="false" title="Cinema workspace (Alt+2)">Cinema</button><button type="button" data-workspace="music" aria-pressed="true" title="Music workspace (Alt+3)">Music</button></nav><div class="row" role="group" aria-label="Editing mode and studio actions"><button type="button" data-mode="basic" aria-pressed="true" title="Guided mode with essential controls">Muggle</button><button type="button" data-mode="advanced" aria-pressed="false" title="Show technical craft controls">Advanced</button><button id="vault-toggle" type="button" title="Open Local Prompt Vault (Alt+V)">Vault (<span id="vault-count">0</span>)</button><button id="display-toggle" type="button" aria-expanded="false" aria-controls="studio-preferences" title="Theme, text size, and accessibility">Display</button><button id="help-toggle" type="button" aria-expanded="false" aria-controls="studio-help">Help</button><button id="reset-all" type="button" aria-expanded="false" aria-controls="reset-confirmation">Reset all</button></div></header>
+<header><div class="brand-lockup" title="Professor Charlie · Intelligence Architecture"><img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-avatar" width="42" height="42"><div class="brand-text"><span class="brand-title">CREATIVE PROMPT STUDIO <span id="app-version" class="version-pill" title="Creative Prompt Studio build version">v1.3.0</span></span><span class="brand-sub">Professor Charlie · <a href="https://www.thisiscrazy.ai/" target="_blank" rel="noopener noreferrer">THISISCRAZY.AI ↗</a></span></div></div><nav class="row workspace-nav" aria-label="Creative workspace"><button type="button" data-workspace="art" aria-pressed="false" title="Art workspace (Alt+1)">Art</button><button type="button" data-workspace="cinema" aria-pressed="false" title="Cinema workspace (Alt+2)">Cinema</button><button type="button" data-workspace="music" aria-pressed="true" title="Music workspace (Alt+3)">Music</button></nav><div class="row" role="group" aria-label="Editing mode and studio actions"><button type="button" data-mode="basic" aria-pressed="true" title="Guided mode with essential controls">Muggle</button><button type="button" data-mode="advanced" aria-pressed="false" title="Show technical craft controls">Advanced</button><button id="vault-toggle" type="button" title="Open Local Prompt Vault (Alt+V)">Vault (<span id="vault-count">0</span>)</button><button id="display-toggle" type="button" aria-expanded="false" aria-controls="studio-preferences" title="Theme, text size, and accessibility">Display</button><button id="help-toggle" type="button" aria-expanded="false" aria-controls="studio-help">Help</button><button id="reset-all" type="button" aria-expanded="false" aria-controls="reset-confirmation">Reset all</button></div></header>
 <details id="studio-preferences" class="panel preferences" hidden>
 <summary>Appearance and accessibility</summary>
 <div class="grid dialog-actions">
@@ -130,7 +130,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <ul>
 <li><strong>1. Pick a workspace:</strong> Switch freely between Art, Cinema, and Music — each workspace saves its own draft independently.</li>
 <li><strong>2. Set direction:</strong> Enter your core idea or subject, choose an emotional goal, or load a starter recipe.</li>
-<li><strong>3. Layer cues &amp; pin essentials:</strong> Filter or search the palette, click cues to add them, and star (<code>★</code>) must-keep cues so shorter generator budgets never drop them first.</li>
+<li><strong>3. Layer cues &amp; pin essentials:</strong> Filter or search the palette, click cues to add them, add any missing term as a <strong>custom cue</strong> right from the search box, and star (<code>★</code>) must-keep cues so shorter generator budgets never drop them first.</li>
 <li><strong>4. Match your generator:</strong> Select your target generator (Suno, Udio, Magnific, Midjourney, Runway, Veo, Luma, or custom) to set the character budget automatically, then copy, save as <code>.txt</code>, or hand off.</li>
 </ul>
 <h3>Appearance, accessibility &amp; keyboard shortcuts</h3>
@@ -476,7 +476,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-footer-avatar" width="38" height="38">
 <div class="brand-text">
 <strong style="color:var(--ink)">Professor Charlie Intelligence Architecture</strong>
-<span class="brand-sub">Creative Prompt Studio <span id="footer-version">v1.2.0</span> · Music, Art &amp; Cinema</span>
+<span class="brand-sub">Creative Prompt Studio <span id="footer-version">v1.3.0</span> · Music, Art &amp; Cinema</span>
 </div>
 </div>
 <div class="charlie-footer-meta">
@@ -490,7 +490,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </main>
 <script>
 'use strict';
-const APP_VERSION = 'v1.2.0';
+const APP_VERSION = 'v1.3.0';
 const charlieIconHref = document.querySelector('link[rel="icon"]')?.getAttribute('href') || '';
 if (charlieIconHref) {
   document.querySelectorAll('[data-charlie-avatar]').forEach(img => { img.src = charlieIconHref; });
@@ -658,6 +658,7 @@ let category = 'All', visible = 28, mode = 'basic';
 const all = Object.entries(palette).flatMap(([group, names]) => names.map(name => ({group,name})));
 const byName = new Map(all.map(item => [item.name,item]));
 const clean = text => text.trim().replace(/\s+/g,' ');
+const normalizeCustomCue = text => clean(String(text || '')).slice(0, 80);
 const compact = {'instrumental, no vocals':'instrumental','natural room ambience':'room ambience','high energy':'high-energy','low energy':'low-energy','steady mid-energy':'mid-energy','rising energy':'building energy'};
 function clause(text, priority, short = compact[text.toLowerCase()] || text) {
   return {text, short, priority};
@@ -722,11 +723,11 @@ function build() {
   const genre = [], sound = [], motion = [];
   let genreCount = 0;
   for (const [name,pinned] of selected) {
-    const group = byName.get(name).group;
+    const group = byName.get(name)?.group || 'Custom';
     const instrumental = voice === 'instrumental, no vocals';
     const conflicts = instrumental && /choir|vocoder/i.test(name) || selected.has('No drums') && group === 'Groove' && name !== 'No drums';
     if (conflicts && !pinned) continue;
-    const priority = pinned ? 200 : group === 'Genre' ? (genreCount++ === 0 ? 120 : 65) : {Emotion:92,Mood:91,Groove:85,Era:82,Instrument:72,Movement:68,Production:55,'Big band':110}[group];
+    const priority = pinned ? 200 : group === 'Genre' ? (genreCount++ === 0 ? 120 : 65) : {Emotion:92,Mood:91,Groove:85,Era:82,Instrument:72,Movement:68,Production:55,'Big band':110,Custom:112}[group] || 90;
     const destination = ['Genre','Era'].includes(group) ? genre : group === 'Movement' ? motion : sound;
     destination.push(clause(name,priority));
   }
@@ -801,14 +802,27 @@ function button(label,action,title='',pressed) {
   return element;
 }
 function renderPalette() {
-  const query=clean($('search').value).toLowerCase();
+  const rawQuery = normalizeCustomCue($('search').value);
+  const query = rawQuery.toLowerCase();
   const candidates=all.filter(item => (category==='All'||item.group===category) && (item.name+' '+item.group).toLowerCase().includes(query));
-  $('matches').replaceChildren(...candidates.slice(0,visible).map(({name}) => button(name,() => {
+  const chips = candidates.slice(0,visible).map(({name}) => button(name,() => {
     if (selected.has(name)) selected.delete(name); else selected.set(name,false);
     renderSelections();update();
     document.activeElement.setAttribute('aria-pressed',String(selected.has(name)));
-  },'',selected.has(name))));
-  $('resultCount').textContent=candidates.length ? 'Showing '+Math.min(visible,candidates.length)+' of '+candidates.length : 'No matching sounds';
+  },'',selected.has(name)));
+  const exactExists = rawQuery && (all.some(i => i.name.toLowerCase() === query) || [...selected.keys()].some(k => k.toLowerCase() === query));
+  if (rawQuery.length >= 2 && !exactExists) {
+    const addBtn = button('+ Add "' + rawQuery + '" as custom cue', () => {
+      selected.set(rawQuery, false);
+      $('search').value = '';
+      renderPalette(); renderSelections(); update();
+      $('status').textContent = 'Added custom cue "' + rawQuery + '".';
+    }, 'Add custom cue ' + rawQuery);
+    addBtn.dataset.addCustom = 'true';
+    chips.unshift(addBtn);
+  }
+  $('matches').replaceChildren(...chips);
+  $('resultCount').textContent=candidates.length ? 'Showing '+Math.min(visible,candidates.length)+' of '+candidates.length : (rawQuery.length >= 2 ? 'No built-in match — add as custom cue above' : 'No matching sounds');
   $('more').hidden=visible>=candidates.length;
 }
 function renderSelections(){
@@ -885,7 +899,10 @@ function restoreMusicSnapshot(snap) {
   $('liturgical-panel').open = Boolean($('liturgical-season').value || $('liturgical-use').value);
   $('preset').value = snap.preset || '';
   selected.clear();
-  for (const [name, pinned] of snap.selected || []) if (byName.has(name)) selected.set(name, Boolean(pinned));
+  for (const [name, pinned] of snap.selected || []) {
+    const cue = normalizeCustomCue(name);
+    if (cue) selected.set(cue, Boolean(pinned));
+  }
   setMode(snap.mode === 'advanced' ? 'advanced' : 'basic');
   renderPalette(); renderSelections(); update();
 }
@@ -914,7 +931,18 @@ $('music-undo-btn').addEventListener('click',()=>{
   $('music-undo-banner').hidden = true;
   $('status').textContent = 'Music draft restored.';
 });
-async function copy(value, field, status=$('status')) {
+function flashCopiedButton(btn) {
+  if (!btn) return;
+  if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;
+  clearTimeout(Number(btn.dataset.copyTimer || 0));
+  btn.textContent = 'Copied ✓';
+  const timer = setTimeout(() => {
+    btn.textContent = btn.dataset.origLabel;
+    delete btn.dataset.copyTimer;
+  }, 1400);
+  btn.dataset.copyTimer = String(timer);
+}
+async function copy(value, field, status=$('status'), triggerBtn=null) {
   try {
     if (!navigator.clipboard) throw new Error('Clipboard unavailable');
     await navigator.clipboard.writeText(value);
@@ -927,10 +955,11 @@ async function copy(value, field, status=$('status')) {
     fallback.remove();
     if (!copied) {field.focus();field.select();status.textContent='Text selected. Press Ctrl+C or Command+C to copy.';return;}
   }
+  flashCopiedButton(triggerBtn);
   status.textContent='Copied to clipboard.';
 }
-$('copy').addEventListener('click',()=>copy($('output').value,$('output')));
-$('copyExclude').addEventListener('click',()=>copy($('negative-output').value,$('negative-output')));
+$('copy').addEventListener('click',()=>copy($('output').value,$('output'),$('status'),$('copy')));
+$('copyExclude').addEventListener('click',()=>copy($('negative-output').value,$('negative-output'),$('status'),$('copyExclude')));
 setOptions($('liturgical-season'),[['','None'],...Object.keys(liturgicalCalendar).map(name=>[name,name])],'');
 setLiturgicalOccasions('',$('liturgical-occasion'),'');
 for (const name of Object.keys(recipes)) $('preset').add(new Option(name,name));
@@ -943,7 +972,10 @@ try {
     $('liturgical-panel').open=Boolean($('liturgical-season').value||$('liturgical-use').value);
     if (!$('target').value) $('target').value='suno';
     if (!draft.values?.['music-generator']) $('music-generator').value=$('target').value==='suno'?'suno':'custom';
-    for (const [name,pinned] of draft.selected || []) if (byName.has(name)) selected.set(name,Boolean(pinned));
+    for (const [name,pinned] of draft.selected || []) {
+      const cue = normalizeCustomCue(name);
+      if (cue) selected.set(cue,Boolean(pinned));
+    }
     setMode(draft.mode==='advanced'?'advanced':'basic');
   }
 } catch {}
@@ -1032,7 +1064,10 @@ for (const [name, profile] of Object.entries(visualProfiles)) {
       for (const [key] of [...profile.advanced,['exclude']]) {
         if (typeof saved.details?.[key] === 'string') draft.details[key] = saved.details[key];
       }
-      for (const [cue,pin] of saved.selected || []) if (profile.byCue.has(cue)) draft.selected.set(cue,Boolean(pin));
+      for (const [cue,pin] of saved.selected || []) {
+        const cleanCue = normalizeCustomCue(cue);
+        if (cleanCue) draft.selected.set(cleanCue,Boolean(pin));
+      }
     }
   } catch {}
   visualDrafts[name] = draft;
@@ -1133,9 +1168,10 @@ function renderVisualWorkspace() {
   buildVisual();
 }
 function renderVisualPalette() {
-  const query=clean(visual('search').value).toLowerCase(), state=draft();
+  const rawQuery=normalizeCustomCue(visual('search').value), state=draft();
+  const query=rawQuery.toLowerCase();
   const matches=profile().entries.filter(({group,cue})=>(visualCategory==='All'||group===visualCategory) && (cue+' '+group).toLowerCase().includes(query));
-  visual('matches').replaceChildren(...matches.slice(0,visualVisible).map(({cue}) => {
+  const chips=matches.slice(0,visualVisible).map(({cue}) => {
     const chip=button(cue,()=>{
       if (state.selected.has(cue)) state.selected.delete(cue); else state.selected.set(cue,false);
       chip.setAttribute('aria-pressed',String(state.selected.has(cue)));
@@ -1143,8 +1179,22 @@ function renderVisualPalette() {
       updateVisual();
     },'',state.selected.has(cue));
     return chip;
-  }));
-  visual('results').textContent=matches.length?'Showing '+Math.min(visualVisible,matches.length)+' of '+matches.length:'No matching cues';
+  });
+  const exactExists=rawQuery && (profile().entries.some(e=>e.cue.toLowerCase()===query) || [...state.selected.keys()].some(k=>k.toLowerCase()===query));
+  if (rawQuery.length>=2 && !exactExists) {
+    const addBtn=button('+ Add "'+rawQuery+'" as custom cue',()=>{
+      state.selected.set(rawQuery,false);
+      visual('search').value='';
+      renderVisualPalette();
+      renderVisualSelection();
+      updateVisual();
+      visual('status').textContent='Added custom cue "'+rawQuery+'".';
+    },'Add custom cue '+rawQuery);
+    addBtn.dataset.addCustom='true';
+    chips.unshift(addBtn);
+  }
+  visual('matches').replaceChildren(...chips);
+  visual('results').textContent=matches.length?'Showing '+Math.min(visualVisible,matches.length)+' of '+matches.length:(rawQuery.length>=2?'No built-in match — add as custom cue above':'No matching cues');
   visual('more').hidden=matches.length<=visualVisible;
 }
 function renderVisualSelection() {
@@ -1186,12 +1236,12 @@ function buildVisual() {
   add(cinema?'Scene and action':'Subject',subject,220);
   add('Viewer goal',state.goal?(structured?state.goal:'intended effect: '+state.goal):'',106,state.goal);
   add('Mood',state.mood,105);
-  const priorities = {Medium:125,Style:111,Era:84,Composition:115,Lighting:106,Color:88,Texture:65,Setting:112,Format:120,Genre:111,Framing:109,Camera:117,Light:106,Edit:94,Pacing:92,Grade:85,Sound:88};
-  const order = Object.keys(current.palette);
-  const sorted=[...state.selected.keys()].sort((a,b)=>order.indexOf(current.byCue.get(a).group)-order.indexOf(current.byCue.get(b).group));
+  const priorities = {Medium:125,Style:111,Era:84,Composition:115,Lighting:106,Color:88,Texture:65,Setting:112,Format:120,Genre:111,Framing:109,Camera:117,Light:106,Edit:94,Pacing:92,Grade:85,Sound:88,Custom:118};
+  const order = [...Object.keys(current.palette),'Custom'];
+  const sorted=[...state.selected.keys()].sort((a,b)=>order.indexOf(current.byCue.get(a)?.group||'Custom')-order.indexOf(current.byCue.get(b)?.group||'Custom'));
   for (const cue of sorted) {
-    const {group}=current.byCue.get(cue);
-    add(group,cue,state.selected.get(cue)?240:priorities[group]);
+    const group=current.byCue.get(cue)?.group||'Custom';
+    add(group,cue,state.selected.get(cue)?240:(priorities[group]||100));
   }
   for (const [key,label] of current.advanced) {
     const value=clean(state.details[key]||'');
@@ -1262,7 +1312,7 @@ visual('more').addEventListener('click',()=>{
   renderVisualPalette();
   visual('matches').children[oldCount]?.focus();
 });
-visual('copy').addEventListener('click',()=>copy(visual('output').value,visual('output'),visual('status')));
+visual('copy').addEventListener('click',()=>copy(visual('output').value,visual('output'),visual('status'),visual('copy')));
 visual('liturgical-season').addEventListener('input',()=>{
   draft().season=visual('liturgical-season').value;
   draft().occasion='';
@@ -1281,7 +1331,7 @@ visual('negative-placement').addEventListener('input',()=>{
   draft().negativePlacement=visual('negative-placement').value;
   updateVisual();
 });
-visual('copy-exclude').addEventListener('click',()=>copy(visual('negative-output').value,visual('negative-output'),visual('status')));
+visual('copy-exclude').addEventListener('click',()=>copy(visual('negative-output').value,visual('negative-output'),visual('status'),visual('copy-exclude')));
 const lastVisualSnapshots = { art: null, cinema: null };
 visual('reset').addEventListener('click',()=>{
   const currentState = draft();
@@ -2283,7 +2333,7 @@ function loadVaultSnapshot(item) {
       limit: normalizeBudget(s.limit, 1000),
       negativePlacement: s.negativePlacement === 'inline' ? 'inline' : 'separate',
       details: s.details && typeof s.details === 'object' ? { ...s.details } : {},
-      selected: new Map((Array.isArray(s.selected) ? s.selected : []).filter(([cue]) => visualProfiles[item.workspace].byCue.has(cue)).map(([cue, pinned]) => [cue, Boolean(pinned)]))
+      selected: new Map((Array.isArray(s.selected) ? s.selected : []).map(([cue, pinned]) => [normalizeCustomCue(cue), Boolean(pinned)]).filter(([cue]) => Boolean(cue)))
     };
     setWorkspace(item.workspace);
     saveVisual();
@@ -2339,7 +2389,7 @@ function renderVault() {
     const loadBtn = button('Load into Studio', () => loadVaultSnapshot(item));
     loadBtn.className = 'primary';
     if (!item.state) { loadBtn.disabled = true; loadBtn.title = 'Imported text-only entry (use Copy)'; }
-    const copyBtn = button('Copy', () => copy(item.prompt, activeOutput().field, $('vault-status')));
+    const copyBtn = button('Copy', () => copy(item.prompt, activeOutput().field, $('vault-status'), copyBtn));
     const delBtn = button('Delete', () => {
       const idx = vaultItems.findIndex(v => v.id === item.id);
       if (idx < 0) return;

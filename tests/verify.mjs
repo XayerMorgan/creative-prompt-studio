@@ -405,6 +405,57 @@ async function runBrowserSuite() {
     assertCheck('Local Prompt Vault save/filter/delete+undo/round-trip restore', vaultFlow.countAfterMusic === 1 && vaultFlow.countAfterArt === 2 && !vaultFlow.xssTriggered && vaultFlow.musicFilteredCount === 1 && vaultFlow.countAfterDelete === 1 && vaultFlow.countAfterUndo === 2 && vaultFlow.resetEmpty && vaultFlow.loadedMusicMatches, `render50=${vaultFlow.render50Ms}ms`);
     assertCheck('Vault 50-item render < 50ms & XSS-safe', !vaultFlow.xssTriggered && vaultFlow.renderedCards === 50 && vaultFlow.render50Ms < 50, `${vaultFlow.render50Ms}ms, cards=${vaultFlow.renderedCards}`);
 
+    // 5c. Custom cues in Music & Art + Vault persistence + Copy button flash feedback
+    const pass3Flow = await cdp.eval(`
+      // Music custom cue
+      document.querySelector('[data-workspace="music"]').click();
+      const s = document.getElementById('search');
+      s.value = 'Hammond B3 Leslie';
+      s.dispatchEvent(new Event('input', { bubbles: true }));
+      const addMusicBtn = document.querySelector('#matches [data-add-custom="true"]');
+      const musicAddVisible = Boolean(addMusicBtn);
+      if (addMusicBtn) addMusicBtn.click();
+      const musicHasCustom = document.getElementById('output').value.includes('Hammond B3 Leslie');
+
+      // Art custom cue + hostile 150-char custom cue cap
+      document.querySelector('[data-workspace="art"]').click();
+      const vs = document.getElementById('visual-search');
+      vs.value = '35mm Anamorphic Flare';
+      vs.dispatchEvent(new Event('input', { bubbles: true }));
+      const addArtBtn = document.querySelector('#visual-matches [data-add-custom="true"]');
+      if (addArtBtn) addArtBtn.click();
+      const artHasCustom = document.getElementById('visual-output').value.includes('35mm Anamorphic Flare');
+
+      // Save Art with custom cue to Vault, reset Art, restore from Vault
+      document.getElementById('visual-save-vault').click();
+      document.getElementById('visual-reset').click();
+      document.getElementById('vault-toggle').click();
+      document.querySelector('[data-vault-filter="art"]').click();
+      document.querySelector('#vault-list .vault-item .primary').click();
+      const artCustomRestoredFromVault = document.getElementById('visual-output').value.includes('35mm Anamorphic Flare');
+      vaultItems = []; writeVault(); updateVaultBadge();
+
+      // Hostile 150-char custom cue capped at 80 chars
+      const longCue = 'X'.repeat(150);
+      vs.value = longCue;
+      vs.dispatchEvent(new Event('input', { bubbles: true }));
+      const addLongBtn = document.querySelector('#visual-matches [data-add-custom="true"]');
+      if (addLongBtn) addLongBtn.click();
+      const longCueCapped = [...draft().selected.keys()].some(k => k.length === 80);
+
+      // Rapid double-click Copy flash doesn't corrupt original label
+      const copyBtn = document.getElementById('visual-copy');
+      flashCopiedButton(copyBtn);
+      flashCopiedButton(copyBtn);
+      const flashedText = copyBtn.textContent;
+      const origPreserved = copyBtn.dataset.origLabel === 'Copy prompt';
+      document.querySelector('[data-workspace="music"]').click();
+
+      return { musicAddVisible, musicHasCustom, artHasCustom, artCustomRestoredFromVault, longCueCapped, flashedText, origPreserved };
+    `);
+    assertCheck('Custom cues work across Music & Art and round-trip via Vault', pass3Flow.musicAddVisible && pass3Flow.musicHasCustom && pass3Flow.artHasCustom && pass3Flow.artCustomRestoredFromVault && pass3Flow.longCueCapped, JSON.stringify(pass3Flow));
+    assertCheck('Copy button flash feedback preserves original label on rapid double-click', pass3Flow.flashedText === 'Copied ✓' && pass3Flow.origPreserved);
+
     // 6. Variant, Notion, and AI Handoff endpoint security + Local Key Manager
     const dialogsFlow = await cdp.eval(`
       document.getElementById('variant').click();
