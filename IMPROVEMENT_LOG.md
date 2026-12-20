@@ -60,6 +60,7 @@ node tests/verify.mjs --screenshot screenshot.png
 5. **Focus Return on Close (Added after Pass 1):** Any toggle that closes/hides a panel or drawer MUST return focus to its trigger control so keyboard users and global shortcuts never strand focus inside a hidden subtree.
 6. **Zero Dead Buttons on Partial Data (Added after Pass 2):** Whenever rendering action buttons from persisted or imported JSON, disable actions whose required nested payload is absent and provide a clear tooltip directing to the working fallback.
 7. **Schema-Agnostic Custom Cue Persistence (Added after Pass 3):** Any feature that lets users add free-text cues must audit every persistence/restore boundary (`localStorage`, Undo snapshots, Vault load, and `build`/`buildVisual` priority maps) so custom values never fail built-in lookup guards or throw `undefined.group`.
+8. **Automated Mobile Zero-Overflow Gate (Added after Run 2 Pass 1):** Every pass must verify `document.documentElement.scrollWidth <= window.innerWidth` at `390×844` across all 3 workspaces via `tests/verify.mjs`.
 
 ## Final Evidence-Capped Scorecard (`v1.3.0`)
 | Dimension | Baseline | Final | Hard Evidence |
@@ -86,3 +87,6 @@ node tests/verify.mjs --screenshot screenshot.png
 - *Pass 3 (`v1.3.0`)* — **KEEP.**
   - **Shipped:** Custom palette cues (`+ Add "..." as custom cue`) across Music, Art, and Cinema with full `★` pinning, `fit()` priority budgeting, `localStorage`, Undo, and Vault round-trip support; instant `Copied ✓` button feedback (rapid-double-click safe); version bump to `v1.3.0`; updated `screenshot.png`, `README.md`, and `HELP.md`.
   - **Evidence:** `23/23` headless CDP tests passing, `0` console/page errors, `torture=7.3 ms`, `screenshot.png` visually verified.
+- *Run 2 — Pass 1 (`v1.4.0`)* — **KEEP (Vertical Superpower + Mobile Gate).**
+  - **Shipped:** Side-by-side **Vault A/B Prompt Diff & Compare** (`Compare A/B`, clause-level `Only in A` / `Only in B` / `Shared` breakdown, character delta, `Swap A ↔ B`, `Clear compare`), tightened `@media (max-width: 480px)` header ergonomics, added automated `390×844` mobile zero-overflow check to `tests/verify.mjs`, and bumped visible version to `v1.4.0`.
+  - **Evidence:** `25/25` headless CDP tests passing, `Mobile 390×844 overflow = {music:0, art:0, cinema:0}`, `load=71 ms`, `musicFlow=1.5 ms`, `torture=7 ms`.

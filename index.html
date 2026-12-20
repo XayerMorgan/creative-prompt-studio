@@ -96,7 +96,16 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 .vault-badge-art{border-color:var(--art-accent);color:var(--art-accent)}
 .vault-badge-cinema{border-color:var(--cinema-accent);color:var(--cinema-accent)}
 .vault-badge-music{border-color:var(--accent);color:var(--accent)}
-@media(max-width:480px){.brand-title{font-size:.8125rem}.charlie-avatar{width:36px;height:36px}.charlie-footer{justify-content:center;text-align:center}}
+.compare-panel{margin-top:12px;padding:14px;border:1px solid var(--accent);border-radius:11px;background:var(--control);display:grid;gap:10px}
+.compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.compare-col{padding:10px;border:1px solid var(--edge);border-radius:9px;background:var(--panel);display:grid;gap:6px;align-content:start}
+.compare-col h4{margin:0;font-size:.8125rem;color:var(--ink)}
+.diff-chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75rem;border:1px solid var(--edge);background:var(--control);color:var(--ink)}
+.diff-add{border-color:var(--accent);color:var(--accent)}
+.diff-rem{border-color:#ff7b72;color:#ff9b94}
+:root[data-resolved-theme=light] .diff-rem{border-color:#b42318;color:#b42318}
+@media(max-width:650px){.compare-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.brand-title{font-size:.8125rem}.charlie-avatar{width:36px;height:36px}.charlie-footer{justify-content:center;text-align:center}header button{padding:7px 9px;font-size:.8125rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){
   button[aria-pressed=true],.primary{outline:2px solid Highlight;outline-offset:-3px}
@@ -111,7 +120,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </nav>
 
 <main>
-<header><div class="brand-lockup" title="Professor Charlie · Intelligence Architecture"><img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-avatar" width="42" height="42"><div class="brand-text"><span class="brand-title">CREATIVE PROMPT STUDIO <span id="app-version" class="version-pill" title="Creative Prompt Studio build version">v1.3.0</span></span><span class="brand-sub">Professor Charlie · <a href="https://www.thisiscrazy.ai/" target="_blank" rel="noopener noreferrer">THISISCRAZY.AI ↗</a></span></div></div><nav class="row workspace-nav" aria-label="Creative workspace"><button type="button" data-workspace="art" aria-pressed="false" title="Art workspace (Alt+1)">Art</button><button type="button" data-workspace="cinema" aria-pressed="false" title="Cinema workspace (Alt+2)">Cinema</button><button type="button" data-workspace="music" aria-pressed="true" title="Music workspace (Alt+3)">Music</button></nav><div class="row" role="group" aria-label="Editing mode and studio actions"><button type="button" data-mode="basic" aria-pressed="true" title="Guided mode with essential controls">Muggle</button><button type="button" data-mode="advanced" aria-pressed="false" title="Show technical craft controls">Advanced</button><button id="vault-toggle" type="button" title="Open Local Prompt Vault (Alt+V)">Vault (<span id="vault-count">0</span>)</button><button id="display-toggle" type="button" aria-expanded="false" aria-controls="studio-preferences" title="Theme, text size, and accessibility">Display</button><button id="help-toggle" type="button" aria-expanded="false" aria-controls="studio-help">Help</button><button id="reset-all" type="button" aria-expanded="false" aria-controls="reset-confirmation">Reset all</button></div></header>
+<header><div class="brand-lockup" title="Professor Charlie · Intelligence Architecture"><img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-avatar" width="42" height="42"><div class="brand-text"><span class="brand-title">CREATIVE PROMPT STUDIO <span id="app-version" class="version-pill" title="Creative Prompt Studio build version">v1.4.0</span></span><span class="brand-sub">Professor Charlie · <a href="https://www.thisiscrazy.ai/" target="_blank" rel="noopener noreferrer">THISISCRAZY.AI ↗</a></span></div></div><nav class="row workspace-nav" aria-label="Creative workspace"><button type="button" data-workspace="art" aria-pressed="false" title="Art workspace (Alt+1)">Art</button><button type="button" data-workspace="cinema" aria-pressed="false" title="Cinema workspace (Alt+2)">Cinema</button><button type="button" data-workspace="music" aria-pressed="true" title="Music workspace (Alt+3)">Music</button></nav><div class="row" role="group" aria-label="Editing mode and studio actions"><button type="button" data-mode="basic" aria-pressed="true" title="Guided mode with essential controls">Muggle</button><button type="button" data-mode="advanced" aria-pressed="false" title="Show technical craft controls">Advanced</button><button id="vault-toggle" type="button" title="Open Local Prompt Vault (Alt+V)">Vault (<span id="vault-count">0</span>)</button><button id="display-toggle" type="button" aria-expanded="false" aria-controls="studio-preferences" title="Theme, text size, and accessibility">Display</button><button id="help-toggle" type="button" aria-expanded="false" aria-controls="studio-help">Help</button><button id="reset-all" type="button" aria-expanded="false" aria-controls="reset-confirmation">Reset all</button></div></header>
 <details id="studio-preferences" class="panel preferences" hidden>
 <summary>Appearance and accessibility</summary>
 <div class="grid dialog-actions">
@@ -458,6 +467,14 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <input id="vault-search" type="search" placeholder="Search saved prompts..." style="max-width:260px">
 </div>
 <div id="vault-undo-banner" class="undo-banner" role="status" hidden><span id="vault-undo-text">Snapshot deleted.</span><button id="vault-undo-btn" type="button">Undo delete</button></div>
+<section id="vault-compare-panel" class="compare-panel" aria-labelledby="vault-compare-heading" hidden>
+<div class="row spread"><h3 id="vault-compare-heading" style="margin:0;font-size:.9375rem;color:var(--accent)">A/B Prompt Compare</h3><div class="row"><span id="vault-compare-delta" class="stat"></span><button id="vault-compare-swap" type="button">Swap A ↔ B</button><button id="vault-compare-clear" type="button">Clear compare</button></div></div>
+<div class="compare-grid">
+<div class="compare-col"><h4 id="vault-compare-a-title">Prompt A</h4><div id="vault-compare-only-a" class="row"></div></div>
+<div class="compare-col"><h4 id="vault-compare-b-title">Prompt B</h4><div id="vault-compare-only-b" class="row"></div></div>
+</div>
+<small id="vault-compare-shared"></small>
+</section>
 <div id="vault-list" class="vault-list"></div>
 <div class="row spread dialog-actions">
 <div class="row">
@@ -476,7 +493,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-footer-avatar" width="38" height="38">
 <div class="brand-text">
 <strong style="color:var(--ink)">Professor Charlie Intelligence Architecture</strong>
-<span class="brand-sub">Creative Prompt Studio <span id="footer-version">v1.3.0</span> · Music, Art &amp; Cinema</span>
+<span class="brand-sub">Creative Prompt Studio <span id="footer-version">v1.4.0</span> · Music, Art &amp; Cinema</span>
 </div>
 </div>
 <div class="charlie-footer-meta">
@@ -490,7 +507,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </main>
 <script>
 'use strict';
-const APP_VERSION = 'v1.3.0';
+const APP_VERSION = 'v1.4.0';
 const charlieIconHref = document.querySelector('link[rel="icon"]')?.getAttribute('href') || '';
 if (charlieIconHref) {
   document.querySelectorAll('[data-charlie-avatar]').forEach(img => { img.src = charlieIconHref; });
@@ -2249,6 +2266,52 @@ const vaultStoreKey = 'creative-prompt-studio-vault-v1';
 let vaultItems = [];
 let vaultFilter = 'all';
 let lastDeletedVaultItem = null;
+let vaultCompareIds = [];
+
+function splitPromptClauses(text) {
+  return dedupeList(String(text || '').split(/[\n;|]+|,\s*/));
+}
+function renderVaultCompare() {
+  vaultCompareIds = vaultCompareIds.filter(id => vaultItems.some(v => v.id === id));
+  const panel = $('vault-compare-panel');
+  if (vaultCompareIds.length < 2) {
+    panel.hidden = true;
+    return;
+  }
+  const itemA = vaultItems.find(v => v.id === vaultCompareIds[0]);
+  const itemB = vaultItems.find(v => v.id === vaultCompareIds[1]);
+  if (!itemA || !itemB) { panel.hidden = true; return; }
+  const clausesA = splitPromptClauses(itemA.prompt);
+  const clausesB = splitPromptClauses(itemB.prompt);
+  const setA = new Set(clausesA.map(c => c.toLowerCase()));
+  const setB = new Set(clausesB.map(c => c.toLowerCase()));
+  const onlyA = clausesA.filter(c => !setB.has(c.toLowerCase()));
+  const onlyB = clausesB.filter(c => !setA.has(c.toLowerCase()));
+  const shared = clausesA.filter(c => setB.has(c.toLowerCase()));
+  const delta = itemB.prompt.length - itemA.prompt.length;
+
+  $('vault-compare-delta').textContent = `${itemA.prompt.length} → ${itemB.prompt.length} chars (${delta >= 0 ? '+' : ''}${delta})`;
+  $('vault-compare-a-title').textContent = `A: ${itemA.title} (only in A: ${onlyA.length})`;
+  $('vault-compare-b-title').textContent = `B: ${itemB.title} (only in B: ${onlyB.length})`;
+
+  const makeChips = (list, cls, prefix, emptyMsg) => {
+    if (!list.length) {
+      const s = document.createElement('small');
+      s.textContent = emptyMsg;
+      return [s];
+    }
+    return list.map(text => {
+      const span = document.createElement('span');
+      span.className = 'diff-chip ' + cls;
+      span.textContent = prefix + text;
+      return span;
+    });
+  };
+  $('vault-compare-only-a').replaceChildren(...makeChips(onlyA, 'diff-rem', '− ', 'No unique clauses in A'));
+  $('vault-compare-only-b').replaceChildren(...makeChips(onlyB, 'diff-add', '+ ', 'No unique clauses in B'));
+  $('vault-compare-shared').textContent = shared.length ? `Shared clauses (${shared.length}): ${shared.slice(0, 8).join(', ')}${shared.length > 8 ? '…' : ''}` : 'No identical shared clauses.';
+  panel.hidden = false;
+}
 
 function readVault() {
   try {
@@ -2390,6 +2453,18 @@ function renderVault() {
     loadBtn.className = 'primary';
     if (!item.state) { loadBtn.disabled = true; loadBtn.title = 'Imported text-only entry (use Copy)'; }
     const copyBtn = button('Copy', () => copy(item.prompt, activeOutput().field, $('vault-status'), copyBtn));
+    const cmpIdx = vaultCompareIds.indexOf(item.id);
+    const cmpLabel = cmpIdx === 0 ? 'Compare A ✓' : cmpIdx === 1 ? 'Compare B ✓' : 'Compare';
+    const cmpBtn = button(cmpLabel, () => {
+      const pos = vaultCompareIds.indexOf(item.id);
+      if (pos >= 0) vaultCompareIds.splice(pos, 1);
+      else {
+        if (vaultCompareIds.length >= 2) vaultCompareIds.shift();
+        vaultCompareIds.push(item.id);
+      }
+      renderVault();
+      $('vault-status').textContent = vaultCompareIds.length === 1 ? 'Select one more snapshot to compare A vs. B.' : vaultCompareIds.length === 2 ? 'Comparing A vs. B above.' : '';
+    }, 'Compare ' + item.title, cmpIdx >= 0);
     const delBtn = button('Delete', () => {
       const idx = vaultItems.findIndex(v => v.id === item.id);
       if (idx < 0) return;
@@ -2401,12 +2476,13 @@ function renderVault() {
       $('vault-undo-banner').hidden = false;
       renderVault();
     });
-    actions.append(loadBtn, copyBtn, delBtn);
+    actions.append(loadBtn, copyBtn, cmpBtn, delBtn);
 
     card.append(head, preview, actions);
     frag.append(card);
   }
   list.replaceChildren(frag);
+  renderVaultCompare();
 }
 function openVault() {
   $('vault-status').textContent = '';
@@ -2443,6 +2519,16 @@ $('vault-undo-btn').addEventListener('click', () => {
   $('vault-undo-banner').hidden = true;
   renderVault();
   $('vault-status').textContent = 'Restored "' + item.title + '".';
+});
+$('vault-compare-swap').addEventListener('click', () => {
+  if (vaultCompareIds.length === 2) {
+    vaultCompareIds.reverse();
+    renderVault();
+  }
+});
+$('vault-compare-clear').addEventListener('click', () => {
+  vaultCompareIds = [];
+  renderVault();
 });
 $('vault-export').addEventListener('click', () => {
   if (!vaultItems.length) {

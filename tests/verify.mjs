@@ -360,6 +360,20 @@ async function runBrowserSuite() {
       const musicFilteredCount = document.querySelectorAll('#vault-list .vault-item').length;
       document.querySelector('[data-vault-filter="all"]').click();
 
+      // Compare A/B between the 2 saved snapshots
+      const cmpBtns = [...document.querySelectorAll('#vault-list .vault-item button')].filter(b => b.textContent.startsWith('Compare'));
+      if (cmpBtns[0]) cmpBtns[0].click();
+      const cmpBtns2 = [...document.querySelectorAll('#vault-list .vault-item button')].filter(b => b.textContent.startsWith('Compare'));
+      if (cmpBtns2[1]) cmpBtns2[1].click();
+      const compareVisible = !document.getElementById('vault-compare-panel').hidden;
+      const onlyACount = document.querySelectorAll('#vault-compare-only-a .diff-chip').length;
+      const onlyBCount = document.querySelectorAll('#vault-compare-only-b .diff-chip').length;
+      const titleABeforeSwap = document.getElementById('vault-compare-a-title').textContent;
+      document.getElementById('vault-compare-swap').click();
+      const titleAAfterSwap = document.getElementById('vault-compare-a-title').textContent;
+      document.getElementById('vault-compare-clear').click();
+      const compareCleared = document.getElementById('vault-compare-panel').hidden;
+
       // Delete first item & Undo
       document.querySelector('#vault-list .vault-item button:last-child').click();
       const countAfterDelete = Number(document.getElementById('vault-count').textContent);
@@ -399,10 +413,11 @@ async function runBrowserSuite() {
       writeVault();
       updateVaultBadge();
 
-      return { countAfterMusic, countAfterArt, xssTriggered, musicFilteredCount, countAfterDelete, countAfterUndo, resetEmpty, loadedMusicMatches, render50Ms, renderedCards };
+      return { countAfterMusic, countAfterArt, xssTriggered, musicFilteredCount, compareVisible, onlyACount, onlyBCount, swapped: titleABeforeSwap !== titleAAfterSwap, compareCleared, countAfterDelete, countAfterUndo, resetEmpty, loadedMusicMatches, render50Ms, renderedCards };
     `);
     results.metrics.vaultRender50Ms = vaultFlow.render50Ms;
     assertCheck('Local Prompt Vault save/filter/delete+undo/round-trip restore', vaultFlow.countAfterMusic === 1 && vaultFlow.countAfterArt === 2 && !vaultFlow.xssTriggered && vaultFlow.musicFilteredCount === 1 && vaultFlow.countAfterDelete === 1 && vaultFlow.countAfterUndo === 2 && vaultFlow.resetEmpty && vaultFlow.loadedMusicMatches, `render50=${vaultFlow.render50Ms}ms`);
+    assertCheck('Vault A/B Prompt Diff computes unique clauses, swaps & clears', vaultFlow.compareVisible && vaultFlow.onlyACount > 0 && vaultFlow.onlyBCount > 0 && vaultFlow.swapped && vaultFlow.compareCleared, `onlyA=${vaultFlow.onlyACount}, onlyB=${vaultFlow.onlyBCount}`);
     assertCheck('Vault 50-item render < 50ms & XSS-safe', !vaultFlow.xssTriggered && vaultFlow.renderedCards === 50 && vaultFlow.render50Ms < 50, `${vaultFlow.render50Ms}ms, cards=${vaultFlow.renderedCards}`);
 
     // 5c. Custom cues in Music & Art + Vault persistence + Copy button flash feedback
@@ -533,6 +548,20 @@ async function runBrowserSuite() {
       return { ok: Boolean(document.getElementById('output')), count: document.getElementById('count').textContent };
     `);
     assertCheck('Recovers gracefully from corrupt localStorage', afterCorrupt.ok);
+
+    // 8. Mobile 390x844 responsive zero-overflow check across all 3 workspaces
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+    const mobileAudit = await cdp.eval(`
+      const overflow = {};
+      for (const ws of ['music', 'art', 'cinema']) {
+        document.querySelector('[data-workspace="' + ws + '"]').click();
+        overflow[ws] = document.documentElement.scrollWidth - window.innerWidth;
+      }
+      document.querySelector('[data-workspace="music"]').click();
+      return overflow;
+    `);
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+    assertCheck('Mobile 390x844 zero horizontal overflow (Music/Art/Cinema)', mobileAudit.music <= 0 && mobileAudit.art <= 0 && mobileAudit.cinema <= 0, JSON.stringify(mobileAudit));
 
     // Optional headless screenshot (load a nice recipe first so it's representative)
     if (screenshotPath) {
