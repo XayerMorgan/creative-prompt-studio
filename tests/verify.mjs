@@ -1,0 +1,419 @@
+#!/usr/bin/env node
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const INDEX_PATH = path.join(ROOT, 'index.html');
+const EDGE_PATHS = [
+  'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+  'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
+];
+
+const args = process.argv.slice(2);
+const screenshotArgIdx = args.indexOf('--screenshot');
+const screenshotPath = screenshotArgIdx >= 0 ? args[screenshotArgIdx + 1] : null;
+const jsonOutput = args.includes('--json');
+
+function findBrowser() {
+  for (const p of EDGE_PATHS) {
+    if (fs.existsSync(p)) return p;
+  }
+  throw new Error('No headless Chromium/Edge binary found.');
+}
+
+function staticChecks(html) {
+  const bytes = Buffer.byteLength(html, 'utf8');
+  const lines = html.split(/\r?\n/).length;
+  const scriptMatches = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+  const jsErrors = [];
+  for (let i = 0; i < scriptMatches.length; i++) {
+    try {
+      new vm.Script(scriptMatches[i][1], { filename: `index.html#script${i}` });
+    } catch (err) {
+      jsErrors.push(err.message);
+    }
+  }
+  const externalScripts = [...html.matchAll(/<script[^>]+src=/gi)].length;
+  const externalStyles = [...html.matchAll(/<link[^>]+rel=["']stylesheet["'][^>]+href=["']https?:/gi)].length;
+  const allScriptCode = scriptMatches.map(m => m[1]).join('\n');
+  const nativePopups = (allScriptCode.match(/\b(?:window\.)?(?:alert|confirm|prompt)\s*\(/g) || []).length;
+  const dataUris = html.match(/data:image\/webp;base64,[A-Za-z0-9+/=]+/g) || [];
+  const uniqueDataUris = new Set(dataUris);
+  const duplicateDataUriBytes = dataUris.reduce((sum, u) => sum + u.length, 0) - [...uniqueDataUris].reduce((sum, u) => sum + u.length, 0);
+  const hasReducedMotion = /prefers-reduced-motion/i.test(html);
+  const versionMatch = html.match(/id="app-version"[^>]*>([^<]+)</i);
+  const visibleVersion = versionMatch ? versionMatch[1].trim() : null;
+
+  return {
+    bytes,
+    lines,
+    scriptCount: scriptMatches.length,
+    jsSyntaxOk: jsErrors.length === 0,
+    jsErrors,
+    externalScripts,
+    externalStyles,
+    nativePopups,
+    dataUriCount: dataUris.length,
+    uniqueDataUriCount: uniqueDataUris.size,
+    duplicateDataUriBytes,
+    hasReducedMotion,
+    visibleVersion
+  };
+}
+
+class CDPClient {
+  constructor(wsUrl) {
+    this.ws = new WebSocket(wsUrl);
+    this.nextId = 1;
+    this.pending = new Map();
+    this.events = [];
+    this.ready = new Promise((resolve, reject) => {
+      this.ws.addEventListener('open', resolve);
+      this.ws.addEventListener('error', reject);
+    });
+    this.ws.addEventListener('message', (ev) => {
+      const msg = JSON.parse(ev.data);
+      if (msg.id && this.pending.has(msg.id)) {
+        const { resolve, reject } = this.pending.get(msg.id);
+        this.pending.delete(msg.id);
+        if (msg.error) reject(new Error(msg.error.message || JSON.stringify(msg.error)));
+        else resolve(msg.result);
+      } else if (msg.method) {
+        this.events.push(msg);
+      }
+    });
+  }
+  async send(method, params = {}) {
+    await this.ready;
+    const id = this.nextId++;
+    return new Promise((resolve, reject) => {
+      this.pending.set(id, { resolve, reject });
+      this.ws.send(JSON.stringify({ id, method, params }));
+    });
+  }
+  async eval(expression) {
+    const res = await this.send('Runtime.evaluate', {
+      expression: `(async () => { ${expression} })()`,
+      awaitPromise: true,
+      returnByValue: true
+    });
+    if (res.exceptionDetails) {
+      const desc = res.exceptionDetails.exception?.description || res.exceptionDetails.text || 'Eval exception';
+      throw new Error(desc);
+    }
+    return res.result?.value;
+  }
+  close() {
+    try { this.ws.close(); } catch {}
+  }
+}
+
+async function waitForDevTools(port, timeoutMs = 10000) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    try {
+      const res = await fetch(`http://127.0.0.1:${port}/json/list`);
+      if (res.ok) {
+        const list = await res.json();
+        const page = list.find(t => t.type === 'page' && t.webSocketDebuggerUrl);
+        if (page) return page.webSocketDebuggerUrl;
+      }
+    } catch {}
+    await new Promise(r => setTimeout(r, 120));
+  }
+  throw new Error('Timed out waiting for headless browser DevTools endpoint.');
+}
+
+async function runBrowserSuite() {
+  const browserPath = findBrowser();
+  const port = 9222 + Math.floor(Math.random() * 500);
+  const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cps-headless-'));
+  const fileUrl = pathToFileURL(INDEX_PATH).href;
+
+  const proc = spawn(browserPath, [
+    '--headless=new',
+    '--disable-gpu',
+    '--no-first-run',
+    '--no-default-browser-check',
+    '--disable-extensions',
+    '--window-size=1366,900',
+    `--remote-debugging-port=${port}`,
+    `--user-data-dir=${profileDir}`,
+    'about:blank'
+  ], { stdio: 'ignore', windowsHide: true });
+
+  const results = { passed: 0, failed: 0, checks: [], consoleErrors: [], pageErrors: [], metrics: {} };
+  const assertCheck = (name, cond, detail = '') => {
+    if (cond) {
+      results.passed++;
+      results.checks.push({ name, ok: true, detail });
+    } else {
+      results.failed++;
+      results.checks.push({ name, ok: false, detail });
+    }
+  };
+
+  let cdp;
+  try {
+    const wsUrl = await waitForDevTools(port);
+    cdp = new CDPClient(wsUrl);
+    await cdp.send('Page.enable');
+    await cdp.send('Runtime.enable');
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
+
+    // Navigate and measure cold start
+    const navStart = performance.now();
+    await cdp.send('Page.navigate', { url: fileUrl });
+    await cdp.eval(`
+      await new Promise(r => {
+        if (document.readyState === 'complete') r();
+        else window.addEventListener('load', r, { once: true });
+      });
+    `);
+    const wallLoadMs = Math.round(performance.now() - navStart);
+
+    // Collect runtime errors
+    const collectErrors = () => {
+      for (const ev of cdp.events) {
+        if (ev.method === 'Runtime.exceptionThrown') {
+          results.pageErrors.push(ev.params.exceptionDetails?.exception?.description || ev.params.exceptionDetails?.text || 'Unknown exception');
+        }
+        if (ev.method === 'Runtime.consoleAPICalled' && ev.params.type === 'error') {
+          results.consoleErrors.push(ev.params.args?.map(a => a.value || a.description).join(' ') || 'Console error');
+        }
+      }
+      cdp.events.length = 0;
+    };
+    collectErrors();
+
+    // 1. DOM integrity & timing
+    const domInfo = await cdp.eval(`
+      const ids = [...document.querySelectorAll('[id]')].map(e => e.id);
+      const dupIds = ids.filter((id, i) => ids.indexOf(id) !== i);
+      const nav = performance.getEntriesByType('navigation')[0];
+      return {
+        title: document.title,
+        domNodes: document.querySelectorAll('*').length,
+        dupIds,
+        dclMs: nav ? Math.round(nav.domContentLoadedEventEnd) : null,
+        loadMs: nav ? Math.round(nav.loadEventEnd) : null,
+        skipLinks: document.querySelectorAll('[data-skip]').length,
+        paletteChoices: document.getElementById('total')?.textContent || '',
+        copyDisabledInitially: document.getElementById('copy')?.disabled,
+        versionText: document.getElementById('app-version')?.textContent?.trim() || null
+      };
+    `);
+    results.metrics = { wallLoadMs, dclMs: domInfo.dclMs, loadMs: domInfo.loadMs, domNodes: domInfo.domNodes };
+    assertCheck('Zero duplicate DOM IDs', domInfo.dupIds.length === 0, domInfo.dupIds.join(', '));
+    assertCheck('Skip links present', domInfo.skipLinks >= 2, `count=${domInfo.skipLinks}`);
+    assertCheck('Empty initial state disables Copy', domInfo.copyDisabledInitially === true);
+
+    // 2. First-Time User: Music recipe + brief + pin + latency
+    const musicFlow = await cdp.eval(`
+      const t0 = performance.now();
+      const preset = document.getElementById('preset');
+      preset.value = '1940s radio-drama underscoring';
+      preset.dispatchEvent(new Event('change', { bubbles: true }));
+      const idea = document.getElementById('idea');
+      idea.value = 'Late-night letter home during blackout';
+      idea.dispatchEvent(new Event('input', { bubbles: true }));
+      const firstPin = document.querySelector('#selection .token button');
+      if (firstPin) firstPin.click();
+      const elapsedMs = performance.now() - t0;
+      const out = document.getElementById('output').value;
+      const count = document.getElementById('count').textContent;
+      const copyEnabled = !document.getElementById('copy').disabled;
+      return { elapsedMs: Number(elapsedMs.toFixed(2)), outLen: out.length, outSample: out.slice(0, 120), count, copyEnabled };
+    `);
+    results.metrics.musicFlowMs = musicFlow.elapsedMs;
+    assertCheck('Music recipe + brief + pin generates output', musicFlow.outLen > 50 && musicFlow.copyEnabled, `len=${musicFlow.outLen}, ${musicFlow.elapsedMs}ms`);
+    assertCheck('Music input feedback < 100ms', musicFlow.elapsedMs < 100, `${musicFlow.elapsedMs}ms`);
+
+    // 3. Negative prompt (separate & inline)
+    const negFlow = await cdp.eval(`
+      const ex = document.getElementById('exclude');
+      ex.value = 'No piano, no strings; avoid trap hats';
+      ex.dispatchEvent(new Event('input', { bubbles: true }));
+      const formatted = document.getElementById('negative-output').value;
+      const place = document.getElementById('negative-placement');
+      place.value = 'inline';
+      place.dispatchEvent(new Event('input', { bubbles: true }));
+      const inlineOut = document.getElementById('output').value;
+      place.value = 'separate';
+      place.dispatchEvent(new Event('input', { bubbles: true }));
+      return { formatted, hasInlineAvoid: inlineOut.includes('Avoid: piano, strings, trap hats') };
+    `);
+    assertCheck('Negative prompt formatting & inline toggle', negFlow.formatted === 'piano, strings, trap hats' && negFlow.hasInlineAvoid, negFlow.formatted);
+
+    // 4. Reverse-Engineer & Era Analyzer flow
+    const revFlow = await cdp.eval(`
+      document.getElementById('open-reverse').click();
+      document.getElementById('rev-sample').click();
+      const heading1 = document.getElementById('rev-era-heading').textContent;
+      const driftVisible = !document.getElementById('rev-drift').hidden;
+      document.getElementById('rev-steer-bigband').click();
+      const heading2 = document.getElementById('rev-era-heading').textContent;
+      const rebuilt = document.getElementById('rev-output').value;
+      document.getElementById('rev-load-studio').click();
+      const dialogClosed = !document.getElementById('reverse-dialog').open;
+      const studioOut = document.getElementById('output').value;
+      return { heading1, driftVisible, heading2, rebuiltLen: rebuilt.length, dialogClosed, studioOutLen: studioOut.length };
+    `);
+    assertCheck('Reverse-engineer detects 1940s era drift & steers cleanly', revFlow.driftVisible && revFlow.heading2.includes('Classic 1940s Big Band') && revFlow.rebuiltLen > 50 && revFlow.dialogClosed && revFlow.studioOutLen > 50, revFlow.heading2);
+
+    // 5. Art & Cinema workspaces + Advanced mode + independent drafts
+    const visualFlow = await cdp.eval(`
+      document.querySelector('[data-workspace="art"]').click();
+      document.querySelector('[data-mode="advanced"]').click();
+      const advVisible = !document.getElementById('visual-advanced').hidden;
+      const recipe = document.getElementById('visual-recipe');
+      recipe.value = 'Editorial portrait';
+      recipe.dispatchEvent(new Event('change', { bubbles: true }));
+      const artOut = document.getElementById('visual-output').value;
+      document.querySelector('[data-workspace="cinema"]').click();
+      const cineRecipe = document.getElementById('visual-recipe');
+      cineRecipe.value = 'Slow-burn reveal';
+      cineRecipe.dispatchEvent(new Event('change', { bubbles: true }));
+      const cineOut = document.getElementById('visual-output').value;
+      document.querySelector('[data-workspace="art"]').click();
+      const artPersisted = document.getElementById('visual-output').value === artOut;
+      document.querySelector('[data-workspace="music"]').click();
+      return { advVisible, artLen: artOut.length, cineLen: cineOut.length, artPersisted };
+    `);
+    assertCheck('Art & Cinema workspaces + Advanced mode + draft isolation', visualFlow.advVisible && visualFlow.artLen > 30 && visualFlow.cineLen > 30 && visualFlow.artPersisted);
+
+    // 6. Variant, Notion, and AI Handoff endpoint security + Local Key Manager
+    const dialogsFlow = await cdp.eval(`
+      document.getElementById('variant').click();
+      document.getElementById('variant-generate').click();
+      const variantRes = document.getElementById('variant-result').value;
+      document.getElementById('variant-dialog').close();
+
+      document.getElementById('notion').click();
+      const notionCard = document.getElementById('notion-card').value;
+      document.getElementById('notion-dialog').close();
+
+      document.getElementById('handoff').click();
+      const secChecks = {};
+      const testUrl = (u) => {
+        document.getElementById('lm-url').value = u;
+        try { return { ok: true, href: localEndpoint('models').href }; }
+        catch (e) { return { ok: false, err: e.message }; }
+      };
+      secChecks.loopbackOk = testUrl('http://127.0.0.1:1234').ok;
+      secChecks.remoteHttpBlocked = !testUrl('http://example.com').ok;
+      secChecks.remoteHttpsOk = testUrl('https://generativelanguage.googleapis.com/v1beta/openai').ok;
+      secChecks.credsBlocked = !testUrl('https://user:pass@example.com').ok;
+
+      // Key profile CRUD
+      document.getElementById('lm-url').value = 'http://127.0.0.1:11434';
+      document.getElementById('lm-model').value = 'gemma3:1b';
+      document.getElementById('lm-profile-name').value = 'Test Ollama';
+      document.getElementById('lm-profile-save').click();
+      const savedCount = document.getElementById('lm-profile-select').options.length;
+      document.getElementById('lm-profile-clear').click();
+      document.getElementById('handoff-dialog').close();
+      return { variantOk: variantRes.includes('Direction:'), notionOk: notionCard.includes('Music prompt'), secChecks, savedCount };
+    `);
+    assertCheck('Variant & Notion dialogs produce output', dialogsFlow.variantOk && dialogsFlow.notionOk);
+    assertCheck('AI Handoff URL security rules enforced', dialogsFlow.secChecks.loopbackOk && dialogsFlow.secChecks.remoteHttpBlocked && dialogsFlow.secChecks.remoteHttpsOk && dialogsFlow.secChecks.credsBlocked && dialogsFlow.savedCount >= 1);
+
+    // 7. Hostile / Torture Tests (10k payload, rapid switches, theme switch, corrupt localStorage)
+    const torture = await cdp.eval(`
+      const t0 = performance.now();
+      const huge = Array.from({ length: 1000 }, (_, i) => 'noise-' + i).join(', ');
+      const ex = document.getElementById('exclude');
+      ex.value = huge;
+      ex.dispatchEvent(new Event('input', { bubbles: true }));
+      const revSrc = document.getElementById('rev-source');
+      revSrc.value = '1940s big band, ' + huge;
+      runLocalReverseAnalysis();
+      const revLen = document.getElementById('rev-output').value.length;
+      for (let i = 0; i < 15; i++) {
+        document.querySelector('[data-workspace="' + ['art','cinema','music'][i % 3] + '"]').click();
+      }
+      for (const th of ['light', 'contrast', 'dark']) {
+        document.getElementById('studio-theme').value = th;
+        document.getElementById('studio-theme').dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      const elapsedMs = Number((performance.now() - t0).toFixed(2));
+      // Corrupt localStorage for reload test
+      localStorage.setItem('music-prompt-studio-v1', '{corrupt json!!!');
+      localStorage.setItem('creative-prompt-studio-art', '{corrupt');
+      localStorage.setItem('creative-prompt-studio-appearance', 'not-json');
+      return { elapsedMs, revLen, budgetRespected: revLen <= 1000 };
+    `);
+    results.metrics.tortureMs = torture.elapsedMs;
+    assertCheck('Hostile 10k payload + 15x rapid switch stays fast & within budget', torture.budgetRespected && torture.elapsedMs < 2000, `${torture.elapsedMs}ms, revLen=${torture.revLen}`);
+
+    // Reload with corrupt localStorage
+    await cdp.send('Page.reload');
+    await cdp.eval(`
+      await new Promise(r => {
+        if (document.readyState === 'complete') r();
+        else window.addEventListener('load', r, { once: true });
+      });
+    `);
+    const afterCorrupt = await cdp.eval(`
+      return { ok: Boolean(document.getElementById('output')), count: document.getElementById('count').textContent };
+    `);
+    assertCheck('Recovers gracefully from corrupt localStorage', afterCorrupt.ok);
+
+    // Optional headless screenshot (load a nice recipe first so it's representative)
+    if (screenshotPath) {
+      await cdp.eval(`
+        localStorage.clear();
+        const preset = document.getElementById('preset');
+        preset.value = '1940s wartime remote broadcast';
+        preset.dispatchEvent(new Event('change', { bubbles: true }));
+        const idea = document.getElementById('idea');
+        idea.value = 'Late-night hotel ballroom remote broadcast, autumn 1943';
+        idea.dispatchEvent(new Event('input', { bubbles: true }));
+        const firstPin = document.querySelector('#selection .token button');
+        if (firstPin) firstPin.click();
+        window.scrollTo(0, 0);
+      `);
+      await new Promise(r => setTimeout(r, 150));
+      const shot = await cdp.send('Page.captureScreenshot', { format: 'png', fromSurface: true });
+      fs.writeFileSync(screenshotPath, Buffer.from(shot.data, 'base64'));
+    }
+
+    collectErrors();
+    assertCheck('Zero console/runtime page errors', results.consoleErrors.length === 0 && results.pageErrors.length === 0, [...results.consoleErrors, ...results.pageErrors].join(' | '));
+  } finally {
+    if (cdp) cdp.close();
+    try { proc.kill('SIGKILL'); } catch {}
+    await new Promise(r => setTimeout(r, 200));
+    try { fs.rmSync(profileDir, { recursive: true, force: true }); } catch {}
+  }
+  return results;
+}
+
+const html = fs.readFileSync(INDEX_PATH, 'utf8');
+const stat = staticChecks(html);
+const browser = await runBrowserSuite();
+
+const report = { static: stat, browser };
+if (jsonOutput) {
+  console.log(JSON.stringify(report, null, 2));
+} else {
+  console.log('=== Creative Prompt Studio Verify Report ===');
+  console.log(`index.html: ${stat.bytes} bytes (${(stat.bytes / 1024).toFixed(1)} KB), ${stat.lines} lines`);
+  console.log(`Visible version: ${stat.visibleVersion || 'NONE'}`);
+  console.log(`Static: JS syntax=${stat.jsSyntaxOk ? 'OK' : 'FAIL'}, extScripts=${stat.externalScripts}, extStyles=${stat.externalStyles}, nativePopups=${stat.nativePopups}`);
+  console.log(`Assets: dataURIs=${stat.dataUriCount} (unique=${stat.uniqueDataUriCount}, duplicateBytes=${stat.duplicateDataUriBytes}), prefers-reduced-motion=${stat.hasReducedMotion}`);
+  console.log(`Browser metrics: wallLoad=${browser.metrics.wallLoadMs}ms, DCL=${browser.metrics.dclMs}ms, load=${browser.metrics.loadMs}ms, musicFlow=${browser.metrics.musicFlowMs}ms, torture=${browser.metrics.tortureMs}ms, domNodes=${browser.metrics.domNodes}`);
+  for (const c of browser.checks) {
+    console.log(`  [${c.ok ? 'PASS' : 'FAIL'}] ${c.name}${c.detail ? ' — ' + c.detail : ''}`);
+  }
+  console.log(`Summary: ${browser.passed} passed, ${browser.failed} failed`);
+}
+
+if (!stat.jsSyntaxOk || stat.externalScripts > 0 || stat.externalStyles > 0 || stat.nativePopups > 0 || browser.failed > 0) {
+  process.exit(1);
+}
