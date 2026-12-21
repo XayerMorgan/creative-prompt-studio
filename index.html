@@ -120,7 +120,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </nav>
 
 <main>
-<header><div class="brand-lockup" title="Professor Charlie · Intelligence Architecture"><img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-avatar" width="42" height="42"><div class="brand-text"><span class="brand-title">CREATIVE PROMPT STUDIO <span id="app-version" class="version-pill" title="Creative Prompt Studio build version">v1.9.0</span></span><span class="brand-sub">Professor Charlie · <a href="https://www.thisiscrazy.ai/" target="_blank" rel="noopener noreferrer">THISISCRAZY.AI ↗</a></span></div></div><nav class="row workspace-nav" aria-label="Creative workspace"><button type="button" data-workspace="art" aria-pressed="false" title="Art workspace (Alt+1)">Art</button><button type="button" data-workspace="cinema" aria-pressed="false" title="Cinema workspace (Alt+2)">Cinema</button><button type="button" data-workspace="music" aria-pressed="true" title="Music workspace (Alt+3)">Music</button></nav><div class="row" role="group" aria-label="Editing mode and studio actions"><button type="button" data-mode="basic" aria-pressed="true" title="Guided mode with essential controls">Muggle</button><button type="button" data-mode="advanced" aria-pressed="false" title="Show technical craft controls">Advanced</button><button id="vault-toggle" type="button" title="Open Local Prompt Vault (Alt+V)">Vault (<span id="vault-count">0</span>)</button><button id="pack-toggle" type="button" title="Compile Music + Art + Cinema Production Pack (Alt+P)">Pack</button><button id="display-toggle" type="button" aria-expanded="false" aria-controls="studio-preferences" title="Theme, text size, and accessibility">Display</button><button id="help-toggle" type="button" aria-expanded="false" aria-controls="studio-help">Help</button><button id="reset-all" type="button" aria-expanded="false" aria-controls="reset-confirmation">Reset all</button></div></header>
+<header><div class="brand-lockup" title="Professor Charlie · Intelligence Architecture"><img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-avatar" width="42" height="42"><div class="brand-text"><span class="brand-title">CREATIVE PROMPT STUDIO <span id="app-version" class="version-pill" title="Creative Prompt Studio build version">v2.0.0</span></span><span class="brand-sub">Professor Charlie · <a href="https://www.thisiscrazy.ai/" target="_blank" rel="noopener noreferrer">THISISCRAZY.AI ↗</a></span></div></div><nav class="row workspace-nav" aria-label="Creative workspace"><button type="button" data-workspace="art" aria-pressed="false" title="Art workspace (Alt+1)">Art</button><button type="button" data-workspace="cinema" aria-pressed="false" title="Cinema workspace (Alt+2)">Cinema</button><button type="button" data-workspace="music" aria-pressed="true" title="Music workspace (Alt+3)">Music</button></nav><div class="row" role="group" aria-label="Editing mode and studio actions"><button type="button" data-mode="basic" aria-pressed="true" title="Guided mode with essential controls">Muggle</button><button type="button" data-mode="advanced" aria-pressed="false" title="Show technical craft controls">Advanced</button><button id="vault-toggle" type="button" title="Open Local Prompt Vault (Alt+V)">Vault (<span id="vault-count">0</span>)</button><button id="pack-toggle" type="button" title="Compile Music + Art + Cinema Production Pack (Alt+P)">Pack</button><button id="display-toggle" type="button" aria-expanded="false" aria-controls="studio-preferences" title="Theme, text size, and accessibility">Display</button><button id="help-toggle" type="button" aria-expanded="false" aria-controls="studio-help">Help</button><button id="reset-all" type="button" aria-expanded="false" aria-controls="reset-confirmation">Reset all</button></div></header>
 <details id="studio-preferences" class="panel preferences" hidden>
 <summary>Appearance and accessibility</summary>
 <div class="grid dialog-actions">
@@ -501,9 +501,12 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <div class="row">
 <button id="pack-copy" class="primary" type="button" disabled>Copy pack</button>
 <button id="pack-save" type="button" disabled>Save pack</button>
+<button id="pack-import" type="button">Import Pack .json</button>
+<input id="pack-file" type="file" accept=".json,application/json" hidden>
 </div>
 <button data-close="pack-dialog" type="button">Close</button>
 </div>
+<div id="pack-undo-banner" class="undo-banner" role="status" hidden><span id="pack-undo-text">Imported Production Pack across workspaces.</span><button id="pack-undo-btn" type="button">Undo import</button></div>
 <div id="pack-status" class="notice" role="status"></div>
 </dialog>
 
@@ -513,7 +516,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-footer-avatar" width="38" height="38">
 <div class="brand-text">
 <strong style="color:var(--ink)">Professor Charlie Intelligence Architecture</strong>
-<span class="brand-sub">Creative Prompt Studio <span id="footer-version">v1.9.0</span> · Music, Art &amp; Cinema</span>
+<span class="brand-sub">Creative Prompt Studio <span id="footer-version">v2.0.0</span> · Music, Art &amp; Cinema</span>
 </div>
 </div>
 <div class="charlie-footer-meta">
@@ -527,7 +530,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </main>
 <script>
 'use strict';
-const APP_VERSION = 'v1.9.0';
+const APP_VERSION = 'v2.0.0';
 const charlieIconHref = document.querySelector('link[rel="icon"]')?.getAttribute('href') || '';
 if (charlieIconHref) {
   document.querySelectorAll('[data-charlie-avatar]').forEach(img => { img.src = charlieIconHref; });
@@ -2952,10 +2955,16 @@ function renderProductionPack() {
 
   if (fmt === 'json') {
     $('pack-output').value = JSON.stringify({
+      version: 2,
       title,
       appVersion: APP_VERSION,
       generatedAt: new Date().toISOString(),
-      tracks: Object.fromEntries(entries.filter(e => e.prompt).map(e => [e.label.toLowerCase(), { generator: e.generator, budget: e.budget, prompt: e.prompt, exclusions: e.exclusions }]))
+      tracks: Object.fromEntries(entries.filter(e => e.prompt).map(e => [e.label.toLowerCase(), { generator: e.generator, budget: e.budget, prompt: e.prompt, exclusions: e.exclusions }])),
+      studioStates: {
+        music: captureMusicSnapshot(),
+        art: { ...visualDrafts.art, selected: [...visualDrafts.art.selected], details: { ...visualDrafts.art.details } },
+        cinema: { ...visualDrafts.cinema, selected: [...visualDrafts.cinema.selected], details: { ...visualDrafts.cinema.details } }
+      }
     }, null, 2);
   } else {
     const lines = [`# ${title}`, `_Compiled with Creative Prompt Studio (${APP_VERSION})_`, ''];
@@ -2970,7 +2979,54 @@ function renderProductionPack() {
   $('pack-save').disabled = false;
   $('pack-status').textContent = '';
 }
+let lastPackImportSnapshot = null;
+function hydrateVisualStateFromObject(wsName, s) {
+  if (!s || typeof s !== 'object' || !Object.hasOwn(visualProfiles, wsName)) return false;
+  visualDrafts[wsName] = {
+    ...blankVisual(),
+    mode: s.mode === 'advanced' ? 'advanced' : 'basic',
+    subject: typeof s.subject === 'string' ? s.subject : '',
+    goal: typeof s.goal === 'string' ? s.goal : '',
+    mood: typeof s.mood === 'string' ? s.mood : '',
+    season: typeof s.season === 'string' ? s.season : '',
+    occasion: typeof s.occasion === 'string' ? s.occasion : '',
+    generator: typeof s.generator === 'string' ? s.generator : '',
+    target: typeof s.target === 'string' && Object.hasOwn(visualFormats, s.target) ? s.target : 'description',
+    limit: normalizeBudget(s.limit, 1000),
+    negativePlacement: s.negativePlacement === 'inline' ? 'inline' : 'separate',
+    details: s.details && typeof s.details === 'object' ? { ...s.details } : {},
+    selected: new Map((Array.isArray(s.selected) ? s.selected : []).map(([cue, pinned]) => [normalizeCustomCue(cue), Boolean(pinned)]).filter(([cue]) => Boolean(cue)))
+  };
+  try { localStorage.setItem('creative-prompt-studio-' + wsName, JSON.stringify({ ...visualDrafts[wsName], selected: [...visualDrafts[wsName].selected] })); } catch {}
+  return true;
+}
+function importProductionPackObject(parsed) {
+  if (!parsed || typeof parsed !== 'object' || !parsed.studioStates || typeof parsed.studioStates !== 'object') {
+    throw new Error('Invalid Production Pack JSON (missing studioStates). Export as Structured JSON Bundle first.');
+  }
+  const st = parsed.studioStates;
+  const prev = {
+    music: captureMusicSnapshot(),
+    art: { ...visualDrafts.art, selected: [...visualDrafts.art.selected], details: { ...visualDrafts.art.details } },
+    cinema: { ...visualDrafts.cinema, selected: [...visualDrafts.cinema.selected], details: { ...visualDrafts.cinema.details } }
+  };
+  let restoredCount = 0;
+  if (st.music && typeof st.music === 'object') {
+    restoreMusicSnapshot(st.music);
+    restoredCount++;
+  }
+  if (st.art && hydrateVisualStateFromObject('art', st.art)) restoredCount++;
+  if (st.cinema && hydrateVisualStateFromObject('cinema', st.cinema)) restoredCount++;
+  if (!restoredCount) throw new Error('No valid workspace states found in Production Pack.');
+  if (workspace !== 'music') renderVisualWorkspace();
+  if (typeof parsed.title === 'string' && parsed.title.trim()) $('pack-project-title').value = clean(parsed.title).slice(0, 80);
+  lastPackImportSnapshot = prev;
+  $('pack-undo-banner').hidden = false;
+  renderProductionPack();
+  return restoredCount;
+}
 function openPack() {
+  $('pack-undo-banner').hidden = !lastPackImportSnapshot;
   renderProductionPack();
   $('pack-dialog').showModal();
 }
@@ -2981,6 +3037,30 @@ $('pack-copy').addEventListener('click', () => copy($('pack-output').value, $('p
 $('pack-save').addEventListener('click', () => {
   const fmt = $('pack-format').value;
   saveText($('pack-output').value, fmt === 'json' ? 'production-pack.json' : 'production-pack.md', $('pack-status'));
+});
+$('pack-import').addEventListener('click', () => $('pack-file').click());
+$('pack-file').addEventListener('change', async event => {
+  const file = event.target.files?.[0];
+  event.target.value = '';
+  if (!file) return;
+  try {
+    const count = importProductionPackObject(JSON.parse(await file.text()));
+    $('pack-status').textContent = `Imported ${count} workspace(s) from ${file.name}.`;
+  } catch (err) {
+    $('pack-status').textContent = 'Could not import Pack: ' + err.message;
+  }
+});
+$('pack-undo-btn').addEventListener('click', () => {
+  if (!lastPackImportSnapshot) return;
+  const prev = lastPackImportSnapshot;
+  lastPackImportSnapshot = null;
+  restoreMusicSnapshot(prev.music);
+  hydrateVisualStateFromObject('art', prev.art);
+  hydrateVisualStateFromObject('cinema', prev.cinema);
+  if (workspace !== 'music') renderVisualWorkspace();
+  $('pack-undo-banner').hidden = true;
+  renderProductionPack();
+  $('pack-status').textContent = 'Restored all 3 workspaces to pre-import state.';
 });
 document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>$(button.dataset.close).close()));
 document.querySelectorAll('dialog').forEach(dlg=>dlg.addEventListener('click',event=>{if (event.target===dlg) dlg.close();}));

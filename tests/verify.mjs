@@ -530,9 +530,12 @@ async function runBrowserSuite() {
     `);
     assertCheck('Pin-aware Inspire / Remix preserves ★ pins & supports 1-click Undo (Music & Art)', inspireFlow.keptPinnedMusic && inspireFlow.musicRemixedCount >= 5 && inspireFlow.musicBadge.includes('★') && inspireFlow.musicUndoExact && inspireFlow.keptPinnedArt && inspireFlow.artRemixedCount >= 5 && inspireFlow.artUndoExact, `${inspireFlow.elapsedMs}ms, music=${inspireFlow.musicRemixedCount}, art=${inspireFlow.artRemixedCount}`);
 
-    // 5e. Cross-Workspace Production Pack (Music + Art + Cinema Markdown & JSON compilation)
+    // 5e. Cross-Workspace Production Pack (Music + Art + Cinema Markdown & JSON compilation + Full-State Round-Trip Import/Undo)
     const packFlow = await cdp.eval(`
       const t0 = performance.now();
+      const origMusic = document.getElementById('output').value;
+      const origArt = computeVisualResult('art').result.text;
+      const origCinema = computeVisualResult('cinema').result.text;
       document.getElementById('pack-toggle').click();
       document.getElementById('pack-project-title').value = 'Midnight Broadcast Pack';
       document.getElementById('pack-project-title').dispatchEvent(new Event('input', { bubbles: true }));
@@ -542,6 +545,23 @@ async function runBrowserSuite() {
       document.getElementById('pack-format').dispatchEvent(new Event('change', { bubbles: true }));
       const jsonOut = document.getElementById('pack-output').value;
       const parsed = JSON.parse(jsonOut);
+
+      // Wipe all 3 workspaces, then import the exported Pack JSON back
+      resetMusic();
+      visualDrafts.art = blankVisual();
+      visualDrafts.cinema = blankVisual();
+      const wipedAll = !document.getElementById('output').value && !computeVisualResult('art').result.text && !computeVisualResult('cinema').result.text;
+      const importedCount = importProductionPackObject(parsed);
+      const restoredAll3 = document.getElementById('output').value === origMusic && computeVisualResult('art').result.text === origArt && computeVisualResult('cinema').result.text === origCinema;
+
+      // Hostile malformed pack rejected cleanly without mutating state
+      let rejectedBad = false;
+      try { importProductionPackObject({ bad: true }); } catch { rejectedBad = true; }
+
+      // Undo import restores wiped state, then re-import so downstream tests have data
+      document.getElementById('pack-undo-btn').click();
+      const undoWorked = !document.getElementById('output').value;
+      importProductionPackObject(parsed);
       document.getElementById('pack-format').value = 'markdown';
       document.getElementById('pack-dialog').close();
       const elapsedMs = Number((performance.now() - t0).toFixed(2));
@@ -549,10 +569,11 @@ async function runBrowserSuite() {
         elapsedMs,
         summary,
         hasAll3Md: mdOut.includes('## Music') && mdOut.includes('## Art') && mdOut.includes('## Cinema'),
-        jsonValid: parsed.title === 'Midnight Broadcast Pack' && Object.keys(parsed.tracks).length === 3
+        jsonValid: parsed.title === 'Midnight Broadcast Pack' && Object.keys(parsed.tracks).length === 3 && Boolean(parsed.studioStates),
+        wipedAll, importedCount, restoredAll3, rejectedBad, undoWorked
       };
     `);
-    assertCheck('Cross-Workspace Production Pack compiles Music+Art+Cinema to Markdown & JSON', packFlow.hasAll3Md && packFlow.jsonValid && packFlow.elapsedMs < 50, `${packFlow.summary}, ${packFlow.elapsedMs}ms`);
+    assertCheck('Cross-Workspace Production Pack compiles Markdown/JSON & round-trip restores all 3 workspaces with Undo', packFlow.hasAll3Md && packFlow.jsonValid && packFlow.wipedAll && packFlow.importedCount === 3 && packFlow.restoredAll3 && packFlow.rejectedBad && packFlow.undoWorked && packFlow.elapsedMs < 80, `${packFlow.summary}, ${packFlow.elapsedMs}ms`);
 
     // 5f. Clear unpinned (with Undo) & Arrow-key palette tab navigation
     const pass3Run3Flow = await cdp.eval(`
