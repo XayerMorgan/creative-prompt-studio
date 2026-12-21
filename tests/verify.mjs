@@ -46,6 +46,7 @@ function staticChecks(html) {
   const uniqueDataUris = new Set(dataUris);
   const duplicateDataUriBytes = dataUris.reduce((sum, u) => sum + u.length, 0) - [...uniqueDataUris].reduce((sum, u) => sum + u.length, 0);
   const hasReducedMotion = /prefers-reduced-motion/i.test(html);
+  const hasPrintStylesheet = /@media\s+print/i.test(html);
   const versionMatch = html.match(/id="app-version"[^>]*>([^<]+)</i);
   const visibleVersion = versionMatch ? versionMatch[1].trim() : null;
 
@@ -62,6 +63,7 @@ function staticChecks(html) {
     uniqueDataUriCount: uniqueDataUris.size,
     duplicateDataUriBytes,
     hasReducedMotion,
+    hasPrintStylesheet,
     visibleVersion
   };
 }
@@ -564,16 +566,18 @@ async function runBrowserSuite() {
       importProductionPackObject(parsed);
       document.getElementById('pack-format').value = 'markdown';
       document.getElementById('pack-dialog').close();
+      const printEnabled = !document.getElementById('pack-print').disabled;
       const elapsedMs = Number((performance.now() - t0).toFixed(2));
       return {
         elapsedMs,
         summary,
+        printEnabled,
         hasAll3Md: mdOut.includes('## Music') && mdOut.includes('## Art') && mdOut.includes('## Cinema'),
         jsonValid: parsed.title === 'Midnight Broadcast Pack' && Object.keys(parsed.tracks).length === 3 && Boolean(parsed.studioStates),
         wipedAll, importedCount, restoredAll3, rejectedBad, undoWorked
       };
     `);
-    assertCheck('Cross-Workspace Production Pack compiles Markdown/JSON & round-trip restores all 3 workspaces with Undo', packFlow.hasAll3Md && packFlow.jsonValid && packFlow.wipedAll && packFlow.importedCount === 3 && packFlow.restoredAll3 && packFlow.rejectedBad && packFlow.undoWorked && packFlow.elapsedMs < 80, `${packFlow.summary}, ${packFlow.elapsedMs}ms`);
+    assertCheck('Cross-Workspace Production Pack compiles Markdown/JSON, enables Print/PDF & round-trip restores all 3 workspaces with Undo', packFlow.hasAll3Md && packFlow.jsonValid && packFlow.printEnabled && packFlow.wipedAll && packFlow.importedCount === 3 && packFlow.restoredAll3 && packFlow.rejectedBad && packFlow.undoWorked && packFlow.elapsedMs < 80, `${packFlow.summary}, ${packFlow.elapsedMs}ms`);
 
     // 5f. Clear unpinned (with Undo) & Arrow-key palette tab navigation
     const pass3Run3Flow = await cdp.eval(`
@@ -766,7 +770,7 @@ if (jsonOutput) {
   console.log(`index.html: ${stat.bytes} bytes (${(stat.bytes / 1024).toFixed(1)} KB), ${stat.lines} lines`);
   console.log(`Visible version: ${stat.visibleVersion || 'NONE'}`);
   console.log(`Static: JS syntax=${stat.jsSyntaxOk ? 'OK' : 'FAIL'}, extScripts=${stat.externalScripts}, extStyles=${stat.externalStyles}, nativePopups=${stat.nativePopups}`);
-  console.log(`Assets: dataURIs=${stat.dataUriCount} (unique=${stat.uniqueDataUriCount}, duplicateBytes=${stat.duplicateDataUriBytes}), prefers-reduced-motion=${stat.hasReducedMotion}`);
+  console.log(`Assets: dataURIs=${stat.dataUriCount} (unique=${stat.uniqueDataUriCount}, duplicateBytes=${stat.duplicateDataUriBytes}), prefers-reduced-motion=${stat.hasReducedMotion}, printCSS=${stat.hasPrintStylesheet}`);
   console.log(`Browser metrics: wallLoad=${browser.metrics.wallLoadMs}ms, DCL=${browser.metrics.dclMs}ms, load=${browser.metrics.loadMs}ms, musicFlow=${browser.metrics.musicFlowMs}ms, torture=${browser.metrics.tortureMs}ms, heroTopY=${browser.metrics.heroTopY}px, domNodes=${browser.metrics.domNodes}`);
   for (const c of browser.checks) {
     console.log(`  [${c.ok ? 'PASS' : 'FAIL'}] ${c.name}${c.detail ? ' — ' + c.detail : ''}`);

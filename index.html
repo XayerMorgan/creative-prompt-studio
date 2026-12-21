@@ -107,6 +107,15 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 @media(max-width:650px){.compare-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.brand-title{font-size:.8125rem}.charlie-avatar{width:36px;height:36px}.charlie-footer{justify-content:center;text-align:center}header button{padding:7px 9px;font-size:.8125rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media print{
+  :root,body{background:#fff!important;color:#000!important}
+  .skip-links,header nav,header [role=group],#studio-preferences,#studio-help,.chips,.budget-bar,.budget-meta,.undo-banner,button,footer,.liturgical-panel{display:none!important}
+  main{max-width:none;padding:0}
+  .layout{grid-template-columns:1fr!important}
+  .panel,dialog{border:1px solid #bbb!important;background:#fff!important;color:#000!important;box-shadow:none!important;position:static!important;max-height:none!important;width:100%!important}
+  textarea,input,select{border:1px solid #ccc!important;background:#fff!important;color:#000!important}
+  dialog[open]{display:block!important}
+}
 @media(forced-colors:active){
   button[aria-pressed=true],.primary{outline:2px solid Highlight;outline-offset:-3px}
   :where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid Highlight;outline-offset:3px}
@@ -120,7 +129,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </nav>
 
 <main>
-<header><div class="brand-lockup" title="Professor Charlie · Intelligence Architecture"><img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-avatar" width="42" height="42"><div class="brand-text"><span class="brand-title">CREATIVE PROMPT STUDIO <span id="app-version" class="version-pill" title="Creative Prompt Studio build version">v2.1.0</span></span><span class="brand-sub">Professor Charlie · <a href="https://www.thisiscrazy.ai/" target="_blank" rel="noopener noreferrer">THISISCRAZY.AI ↗</a></span></div></div><nav class="row workspace-nav" aria-label="Creative workspace"><button type="button" data-workspace="art" aria-pressed="false" title="Art workspace (Alt+1)">Art</button><button type="button" data-workspace="cinema" aria-pressed="false" title="Cinema workspace (Alt+2)">Cinema</button><button type="button" data-workspace="music" aria-pressed="true" title="Music workspace (Alt+3)">Music</button></nav><div class="row" role="group" aria-label="Editing mode and studio actions"><button type="button" data-mode="basic" aria-pressed="true" title="Guided mode with essential controls">Muggle</button><button type="button" data-mode="advanced" aria-pressed="false" title="Show technical craft controls">Advanced</button><button id="vault-toggle" type="button" title="Open Local Prompt Vault (Alt+V)">Vault (<span id="vault-count">0</span>)</button><button id="pack-toggle" type="button" title="Compile Music + Art + Cinema Production Pack (Alt+P)">Pack</button><button id="display-toggle" type="button" aria-expanded="false" aria-controls="studio-preferences" title="Theme, text size, and accessibility">Display</button><button id="help-toggle" type="button" aria-expanded="false" aria-controls="studio-help">Help</button><button id="reset-all" type="button" aria-expanded="false" aria-controls="reset-confirmation">Reset all</button></div></header>
+<header><div class="brand-lockup" title="Professor Charlie · Intelligence Architecture"><img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-avatar" width="42" height="42"><div class="brand-text"><span class="brand-title">CREATIVE PROMPT STUDIO <span id="app-version" class="version-pill" title="Creative Prompt Studio build version">v2.2.0</span></span><span class="brand-sub">Professor Charlie · <a href="https://www.thisiscrazy.ai/" target="_blank" rel="noopener noreferrer">THISISCRAZY.AI ↗</a></span></div></div><nav class="row workspace-nav" aria-label="Creative workspace"><button type="button" data-workspace="art" aria-pressed="false" title="Art workspace (Alt+1)">Art</button><button type="button" data-workspace="cinema" aria-pressed="false" title="Cinema workspace (Alt+2)">Cinema</button><button type="button" data-workspace="music" aria-pressed="true" title="Music workspace (Alt+3)">Music</button></nav><div class="row" role="group" aria-label="Editing mode and studio actions"><button type="button" data-mode="basic" aria-pressed="true" title="Guided mode with essential controls">Muggle</button><button type="button" data-mode="advanced" aria-pressed="false" title="Show technical craft controls">Advanced</button><button id="vault-toggle" type="button" title="Open Local Prompt Vault (Alt+V)">Vault (<span id="vault-count">0</span>)</button><button id="pack-toggle" type="button" title="Compile Music + Art + Cinema Production Pack (Alt+P)">Pack</button><button id="display-toggle" type="button" aria-expanded="false" aria-controls="studio-preferences" title="Theme, text size, and accessibility">Display</button><button id="help-toggle" type="button" aria-expanded="false" aria-controls="studio-help">Help</button><button id="reset-all" type="button" aria-expanded="false" aria-controls="reset-confirmation">Reset all</button></div></header>
 <details id="studio-preferences" class="panel preferences" hidden>
 <summary>Appearance and accessibility</summary>
 <div class="grid dialog-actions">
@@ -503,6 +512,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <div class="row">
 <button id="pack-copy" class="primary" type="button" disabled>Copy pack</button>
 <button id="pack-save" type="button" disabled>Save pack</button>
+<button id="pack-print" type="button" disabled>Print / PDF</button>
 <button id="pack-import" type="button">Import Pack .json</button>
 <input id="pack-file" type="file" accept=".json,application/json" hidden>
 </div>
@@ -518,7 +528,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-footer-avatar" width="38" height="38">
 <div class="brand-text">
 <strong style="color:var(--ink)">Professor Charlie Intelligence Architecture</strong>
-<span class="brand-sub">Creative Prompt Studio <span id="footer-version">v2.1.0</span> · Music, Art &amp; Cinema</span>
+<span class="brand-sub">Creative Prompt Studio <span id="footer-version">v2.2.0</span> · Music, Art &amp; Cinema</span>
 </div>
 </div>
 <div class="charlie-footer-meta">
@@ -532,7 +542,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </main>
 <script>
 'use strict';
-const APP_VERSION = 'v2.1.0';
+const APP_VERSION = 'v2.2.0';
 const charlieIconHref = document.querySelector('link[rel="icon"]')?.getAttribute('href') || '';
 if (charlieIconHref) {
   document.querySelectorAll('[data-charlie-avatar]').forEach(img => { img.src = charlieIconHref; });
@@ -3059,6 +3069,7 @@ function renderProductionPack() {
     $('pack-output').value = '';
     $('pack-copy').disabled = true;
     $('pack-save').disabled = true;
+    $('pack-print').disabled = true;
     $('pack-status').textContent = 'Build a prompt in Music, Art, or Cinema first to compile a Production Pack.';
     return;
   }
@@ -3087,6 +3098,7 @@ function renderProductionPack() {
   }
   $('pack-copy').disabled = false;
   $('pack-save').disabled = false;
+  $('pack-print').disabled = false;
   $('pack-status').textContent = '';
 }
 let lastPackImportSnapshot = null;
@@ -3147,6 +3159,13 @@ $('pack-copy').addEventListener('click', () => copy($('pack-output').value, $('p
 $('pack-save').addEventListener('click', () => {
   const fmt = $('pack-format').value;
   saveText($('pack-output').value, fmt === 'json' ? 'production-pack.json' : 'production-pack.md', $('pack-status'));
+});
+$('pack-print').addEventListener('click', () => {
+  try {
+    window.print();
+  } catch {
+    $('pack-status').textContent = 'Print unavailable in this sandbox. Use Copy pack or Save pack instead.';
+  }
 });
 $('pack-import').addEventListener('click', () => $('pack-file').click());
 $('pack-file').addEventListener('change', async event => {
