@@ -604,6 +604,30 @@ async function runBrowserSuite() {
     assertCheck('Clear unpinned preserves ★ pins, auto-hides & supports 1-click Undo', pass3Run3Flow.clearBtnVisible && pass3Run3Flow.afterClearOnlyPinned && pass3Run3Flow.clearBtnHiddenAfter && pass3Run3Flow.undoRestoredAll);
     assertCheck('ArrowLeft/ArrowRight keyboard navigation works across palette tabs', pass3Run3Flow.movedRight && pass3Run3Flow.movedLeft);
 
+    // 5g. Saved Custom Recipes (create, reset, apply from My custom recipes, delete)
+    const customRecipeFlow = await cdp.eval(`
+      document.querySelector('[data-workspace="music"]').click();
+      selected.clear();
+      selected.set('Muted trumpet', false);
+      selected.set('Shellac crackle', false);
+      renderSelections(); update();
+      document.getElementById('music-save-recipe-toggle').click();
+      const barVisible = !document.getElementById('music-recipe-bar').hidden;
+      document.getElementById('music-recipe-name').value = 'Late Night Vinyl Jazz';
+      document.getElementById('music-recipe-confirm').click();
+      const hasCustomOption = [...document.getElementById('preset').options].some(o => o.value === 'custom:Late Night Vinyl Jazz');
+      document.getElementById('reset').click();
+      const clearedAfterReset = selected.size === 0;
+      document.getElementById('preset').value = 'custom:Late Night Vinyl Jazz';
+      document.getElementById('preset').dispatchEvent(new Event('change', { bubbles: true }));
+      const appliedCustom = selected.has('Muted trumpet') && selected.has('Shellac crackle');
+      const deleteBtnVisible = !document.getElementById('music-delete-recipe').hidden;
+      document.getElementById('music-delete-recipe').click();
+      const deletedCleanly = ![...document.getElementById('preset').options].some(o => o.value === 'custom:Late Night Vinyl Jazz');
+      return { barVisible, hasCustomOption, clearedAfterReset, appliedCustom, deleteBtnVisible, deletedCleanly };
+    `);
+    assertCheck('Saved Custom Recipes create, apply after reset & delete cleanly', customRecipeFlow.barVisible && customRecipeFlow.hasCustomOption && customRecipeFlow.clearedAfterReset && customRecipeFlow.appliedCustom && customRecipeFlow.deleteBtnVisible && customRecipeFlow.deletedCleanly);
+
     // 6. Variant, Notion, and AI Handoff endpoint security + Local Key Manager
     const dialogsFlow = await cdp.eval(`
       document.getElementById('variant').click();

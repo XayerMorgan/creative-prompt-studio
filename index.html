@@ -120,7 +120,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </nav>
 
 <main>
-<header><div class="brand-lockup" title="Professor Charlie · Intelligence Architecture"><img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-avatar" width="42" height="42"><div class="brand-text"><span class="brand-title">CREATIVE PROMPT STUDIO <span id="app-version" class="version-pill" title="Creative Prompt Studio build version">v2.0.0</span></span><span class="brand-sub">Professor Charlie · <a href="https://www.thisiscrazy.ai/" target="_blank" rel="noopener noreferrer">THISISCRAZY.AI ↗</a></span></div></div><nav class="row workspace-nav" aria-label="Creative workspace"><button type="button" data-workspace="art" aria-pressed="false" title="Art workspace (Alt+1)">Art</button><button type="button" data-workspace="cinema" aria-pressed="false" title="Cinema workspace (Alt+2)">Cinema</button><button type="button" data-workspace="music" aria-pressed="true" title="Music workspace (Alt+3)">Music</button></nav><div class="row" role="group" aria-label="Editing mode and studio actions"><button type="button" data-mode="basic" aria-pressed="true" title="Guided mode with essential controls">Muggle</button><button type="button" data-mode="advanced" aria-pressed="false" title="Show technical craft controls">Advanced</button><button id="vault-toggle" type="button" title="Open Local Prompt Vault (Alt+V)">Vault (<span id="vault-count">0</span>)</button><button id="pack-toggle" type="button" title="Compile Music + Art + Cinema Production Pack (Alt+P)">Pack</button><button id="display-toggle" type="button" aria-expanded="false" aria-controls="studio-preferences" title="Theme, text size, and accessibility">Display</button><button id="help-toggle" type="button" aria-expanded="false" aria-controls="studio-help">Help</button><button id="reset-all" type="button" aria-expanded="false" aria-controls="reset-confirmation">Reset all</button></div></header>
+<header><div class="brand-lockup" title="Professor Charlie · Intelligence Architecture"><img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-avatar" width="42" height="42"><div class="brand-text"><span class="brand-title">CREATIVE PROMPT STUDIO <span id="app-version" class="version-pill" title="Creative Prompt Studio build version">v2.1.0</span></span><span class="brand-sub">Professor Charlie · <a href="https://www.thisiscrazy.ai/" target="_blank" rel="noopener noreferrer">THISISCRAZY.AI ↗</a></span></div></div><nav class="row workspace-nav" aria-label="Creative workspace"><button type="button" data-workspace="art" aria-pressed="false" title="Art workspace (Alt+1)">Art</button><button type="button" data-workspace="cinema" aria-pressed="false" title="Cinema workspace (Alt+2)">Cinema</button><button type="button" data-workspace="music" aria-pressed="true" title="Music workspace (Alt+3)">Music</button></nav><div class="row" role="group" aria-label="Editing mode and studio actions"><button type="button" data-mode="basic" aria-pressed="true" title="Guided mode with essential controls">Muggle</button><button type="button" data-mode="advanced" aria-pressed="false" title="Show technical craft controls">Advanced</button><button id="vault-toggle" type="button" title="Open Local Prompt Vault (Alt+V)">Vault (<span id="vault-count">0</span>)</button><button id="pack-toggle" type="button" title="Compile Music + Art + Cinema Production Pack (Alt+P)">Pack</button><button id="display-toggle" type="button" aria-expanded="false" aria-controls="studio-preferences" title="Theme, text size, and accessibility">Display</button><button id="help-toggle" type="button" aria-expanded="false" aria-controls="studio-help">Help</button><button id="reset-all" type="button" aria-expanded="false" aria-controls="reset-confirmation">Reset all</button></div></header>
 <details id="studio-preferences" class="panel preferences" hidden>
 <summary>Appearance and accessibility</summary>
 <div class="grid dialog-actions">
@@ -220,7 +220,8 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <div class="grid">
 <label class="wide">Song idea<input id="idea" maxlength="500" placeholder="A long drive home after years away"></label>
 <label>Emotional goal<select id="goal"></select></label>
-<label>Starting point<select id="preset"><option value="">Choose a recipe</option></select></label>
+<label>Starting point<div class="row" style="flex-wrap:nowrap"><select id="preset" style="flex:1"></select><button id="music-save-recipe-toggle" type="button" title="Save current brief & cues as a reusable custom recipe">+ Recipe</button><button id="music-delete-recipe" type="button" title="Delete selected custom recipe" hidden>×</button></div></label>
+<div id="music-recipe-bar" class="wide row" hidden><input id="music-recipe-name" maxlength="60" placeholder="Custom recipe name (e.g. My 1940s Radio Signature)" style="flex:1"><button id="music-recipe-confirm" class="primary" type="button">Save recipe</button><button id="music-recipe-cancel" type="button">Cancel</button></div>
 <label>Performance<select id="voice"><option value="">Any performance</option><option value="instrumental, no vocals">Instrumental</option><option value="intimate lead vocal">Intimate lead vocal</option><option value="powerful lead vocal">Powerful lead vocal</option><option value="stacked harmonies">Stacked harmonies</option><option value="spoken-word delivery">Spoken word</option><option value="call-and-response choir">Call-and-response choir</option></select></label>
 <label>Energy<select id="energy"><option value="">Any energy</option><option value="low energy">Calm</option><option value="steady mid-energy">Steady</option><option value="high energy">High</option><option value="rising energy">Builds over time</option></select></label>
 </div>
@@ -285,7 +286,8 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <div class="grid">
 <label class="wide"><span id="visual-subject-label"></span><input id="visual-subject" maxlength="500"></label>
 <label>Emotional goal<select id="visual-goal"></select></label>
-<label>Starting point<select id="visual-recipe"></select></label>
+<label>Starting point<div class="row" style="flex-wrap:nowrap"><select id="visual-recipe" style="flex:1"></select><button id="visual-save-recipe-toggle" type="button" title="Save current brief & cues as a reusable custom recipe">+ Recipe</button><button id="visual-delete-recipe" type="button" title="Delete selected custom recipe" hidden>×</button></div></label>
+<div id="visual-recipe-bar" class="wide row" hidden><input id="visual-recipe-name" maxlength="60" placeholder="Custom recipe name (e.g. My Noir Portrait)" style="flex:1"><button id="visual-recipe-confirm" class="primary" type="button">Save recipe</button><button id="visual-recipe-cancel" type="button">Cancel</button></div>
 <label>Mood<select id="visual-mood"></select></label>
 </div>
 </section>
@@ -516,7 +518,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-footer-avatar" width="38" height="38">
 <div class="brand-text">
 <strong style="color:var(--ink)">Professor Charlie Intelligence Architecture</strong>
-<span class="brand-sub">Creative Prompt Studio <span id="footer-version">v2.0.0</span> · Music, Art &amp; Cinema</span>
+<span class="brand-sub">Creative Prompt Studio <span id="footer-version">v2.1.0</span> · Music, Art &amp; Cinema</span>
 </div>
 </div>
 <div class="charlie-footer-meta">
@@ -530,7 +532,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </main>
 <script>
 'use strict';
-const APP_VERSION = 'v2.0.0';
+const APP_VERSION = 'v2.1.0';
 const charlieIconHref = document.querySelector('link[rel="icon"]')?.getAttribute('href') || '';
 if (charlieIconHref) {
   document.querySelectorAll('[data-charlie-avatar]').forEach(img => { img.src = charlieIconHref; });
@@ -919,13 +921,81 @@ for (const id of fields) $(id).addEventListener('input',()=>{
 $('limit').addEventListener('change',()=>{
   $('limit').value=normalizeBudget($('limit').value,generatorPreset('music',$('music-generator').value)?.[1]||caps[$('target').value]);update();
 });
+const customRecipesStoreKey = 'creative-prompt-studio-custom-recipes-v1';
+let customRecipes = { music: {}, art: {}, cinema: {} };
+function readCustomRecipes() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(customRecipesStoreKey) || '{}');
+    for (const ws of ['music','art','cinema']) {
+      if (parsed?.[ws] && typeof parsed[ws] === 'object') customRecipes[ws] = parsed[ws];
+    }
+  } catch {}
+}
+function writeCustomRecipes() {
+  try { localStorage.setItem(customRecipesStoreKey, JSON.stringify(customRecipes)); } catch {}
+}
+function populateRecipeSelect(select, builtInNames, wsName, selectedVal = '') {
+  select.replaceChildren();
+  select.add(new Option('Choose a recipe', ''));
+  const customNames = Object.keys(customRecipes[wsName] || {});
+  if (customNames.length) {
+    const grp = document.createElement('optgroup');
+    grp.label = 'My custom recipes';
+    for (const name of customNames) grp.append(new Option('★ ' + name, 'custom:' + name));
+    select.append(grp);
+  }
+  const builtGrp = document.createElement('optgroup');
+  builtGrp.label = 'Built-in recipes';
+  for (const name of builtInNames) builtGrp.append(new Option(name, name));
+  select.append(builtGrp);
+  select.value = selectedVal;
+}
+readCustomRecipes();
 $('preset').addEventListener('change',()=>{
-  const recipe=recipes[$('preset').value];
+  const val = $('preset').value;
+  $('music-delete-recipe').hidden = !val.startsWith('custom:');
+  const recipe = val.startsWith('custom:') ? customRecipes.music[val.slice(7)] : recipes[val];
   if (!recipe) return;
   const [goal,energy,voice,...sounds]=recipe;
   $('goal').value=goal;$('energy').value=energy;$('voice').value=voice;
   for (const name of sounds) if (!selected.has(name)) selected.set(name,false);
   renderPalette();renderSelections();update();
+});
+$('music-save-recipe-toggle').addEventListener('click',()=>{
+  const opening = $('music-recipe-bar').hidden;
+  $('music-recipe-bar').hidden = !opening;
+  if (opening) {
+    $('music-recipe-name').value = clean($('idea').value).slice(0, 50);
+    $('music-recipe-name').focus();
+    $('music-recipe-name').select();
+  } else {
+    $('music-save-recipe-toggle').focus();
+  }
+});
+$('music-recipe-cancel').addEventListener('click',()=>{
+  $('music-recipe-bar').hidden = true;
+  $('music-save-recipe-toggle').focus();
+});
+$('music-recipe-confirm').addEventListener('click',()=>{
+  const name = clean($('music-recipe-name').value).slice(0, 60);
+  if (!name) { $('status').textContent = 'Enter a name for your custom recipe.'; return; }
+  customRecipes.music[name] = [$('goal').value, $('energy').value, $('voice').value, ...selected.keys()];
+  writeCustomRecipes();
+  populateRecipeSelect($('preset'), Object.keys(recipes), 'music', 'custom:' + name);
+  $('music-delete-recipe').hidden = false;
+  $('music-recipe-bar').hidden = true;
+  $('music-save-recipe-toggle').focus();
+  $('status').textContent = `Saved custom Music recipe "${name}".`;
+});
+$('music-delete-recipe').addEventListener('click',()=>{
+  const val = $('preset').value;
+  if (!val.startsWith('custom:')) return;
+  const name = val.slice(7);
+  delete customRecipes.music[name];
+  writeCustomRecipes();
+  populateRecipeSelect($('preset'), Object.keys(recipes), 'music', '');
+  $('music-delete-recipe').hidden = true;
+  $('status').textContent = `Deleted custom Music recipe "${name}".`;
 });
 let lastMusicSnapshot = null;
 function captureMusicSnapshot() {
@@ -1054,7 +1124,7 @@ $('copy').addEventListener('click',()=>copy($('output').value,$('output'),$('sta
 $('copyExclude').addEventListener('click',()=>copy($('negative-output').value,$('negative-output'),$('status'),$('copyExclude')));
 setOptions($('liturgical-season'),[['','None'],...Object.keys(liturgicalCalendar).map(name=>[name,name])],'');
 setLiturgicalOccasions('',$('liturgical-occasion'),'');
-for (const name of Object.keys(recipes)) $('preset').add(new Option(name,name));
+populateRecipeSelect($('preset'), Object.keys(recipes), 'music', '');
 renderGenerator($('music-generator'),$('generator-note'),'music','suno',1000);
 try {
   const draft=JSON.parse(localStorage.getItem('music-prompt-studio-v1'));
@@ -1214,7 +1284,9 @@ function renderVisualWorkspace() {
   visual('total').textContent = current.entries.length+' choices';
   setOptions(visual('goal'),[['','Choose a viewer goal'],...current.goals.map(value=>[value,value])],state.goal);
   setOptions(visual('mood'),[['','Any mood'],...current.moods.map(value=>[value,value])],state.mood);
-  setOptions(visual('recipe'),[['','Choose a recipe'],...Object.keys(current.recipes).map(value=>[value,value])],'');
+  populateRecipeSelect(visual('recipe'), Object.keys(current.recipes), workspace, '');
+  $('visual-delete-recipe').hidden = true;
+  $('visual-recipe-bar').hidden = true;
   setOptions(visual('target'),Object.entries(visualFormats),state.target);
   visual('limit').value = state.limit;
   setOptions(visual('liturgical-season'),[['','None'],...Object.keys(liturgicalCalendar).map(name=>[name,name])],state.season);
@@ -1396,7 +1468,9 @@ visual('limit').addEventListener('change',()=>{
   updateVisual();
 });
 visual('recipe').addEventListener('change',()=>{
-  const recipe=profile().recipes[visual('recipe').value];
+  const val = visual('recipe').value;
+  $('visual-delete-recipe').hidden = !val.startsWith('custom:');
+  const recipe = val.startsWith('custom:') ? customRecipes[workspace][val.slice(7)] : profile().recipes[val];
   if (!recipe) return;
   const [goal,...cues]=recipe;
   draft().goal=visual('goal').value=goal;
@@ -1404,6 +1478,42 @@ visual('recipe').addEventListener('change',()=>{
   renderVisualPalette();
   renderVisualSelection();
   updateVisual();
+});
+$('visual-save-recipe-toggle').addEventListener('click',()=>{
+  const opening = $('visual-recipe-bar').hidden;
+  $('visual-recipe-bar').hidden = !opening;
+  if (opening) {
+    $('visual-recipe-name').value = clean(draft().subject).slice(0, 50);
+    $('visual-recipe-name').focus();
+    $('visual-recipe-name').select();
+  } else {
+    $('visual-save-recipe-toggle').focus();
+  }
+});
+$('visual-recipe-cancel').addEventListener('click',()=>{
+  $('visual-recipe-bar').hidden = true;
+  $('visual-save-recipe-toggle').focus();
+});
+$('visual-recipe-confirm').addEventListener('click',()=>{
+  const name = clean($('visual-recipe-name').value).slice(0, 60);
+  if (!name) { visual('status').textContent = 'Enter a name for your custom recipe.'; return; }
+  customRecipes[workspace][name] = [draft().goal, ...draft().selected.keys()];
+  writeCustomRecipes();
+  populateRecipeSelect(visual('recipe'), Object.keys(profile().recipes), workspace, 'custom:' + name);
+  $('visual-delete-recipe').hidden = false;
+  $('visual-recipe-bar').hidden = true;
+  $('visual-save-recipe-toggle').focus();
+  visual('status').textContent = `Saved custom ${profile().name} recipe "${name}".`;
+});
+$('visual-delete-recipe').addEventListener('click',()=>{
+  const val = visual('recipe').value;
+  if (!val.startsWith('custom:')) return;
+  const name = val.slice(7);
+  delete customRecipes[workspace][name];
+  writeCustomRecipes();
+  populateRecipeSelect(visual('recipe'), Object.keys(profile().recipes), workspace, '');
+  $('visual-delete-recipe').hidden = true;
+  visual('status').textContent = `Deleted custom ${profile().name} recipe "${name}".`;
 });
 visual('search').addEventListener('input',()=>{visualVisible=28;renderVisualPalette();});
 visual('more').addEventListener('click',()=>{

@@ -67,6 +67,7 @@ node tests/verify.mjs --screenshot screenshot.png
 12. **Actionable Diagnostics (Added after Run 3 Pass 2):** Every conflict or drift warning must pair its diagnostic text with 1-click resolution buttons that surgically remove the competing clauses and re-verify cleanly.
 13. **Conditional Bulk Action Visibility (Added after Run 3 Pass 3):** Bulk pruning controls (like `Clear unpinned`) should remain `hidden` when zero matching targets exist so empty or all-pinned states stay uncluttered.
 14. **Atomic Multi-Workspace Import with Pre-Snapshot Undo (Added after Run 4 Pass 1):** Any project import that mutates multiple workspaces must validate the incoming schema first, snapshot all 3 workspace states before mutating, and expose a 1-click Undo banner.
+15. **Inline Naming Bars Over Native `prompt()` (Added after Run 4 Pass 2):** Any feature requesting a user-supplied label (e.g., Saved Custom Recipes) must use an inline toggleable bar with focus return on cancel/save—never `window.prompt()`—to guarantee sandboxed `<iframe>` compatibility.
 
 ## Final Evidence-Capped Scorecard (`v1.3.0`)
 | Dimension | Baseline | Final | Hard Evidence |
@@ -114,6 +115,9 @@ node tests/verify.mjs --screenshot screenshot.png
 - *Run 4 — Pass 1 (`v2.0.0`)* — **KEEP (Bold Vertical Leap).**
   - **Shipped:** **Production Pack Project File (`v2.0.0`)** — embeds full editable `studioStates` (`music`, `art`, `cinema`) into `production-pack.json`, adds `Import Pack .json` (`importProductionPackObject()` + `hydrateVisualStateFromObject()`) with 1-click Undo across all 3 workspaces, and rejects malformed Pack JSON without mutating state.
   - **Evidence:** `30/30` headless CDP tests passing, 3-workspace full-state round-trip + Undo + hostile malformed rejection verified in `10.8 ms`, `Mobile 390×844 = {0,0,0}`, zero console/page errors.
+- *Run 4 — Pass 2 (`v2.1.0`)* — **KEEP (Lateral Capability).**
+  - **Shipped:** **Saved Custom Recipes (`v2.1.0`)** across Music, Art, and Cinema (`+ Recipe` inline naming bar, `<optgroup label="My custom recipes">` in `Starting point`, conditional delete `×`, persisted in `localStorage` with zero native popups).
+  - **Evidence:** `31/31` headless CDP tests passing, `nativePopups=0`, `load=82 ms`, `Mobile 390×844 = {0,0,0}`, zero console/page errors.
 
 ## Run 3 Final Evidence-Capped Scorecard (`v1.6.0` → `v1.9.0`)
 | Dimension | Run 3 Base (`v1.6.0`) | Final (`v1.9.0`) | Hard Evidence |
