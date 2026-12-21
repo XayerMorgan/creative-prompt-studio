@@ -554,6 +554,35 @@ async function runBrowserSuite() {
     `);
     assertCheck('Cross-Workspace Production Pack compiles Music+Art+Cinema to Markdown & JSON', packFlow.hasAll3Md && packFlow.jsonValid && packFlow.elapsedMs < 50, `${packFlow.summary}, ${packFlow.elapsedMs}ms`);
 
+    // 5f. Clear unpinned (with Undo) & Arrow-key palette tab navigation
+    const pass3Run3Flow = await cdp.eval(`
+      document.querySelector('[data-workspace="music"]').click();
+      selected.clear();
+      selected.set('Muted trumpet', true);
+      selected.set('Synthwave', false);
+      selected.set('Nocturnal', false);
+      renderSelections(); update();
+      const beforeClearSize = selected.size;
+      const clearBtnVisible = !document.getElementById('clear-unpinned').hidden;
+      document.getElementById('clear-unpinned').click();
+      const afterClearOnlyPinned = selected.size === 1 && selected.has('Muted trumpet');
+      const clearBtnHiddenAfter = document.getElementById('clear-unpinned').hidden;
+      document.getElementById('music-undo-btn').click();
+      const undoRestoredAll = selected.size === beforeClearSize;
+
+      // ArrowRight / ArrowLeft across #categories
+      const cats = [...document.querySelectorAll('#categories button')];
+      cats[0].focus();
+      cats[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+      const movedRight = document.activeElement === cats[1];
+      cats[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+      const movedLeft = document.activeElement === cats[0];
+
+      return { clearBtnVisible, afterClearOnlyPinned, clearBtnHiddenAfter, undoRestoredAll, movedRight, movedLeft };
+    `);
+    assertCheck('Clear unpinned preserves ★ pins, auto-hides & supports 1-click Undo', pass3Run3Flow.clearBtnVisible && pass3Run3Flow.afterClearOnlyPinned && pass3Run3Flow.clearBtnHiddenAfter && pass3Run3Flow.undoRestoredAll);
+    assertCheck('ArrowLeft/ArrowRight keyboard navigation works across palette tabs', pass3Run3Flow.movedRight && pass3Run3Flow.movedLeft);
+
     // 6. Variant, Notion, and AI Handoff endpoint security + Local Key Manager
     const dialogsFlow = await cdp.eval(`
       document.getElementById('variant').click();
