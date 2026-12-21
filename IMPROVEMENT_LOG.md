@@ -63,6 +63,7 @@ node tests/verify.mjs --screenshot screenshot.png
 8. **Automated Mobile Zero-Overflow Gate (Added after Run 2 Pass 1):** Every pass must verify `document.documentElement.scrollWidth <= window.innerWidth` at `390×844` across all 3 workspaces via `tests/verify.mjs`.
 9. **Fail-Fast Static Gate Before Browser Launch (Added after Run 2 Pass 2):** `tests/verify.mjs` must exit immediately on `vm.Script` JS syntax errors before spawning headless Chromium/Edge so syntax mistakes report cleanly in <50 ms.
 10. **Conflict-Filtered Generative Helpers (Added after Run 2 Pass 3):** Any randomize/remix helper (`Inspire / Remix`) must honor `★` pinned anchors and filter out known domain conflicts (`No drums` vs groove, `instrumental` vs choir/vocoder, `locked-off camera` vs moving camera, `high-key` vs `low-key`) before mutating state, with a 1-click Undo snapshot.
+11. **Pure Non-Mutating Workspace Calculators (Added after Run 3 Pass 1):** Cross-workspace features (such as Production Pack export) must read inactive workspace outputs via pure calculation functions (`computeVisualResult(wsName)`) rather than switching tabs or mutating active DOM fields.
 
 ## Final Evidence-Capped Scorecard (`v1.3.0`)
 | Dimension | Baseline | Final | Hard Evidence |
@@ -98,6 +99,9 @@ node tests/verify.mjs --screenshot screenshot.png
 - *Run 2 — Pass 3 (`v1.6.0`)* — **KEEP (Signature Wow + Polish).**
   - **Shipped:** Pin-aware **Inspire / Remix** across Music, Art, and Cinema (conflict-filtered fresh cues keeping all `★` pinned anchors intact, 1-click Undo), live selected/pinned counters (`N selected · M ★`), updated `screenshot.png`, `README.md`, and `HELP.md`, and bumped visible version to `v1.6.0`.
   - **Evidence:** `27/27` headless CDP tests passing, `Inspire / Remix = 2.8 ms`, `torture = 5.9 ms`, `Mobile 390×844 = {0,0,0}`, zero console/page errors.
+- *Run 3 — Pass 1 (`v1.7.0`)* — **KEEP (Bold Lateral Leap).**
+  - **Shipped:** Cross-workspace **Production Pack** (`Pack` header button / `Alt+P`, `#pack-dialog`) compiling active Music + Art + Cinema prompts & exclusions simultaneously into **Markdown Storyboard** (`.md`) or **Structured JSON Bundle** (`.json`) via pure non-mutating `computeVisualResult()`, with per-track readiness badges, `Copy pack` (`Copied ✓` flash), `Save pack`, and version bump to `v1.7.0`.
+  - **Evidence:** `28/28` headless CDP tests passing, `3/3 tracks compiled in 5.8 ms`, `Mobile 390×844 = {0,0,0}`, zero console/page errors.
 
 ## Run 2 Final Evidence-Capped Scorecard (`v1.3.0` → `v1.6.0`)
 | Dimension | Run 2 Base (`v1.3.0`) | Final (`v1.6.0`) | Hard Evidence |

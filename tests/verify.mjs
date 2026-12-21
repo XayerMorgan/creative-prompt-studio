@@ -526,6 +526,30 @@ async function runBrowserSuite() {
     `);
     assertCheck('Pin-aware Inspire / Remix preserves ★ pins & supports 1-click Undo (Music & Art)', inspireFlow.keptPinnedMusic && inspireFlow.musicRemixedCount >= 5 && inspireFlow.musicBadge.includes('★') && inspireFlow.musicUndoExact && inspireFlow.keptPinnedArt && inspireFlow.artRemixedCount >= 5 && inspireFlow.artUndoExact, `${inspireFlow.elapsedMs}ms, music=${inspireFlow.musicRemixedCount}, art=${inspireFlow.artRemixedCount}`);
 
+    // 5e. Cross-Workspace Production Pack (Music + Art + Cinema Markdown & JSON compilation)
+    const packFlow = await cdp.eval(`
+      const t0 = performance.now();
+      document.getElementById('pack-toggle').click();
+      document.getElementById('pack-project-title').value = 'Midnight Broadcast Pack';
+      document.getElementById('pack-project-title').dispatchEvent(new Event('input', { bubbles: true }));
+      const mdOut = document.getElementById('pack-output').value;
+      const summary = document.getElementById('pack-summary').textContent;
+      document.getElementById('pack-format').value = 'json';
+      document.getElementById('pack-format').dispatchEvent(new Event('change', { bubbles: true }));
+      const jsonOut = document.getElementById('pack-output').value;
+      const parsed = JSON.parse(jsonOut);
+      document.getElementById('pack-format').value = 'markdown';
+      document.getElementById('pack-dialog').close();
+      const elapsedMs = Number((performance.now() - t0).toFixed(2));
+      return {
+        elapsedMs,
+        summary,
+        hasAll3Md: mdOut.includes('## Music') && mdOut.includes('## Art') && mdOut.includes('## Cinema'),
+        jsonValid: parsed.title === 'Midnight Broadcast Pack' && Object.keys(parsed.tracks).length === 3
+      };
+    `);
+    assertCheck('Cross-Workspace Production Pack compiles Music+Art+Cinema to Markdown & JSON', packFlow.hasAll3Md && packFlow.jsonValid && packFlow.elapsedMs < 50, `${packFlow.summary}, ${packFlow.elapsedMs}ms`);
+
     // 6. Variant, Notion, and AI Handoff endpoint security + Local Key Manager
     const dialogsFlow = await cdp.eval(`
       document.getElementById('variant').click();
