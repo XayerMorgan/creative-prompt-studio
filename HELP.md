@@ -78,13 +78,14 @@ Click **Display** in the header to adjust:
 - **Larger click and touch targets:** Enlarges controls to at least 44×44 CSS px.
 - **Keep output in page flow:** Turns off sticky positioning on the Prompt Output column.
 - **Reduced motion:** Automatically respects your OS `prefers-reduced-motion` preference.
-- **Keyboard shortcuts:** Press `Tab` at the top of the page for skip links, `/` to focus palette search (and add custom cues), `Alt+1` / `Alt+2` / `Alt+3` to switch Art / Cinema / Music, `Alt+V` to open the Local Prompt Vault, `Ctrl+Shift+C` to copy the active prompt, and `Esc` to close dialogs or confirmations.
+- **Keyboard shortcuts:** Press `Tab` at the top of the page for skip links, `/` to focus palette search (and add custom cues), `Alt+1` / `Alt+2` / `Alt+3` to switch Art / Cinema / Music, `Alt+V` to open the Local Prompt Vault, `Alt+P` to open the Cross-Workspace Production Pack, `ArrowLeft` / `ArrowRight` / `Home` / `End` inside workspace and palette category tabs, `Ctrl+Shift+C` to copy the active prompt, and `Esc` to close dialogs or confirmations.
 
-## Local Prompt Vault, A/B Compare, Inspire / Remix & Custom Cues (`v1.6.0`)
+## Local Prompt Vault, Production Pack, A/B Compare & Inspire / Remix (`v1.9.0`)
 
+- **Cross-Workspace Production Pack (`Pack` / `Alt+P`):** Compile your active **Music**, **Art**, and **Cinema** prompts and exclusions together into one **Markdown Storyboard** (`.md`) or **Structured JSON Bundle** (`.json`) without switching tabs.
 - **Local Prompt Vault (`Vault` / `Alt+V`):** Click **Save to Vault** on any prompt to save a full editable snapshot (brief, selected & custom cues, pins, exclusions, and generator) in your browser's `localStorage`. Filter by workspace, search, **Compare A/B** any two snapshots side-by-side (unique/shared clauses, char delta, swap), 1-click **Load into Studio**, **Copy**, **Delete** (with 1-click Undo), or **Export / Import `.json`** backups locally.
-- **Reverse-Engineer (Music, Art & Cinema):** Paste any Music, Art, or Cinema prompt to extract editable parts, technical specs (BPM/key/meter or aspect ratio/fps/duration/lens), and detect era drift or camera/lighting/color conflicts — then load directly into the active studio with 1-click Undo.
-- **Pin-Aware Inspire / Remix:** Click **Inspire / Remix** in any workspace to explore fresh conflict-filtered cues while keeping your `★` pinned cues locked (with 1-click Undo).
+- **Reverse-Engineer (Music, Art & Cinema) + 1-Click Conflict Auto-Fix:** Paste any Music, Art, or Cinema prompt to extract editable parts, technical specs (BPM/key/meter or aspect ratio/fps/duration/lens), detect era drift or camera/lighting/color conflicts, resolve conflicts in 1 click, and load directly into the active studio with 1-click Undo.
+- **Pin-Aware Inspire / Remix & Clear Unpinned:** Click **Inspire / Remix** to explore fresh conflict-filtered cues while keeping `★` pinned cues locked, or click **Clear unpinned** to prune unpinned cues in 1 click (both with 1-click Undo).
 - **Custom Palette Cues:** Type any term in **Search palette** across Music, Art, or Cinema — if it isn't in the built-in catalog, click **+ Add "..." as custom cue** to add, pin (`★`), and persist it alongside built-in cues.
 - **Non-Destructive Undo:** Clicking **Reset**, **Inspire / Remix**, or loading Reverse-Engineered parts offers a 1-click **Undo** banner so you never lose a draft by mistake.
 

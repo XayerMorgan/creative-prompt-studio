@@ -1,4 +1,4 @@
-# Creative Prompt Studio — Professor Charlie Edition (`v1.6.0`)
+# Creative Prompt Studio — Professor Charlie Edition (`v1.9.0`)
 
 A single-file, zero-dependency HTML prompt builder for **Music**, **Art**, and **Cinema** — built for [THISISCRAZY.AI](https://www.thisiscrazy.ai/) with Professor Charlie Intelligence Architecture branding, built-in generator budgets, custom palette cues, a Local Prompt Vault, negative prompts, a Big Band vs. 1940s Radio Studio Orchestra reference guide, Catholic liturgical calendar cues, accessibility/theme controls, and privacy-first loopback/CORS AI handoff.
 
@@ -16,13 +16,14 @@ A single-file, zero-dependency HTML prompt builder for **Music**, **Art**, and *
   - **Cinema** — Scene brief, pacing, mood, starter recipes, cinematography palette, Catholic liturgical framing cues, and Advanced camera/lighting controls.
 - **Muggle vs. Advanced Mode** — Switch seamlessly between a guided workflow (`Muggle`) and full technical controls (`Advanced`).
 - **Smart Character Budgets, Live Meter & Pinning (`★`)** — Built-in presets for Suno, Udio, **ElevenLabs (Music / SFX)**, Magnific (image & video), Midjourney, OpenAI GPT Image, Runway, Google Veo, Luma Dream Machine, and **Hedra (Character / Video)**. Includes a live accessible budget meter, custom cue creation right from palette search, and `★` pinning so tighter budgets preserve essentials first.
-- **Local Prompt Vault, A/B Diff & Non-Destructive Undo** — Save full editable studio snapshots (brief, cues, custom cues, pins, exclusions, generator) across Music, Art, and Cinema in `localStorage` or export/import as `.json`. Filter, search, **Compare A/B** side-by-side (unique/shared clauses + char delta + swap), 1-click Load back into the studio, or Undo accidental resets, remixes, and deletes.
+- **Cross-Workspace Production Pack (`Pack` / `Alt+P`)** — Compile active **Music + Art + Cinema** prompts and exclusions simultaneously into one unified **Markdown Storyboard** (`.md` / Notion) or **Structured JSON Bundle** (`.json`) for end-to-end Suno/ElevenLabs + Magnific/Midjourney + Hedra/Veo workflows.
+- **Local Prompt Vault, A/B Diff & Non-Destructive Undo** — Save full editable studio snapshots (brief, cues, custom cues, pins, exclusions, generator) across Music, Art, and Cinema in `localStorage` or export/import as `.json`. Filter, search, **Compare A/B** side-by-side (unique/shared clauses + char delta + swap), 1-click Load back into the studio, **Clear unpinned** cues in 1 click, or Undo accidental resets, remixes, clears, and deletes.
 - **Pin-Aware Inspire / Remix** — Click **Inspire / Remix** in Music, Art, or Cinema to generate a conflict-filtered combination of fresh cues while preserving all `★` pinned anchors (with 1-click Undo).
 - **Negative Prompts** — Enter natural exclusions (`No piano, no strings`) and copy a clean formatted exclusion list or include an inline "avoid" clause inside the main budget.
-- **Reverse-Engineer (Music, Art & Cinema), Variants & Privacy-First AI Handoff**
-  - Copy prompt (with instant `Copied ✓` feedback), save as `.txt`, format a Notion card, build directed prompt variants, or reverse-engineer pasted prompts across **Music** (1940s Big Band vs. Radio Studio Orchestra era drift) and **Art / Cinema** (aspect ratio, fps, duration, lens extraction + camera/lighting/color conflict detection).
+- **Reverse-Engineer (Music, Art & Cinema) + 1-Click Conflict Auto-Fix**
+  - Copy prompt (with instant `Copied ✓` feedback), save as `.txt`, format a Notion card, build directed prompt variants, or reverse-engineer pasted prompts across **Music** (1940s Big Band vs. Radio Studio Orchestra era drift) and **Art / Cinema** (aspect ratio, fps, duration, lens extraction + camera/lighting/color conflict detection with **1-click auto-fix** buttons).
   - Hand off to ChatGPT, Gemini, loopback LLMs (**LM Studio** `:1234`, **Ollama** `:11434`), or explicit `https://` CORS APIs with a local `.json` key/profile manager.
-- **Accessibility, Themes & Shortcuts (WCAG 2.2 AA)** — Dark, Light, High Contrast, and Match Device themes via the compact **Display** header toggle; Standard / Large / Extra Large text; 44×44 px large click/touch targets; `prefers-reduced-motion` support; sticky-output toggle; keyboard skip links; and shortcuts (`Alt+1/2/3`, `Alt+V`, `/`, `Ctrl+Shift+C`, `Esc`).
+- **Accessibility, Themes & Shortcuts (WCAG 2.2 AA)** — Dark, Light, High Contrast, and Match Device themes via the compact **Display** header toggle; Standard / Large / Extra Large text; 44×44 px large click/touch targets; `prefers-reduced-motion` support; sticky-output toggle; keyboard skip links; `ArrowLeft`/`ArrowRight` tab navigation; and shortcuts (`Alt+1/2/3`, `Alt+V`, `Alt+P`, `/`, `Ctrl+Shift+C`, `Esc`).
 
 ## Running Locally (Privacy-First)
 
@@ -60,7 +61,7 @@ No build step, server, or internet connection required:
 
 ```text
 .
-├── index.html         # Complete, self-contained single-file app (v1.6.0) + embedded help guide
+├── index.html         # Complete, self-contained single-file app (v1.9.0) + embedded help guide
 ├── screenshot.png     # Live application preview
 ├── README.md          # Project overview, local run & secure embed guide
 ├── HELP.md            # Standalone Markdown copy of the in-app Help & Reference Guide

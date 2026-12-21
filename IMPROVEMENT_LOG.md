@@ -65,6 +65,7 @@ node tests/verify.mjs --screenshot screenshot.png
 10. **Conflict-Filtered Generative Helpers (Added after Run 2 Pass 3):** Any randomize/remix helper (`Inspire / Remix`) must honor `★` pinned anchors and filter out known domain conflicts (`No drums` vs groove, `instrumental` vs choir/vocoder, `locked-off camera` vs moving camera, `high-key` vs `low-key`) before mutating state, with a 1-click Undo snapshot.
 11. **Pure Non-Mutating Workspace Calculators (Added after Run 3 Pass 1):** Cross-workspace features (such as Production Pack export) must read inactive workspace outputs via pure calculation functions (`computeVisualResult(wsName)`) rather than switching tabs or mutating active DOM fields.
 12. **Actionable Diagnostics (Added after Run 3 Pass 2):** Every conflict or drift warning must pair its diagnostic text with 1-click resolution buttons that surgically remove the competing clauses and re-verify cleanly.
+13. **Conditional Bulk Action Visibility (Added after Run 3 Pass 3):** Bulk pruning controls (like `Clear unpinned`) should remain `hidden` when zero matching targets exist so empty or all-pinned states stay uncluttered.
 
 ## Final Evidence-Capped Scorecard (`v1.3.0`)
 | Dimension | Baseline | Final | Hard Evidence |
@@ -106,6 +107,23 @@ node tests/verify.mjs --screenshot screenshot.png
 - *Run 3 — Pass 2 (`v1.8.0`)* — **KEEP (Vertical Intelligence).**
   - **Shipped:** **1-Click Visual/Cinema Conflict Auto-Fix** (`#rev-visual-fix-row` + `applyVisualConflictFix()` for Camera motion, High-vs-Low-key lighting, and Monochrome-vs-Chromatic conflicts inside Reverse-Engineer) and version bump to `v1.8.0`.
   - **Evidence:** `28/28` headless CDP tests passing, Cinema camera conflict auto-fix verified to clear `#rev-drift` and remove `locked-off camera` from `#rev-output`, `load=74 ms`, `domNodes=805` (+1 node).
+- *Run 3 — Pass 3 (`v1.9.0`)* — **KEEP (Power-User Ergonomics + Keyboard A11y).**
+  - **Shipped:** Conditional **Clear unpinned** button (with 1-click Undo) in Music/Art/Cinema selection panels, `ArrowLeft`/`ArrowRight`/`Home`/`End` roving keyboard navigation across workspace nav and palette category tabs, version bump to `v1.9.0`, updated `screenshot.png`, `README.md`, and `HELP.md`.
+  - **Evidence:** `30/30` headless CDP tests passing, `load=76 ms`, `musicFlow=2 ms`, `torture=6.2 ms`, `Mobile 390×844 = {0,0,0}`, zero console/page errors.
+
+## Run 3 Final Evidence-Capped Scorecard (`v1.6.0` → `v1.9.0`)
+| Dimension | Run 3 Base (`v1.6.0`) | Final (`v1.9.0`) | Hard Evidence |
+| --- | :---: | :---: | --- |
+| 1. Core Value | 9.5 | 9.5 | Added Cross-Workspace Production Pack (Music+Art+Cinema Markdown/JSON), 1-click Visual Conflict Auto-Fix, and Clear Unpinned (`30/30` pass). |
+| 2. UX & Flow | 9.5 | 10 | Single-click Production Pack (`Alt+P`), 1-click conflict resolution, 1-click `Clear unpinned` with Undo, `ArrowLeft`/`ArrowRight` tab navigation. |
+| 3. Visual Craft | 9 | 9.5 | Clean single-row header with `v1.9.0`, `Vault (0)`, and `Pack` confirmed in `screenshot.png`, zero mobile overflow (`390×844`). |
+| 4. Sound & Feedback | N/A | N/A | Silent creative utility by design. |
+| 5. Performance | 9 | 9.5 | `load=76 ms`, `musicFlow=2 ms`, `Pack 3-track compile=4.8 ms`, `Vault 50-item=0.9 ms`, `torture=6.2 ms`, zero external deps. |
+| 6. Code & Asset Health | 9 | 9.5 | Pure `computeVisualResult()` eliminates duplicate visual build logic; `30`-assertion headless Edge CDP suite; zero duplicate data URIs or IDs. |
+| 7. Resilience & Data Safety | 9.5 | 9.5 | Non-destructive Undo across Reset, Remix, Clear Unpinned, Reverse-Load, and Vault Delete; pure non-mutating Pack compilation; corrupt storage recovery. |
+| 8. Accessibility | 9 | 9.5 | Added `ArrowLeft`/`ArrowRight`/`Home`/`End` keyboard tab navigation across workspace & palette tabs, preserved WCAG 2.2 AA themes, skip links & reduced motion. |
+| 9. Identity | 9.5 | 9.5 | Unmistakable `v1.9.0` Professor Charlie · THISISCRAZY.AI creative director workstation. |
+| 10. Signature Wow | 9.5 | 10 | Full-stack local studio: 3-workspace Production Pack + Vault A/B Diff + 1-click Era/Conflict Auto-Fix + Pin-Aware Remix in one zero-dependency HTML file. |
 
 ## Run 2 Final Evidence-Capped Scorecard (`v1.3.0` → `v1.6.0`)
 | Dimension | Run 2 Base (`v1.3.0`) | Final (`v1.6.0`) | Hard Evidence |
