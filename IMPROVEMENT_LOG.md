@@ -68,6 +68,7 @@ node tests/verify.mjs --screenshot screenshot.png
 13. **Conditional Bulk Action Visibility (Added after Run 3 Pass 3):** Bulk pruning controls (like `Clear unpinned`) should remain `hidden` when zero matching targets exist so empty or all-pinned states stay uncluttered.
 14. **Atomic Multi-Workspace Import with Pre-Snapshot Undo (Added after Run 4 Pass 1):** Any project import that mutates multiple workspaces must validate the incoming schema first, snapshot all 3 workspace states before mutating, and expose a 1-click Undo banner.
 15. **Inline Naming Bars Over Native `prompt()` (Added after Run 4 Pass 2):** Any feature requesting a user-supplied label (e.g., Saved Custom Recipes) must use an inline toggleable bar with focus return on cancel/save—never `window.prompt()`—to guarantee sandboxed `<iframe>` compatibility.
+16. **Print-Ready Fallback Contract (Added after Run 4 Pass 3):** Offline print/PDF actions (`window.print()`) must pair with an ink-friendly `@media print` stylesheet and a graceful try/catch fallback notice for restricted iframe sandboxes.
 
 ## Final Evidence-Capped Scorecard (`v1.3.0`)
 | Dimension | Baseline | Final | Hard Evidence |
@@ -118,6 +119,23 @@ node tests/verify.mjs --screenshot screenshot.png
 - *Run 4 — Pass 2 (`v2.1.0`)* — **KEEP (Lateral Capability).**
   - **Shipped:** **Saved Custom Recipes (`v2.1.0`)** across Music, Art, and Cinema (`+ Recipe` inline naming bar, `<optgroup label="My custom recipes">` in `Starting point`, conditional delete `×`, persisted in `localStorage` with zero native popups).
   - **Evidence:** `31/31` headless CDP tests passing, `nativePopups=0`, `load=82 ms`, `Mobile 390×844 = {0,0,0}`, zero console/page errors.
+- *Run 4 — Pass 3 (`v2.2.0`)* — **KEEP (Offline Delivery & Craft).**
+  - **Shipped:** Printable Storyboard Sheet (`@media print` ink-friendly stylesheet + `Print / PDF` button inside `#pack-dialog` with sandbox fallback), version bump to `v2.2.0`, updated `screenshot.png`, `README.md`, and `HELP.md`.
+  - **Evidence:** `31/31` headless CDP tests passing, `printCSS=true`, `Mobile 390×844 = {0,0,0}`, `torture=6.8 ms`, zero console/page errors.
+
+## Run 4 Final Evidence-Capped Scorecard (`v1.9.0` → `v2.2.0`)
+| Dimension | Run 4 Base (`v1.9.0`) | Final (`v2.2.0`) | Hard Evidence |
+| --- | :---: | :---: | --- |
+| 1. Core Value | 9.5 | 10 | Full-state 3-workspace Production Pack JSON project round-trip (Export + Import + Undo), Saved Custom Recipes across Music/Art/Cinema, and Print/PDF storyboard (`31/31` pass). |
+| 2. UX & Flow | 10 | 10 | Inline `+ Recipe` bar (zero popups), 1-click multi-workspace project restore with Undo, 1-click Print/PDF storyboard. |
+| 3. Visual Craft | 9.5 | 9.5 | Crisp `v2.2.0` header pill, aligned `+ Recipe` control confirmed in `screenshot.png`, ink-friendly `@media print` sheet. |
+| 4. Sound & Feedback | N/A | N/A | Silent creative utility by design. |
+| 5. Performance | 9.5 | 9.5 | `load=97 ms`, `musicFlow=2.2 ms`, `Pack 3-track round-trip=8.2 ms`, `Vault 50-item=1.3 ms`, `torture=6.8 ms`, zero external deps. |
+| 6. Code & Asset Health | 9.5 | 9.5 | `31`-assertion headless Edge CDP suite (`tests/verify.mjs`), zero duplicate data URIs, zero native popups, `printCSS=true`. |
+| 7. Resilience & Data Safety | 9.5 | 10 | Atomic 3-workspace Pack import with pre-snapshot Undo and hostile schema rejection; local Custom Recipes persistence; sandbox-safe print fallback. |
+| 8. Accessibility | 9.5 | 9.5 | Focus return on inline Recipe bar cancel/save, WCAG 2.2 AA themes, arrow-key tab navigation, `prefers-reduced-motion`, zero mobile overflow (`390×844`). |
+| 9. Identity | 9.5 | 10 | Unmistakable `v2.2.0` Professor Charlie · THISISCRAZY.AI full-cycle local creative workstation. |
+| 10. Signature Wow | 10 | 10 | Portable 3-workspace `.json` Project Packs + Saved Custom Recipes + Vault A/B Diff + 1-click Conflict Auto-Fix + Print/PDF in one self-contained HTML file. |
 
 ## Run 3 Final Evidence-Capped Scorecard (`v1.6.0` → `v1.9.0`)
 | Dimension | Run 3 Base (`v1.6.0`) | Final (`v1.9.0`) | Hard Evidence |
