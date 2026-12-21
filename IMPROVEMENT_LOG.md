@@ -64,6 +64,7 @@ node tests/verify.mjs --screenshot screenshot.png
 9. **Fail-Fast Static Gate Before Browser Launch (Added after Run 2 Pass 2):** `tests/verify.mjs` must exit immediately on `vm.Script` JS syntax errors before spawning headless Chromium/Edge so syntax mistakes report cleanly in <50 ms.
 10. **Conflict-Filtered Generative Helpers (Added after Run 2 Pass 3):** Any randomize/remix helper (`Inspire / Remix`) must honor `★` pinned anchors and filter out known domain conflicts (`No drums` vs groove, `instrumental` vs choir/vocoder, `locked-off camera` vs moving camera, `high-key` vs `low-key`) before mutating state, with a 1-click Undo snapshot.
 11. **Pure Non-Mutating Workspace Calculators (Added after Run 3 Pass 1):** Cross-workspace features (such as Production Pack export) must read inactive workspace outputs via pure calculation functions (`computeVisualResult(wsName)`) rather than switching tabs or mutating active DOM fields.
+12. **Actionable Diagnostics (Added after Run 3 Pass 2):** Every conflict or drift warning must pair its diagnostic text with 1-click resolution buttons that surgically remove the competing clauses and re-verify cleanly.
 
 ## Final Evidence-Capped Scorecard (`v1.3.0`)
 | Dimension | Baseline | Final | Hard Evidence |
@@ -102,6 +103,9 @@ node tests/verify.mjs --screenshot screenshot.png
 - *Run 3 — Pass 1 (`v1.7.0`)* — **KEEP (Bold Lateral Leap).**
   - **Shipped:** Cross-workspace **Production Pack** (`Pack` header button / `Alt+P`, `#pack-dialog`) compiling active Music + Art + Cinema prompts & exclusions simultaneously into **Markdown Storyboard** (`.md`) or **Structured JSON Bundle** (`.json`) via pure non-mutating `computeVisualResult()`, with per-track readiness badges, `Copy pack` (`Copied ✓` flash), `Save pack`, and version bump to `v1.7.0`.
   - **Evidence:** `28/28` headless CDP tests passing, `3/3 tracks compiled in 5.8 ms`, `Mobile 390×844 = {0,0,0}`, zero console/page errors.
+- *Run 3 — Pass 2 (`v1.8.0`)* — **KEEP (Vertical Intelligence).**
+  - **Shipped:** **1-Click Visual/Cinema Conflict Auto-Fix** (`#rev-visual-fix-row` + `applyVisualConflictFix()` for Camera motion, High-vs-Low-key lighting, and Monochrome-vs-Chromatic conflicts inside Reverse-Engineer) and version bump to `v1.8.0`.
+  - **Evidence:** `28/28` headless CDP tests passing, Cinema camera conflict auto-fix verified to clear `#rev-drift` and remove `locked-off camera` from `#rev-output`, `load=74 ms`, `domNodes=805` (+1 node).
 
 ## Run 2 Final Evidence-Capped Scorecard (`v1.3.0` → `v1.6.0`)
 | Dimension | Run 2 Base (`v1.3.0`) | Final (`v1.6.0`) | Hard Evidence |

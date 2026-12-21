@@ -120,7 +120,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </nav>
 
 <main>
-<header><div class="brand-lockup" title="Professor Charlie · Intelligence Architecture"><img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-avatar" width="42" height="42"><div class="brand-text"><span class="brand-title">CREATIVE PROMPT STUDIO <span id="app-version" class="version-pill" title="Creative Prompt Studio build version">v1.7.0</span></span><span class="brand-sub">Professor Charlie · <a href="https://www.thisiscrazy.ai/" target="_blank" rel="noopener noreferrer">THISISCRAZY.AI ↗</a></span></div></div><nav class="row workspace-nav" aria-label="Creative workspace"><button type="button" data-workspace="art" aria-pressed="false" title="Art workspace (Alt+1)">Art</button><button type="button" data-workspace="cinema" aria-pressed="false" title="Cinema workspace (Alt+2)">Cinema</button><button type="button" data-workspace="music" aria-pressed="true" title="Music workspace (Alt+3)">Music</button></nav><div class="row" role="group" aria-label="Editing mode and studio actions"><button type="button" data-mode="basic" aria-pressed="true" title="Guided mode with essential controls">Muggle</button><button type="button" data-mode="advanced" aria-pressed="false" title="Show technical craft controls">Advanced</button><button id="vault-toggle" type="button" title="Open Local Prompt Vault (Alt+V)">Vault (<span id="vault-count">0</span>)</button><button id="pack-toggle" type="button" title="Compile Music + Art + Cinema Production Pack (Alt+P)">Pack</button><button id="display-toggle" type="button" aria-expanded="false" aria-controls="studio-preferences" title="Theme, text size, and accessibility">Display</button><button id="help-toggle" type="button" aria-expanded="false" aria-controls="studio-help">Help</button><button id="reset-all" type="button" aria-expanded="false" aria-controls="reset-confirmation">Reset all</button></div></header>
+<header><div class="brand-lockup" title="Professor Charlie · Intelligence Architecture"><img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-avatar" width="42" height="42"><div class="brand-text"><span class="brand-title">CREATIVE PROMPT STUDIO <span id="app-version" class="version-pill" title="Creative Prompt Studio build version">v1.8.0</span></span><span class="brand-sub">Professor Charlie · <a href="https://www.thisiscrazy.ai/" target="_blank" rel="noopener noreferrer">THISISCRAZY.AI ↗</a></span></div></div><nav class="row workspace-nav" aria-label="Creative workspace"><button type="button" data-workspace="art" aria-pressed="false" title="Art workspace (Alt+1)">Art</button><button type="button" data-workspace="cinema" aria-pressed="false" title="Cinema workspace (Alt+2)">Cinema</button><button type="button" data-workspace="music" aria-pressed="true" title="Music workspace (Alt+3)">Music</button></nav><div class="row" role="group" aria-label="Editing mode and studio actions"><button type="button" data-mode="basic" aria-pressed="true" title="Guided mode with essential controls">Muggle</button><button type="button" data-mode="advanced" aria-pressed="false" title="Show technical craft controls">Advanced</button><button id="vault-toggle" type="button" title="Open Local Prompt Vault (Alt+V)">Vault (<span id="vault-count">0</span>)</button><button id="pack-toggle" type="button" title="Compile Music + Art + Cinema Production Pack (Alt+P)">Pack</button><button id="display-toggle" type="button" aria-expanded="false" aria-controls="studio-preferences" title="Theme, text size, and accessibility">Display</button><button id="help-toggle" type="button" aria-expanded="false" aria-controls="studio-help">Help</button><button id="reset-all" type="button" aria-expanded="false" aria-controls="reset-confirmation">Reset all</button></div></header>
 <details id="studio-preferences" class="panel preferences" hidden>
 <summary>Appearance and accessibility</summary>
 <div class="grid dialog-actions">
@@ -427,6 +427,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <button id="rev-steer-bigband" type="button">Shift → Classic 1940s Big Band</button>
 <button id="rev-steer-radio" type="button">Lean into → 1940s Radio-Drama Underscoring</button>
 </div>
+<div id="rev-visual-fix-row" class="row dialog-actions" hidden></div>
 </div>
 <div class="grid dialog-actions">
 <label>Era &amp; historical characterization<input id="rev-era" placeholder="e.g., 1940s radio-drama underscoring or 1935–1946 swing-era big band"></label>
@@ -512,7 +513,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 <img src="" data-charlie-avatar alt="Professor Charlie" class="charlie-footer-avatar" width="38" height="38">
 <div class="brand-text">
 <strong style="color:var(--ink)">Professor Charlie Intelligence Architecture</strong>
-<span class="brand-sub">Creative Prompt Studio <span id="footer-version">v1.7.0</span> · Music, Art &amp; Cinema</span>
+<span class="brand-sub">Creative Prompt Studio <span id="footer-version">v1.8.0</span> · Music, Art &amp; Cinema</span>
 </div>
 </div>
 <div class="charlie-footer-meta">
@@ -526,7 +527,7 @@ dialog.wide-dialog{width:min(840px,calc(100% - 28px))}
 </main>
 <script>
 'use strict';
-const APP_VERSION = 'v1.7.0';
+const APP_VERSION = 'v1.8.0';
 const charlieIconHref = document.querySelector('link[rel="icon"]')?.getAttribute('href') || '';
 if (charlieIconHref) {
   document.querySelectorAll('[data-charlie-avatar]').forEach(img => { img.src = charlieIconHref; });
@@ -2028,6 +2029,8 @@ function clearReverse(keepSource=false) {
   $('rev-diagnosis').hidden=true;
   $('rev-drift').hidden=true;
   $('rev-steer-row').hidden=true;
+  $('rev-visual-fix-row').hidden=true;
+  $('rev-visual-fix-row').replaceChildren();
   $('rev-status').textContent='';
 }
 function openReverse(prefill='', ws=workspace) {
@@ -2083,16 +2086,29 @@ function analyzeVisualPromptLocally(rawText, ws) {
     }
   }
 
-  // Conflict detection for Art & Cinema
+  // Conflict detection & 1-click auto-fix actions for Art & Cinema
   const conflicts = [];
+  const conflictFixes = [];
   if (/\blocked-off camera\b/i.test(lower) && /\b(dolly|push-in|pullback|tracking|handheld|steadicam|gimbal|orbit|pan|tilt|crane|aerial|zoom)\b/i.test(lower)) {
     conflicts.push('Camera motion conflict: "locked-off camera" competes with moving camera cues (dolly/handheld/pan/tracking). Pick one for stable video generation.');
+    conflictFixes.push(
+      { label: 'Keep moving camera (drop locked-off)', dropRe: /\blocked-off camera\b/i },
+      { label: 'Keep locked-off (drop moving camera)', dropRe: /\b(dolly|push-in|pullback|tracking|handheld|steadicam|gimbal|orbit|pan|tilt|crane|aerial|zoom)\b/i }
+    );
   }
   if (/\bhigh-key\b/i.test(lower) && /\blow-key\b/i.test(lower)) {
     conflicts.push('Lighting conflict: both "high-key" and "low-key" lighting are present. Keep only the dominant lighting mood.');
+    conflictFixes.push(
+      { label: 'Keep low-key (drop high-key)', dropRe: /\bhigh-key\b/i },
+      { label: 'Keep high-key (drop low-key)', dropRe: /\blow-key\b/i }
+    );
   }
   if (/\b(black and white|grayscale|monochrome)\b/i.test(lower) && /\b(jewel tones|high saturation|neon|pastel palette|teal and amber|cobalt and coral)\b/i.test(lower)) {
     conflicts.push('Color conflict: monochrome/grayscale competes with chromatic palette cues.');
+    conflictFixes.push(
+      { label: 'Keep monochrome (drop color cues)', dropRe: /\b(jewel tones|high saturation|neon|pastel palette|teal and amber|cobalt and coral)\b/i },
+      { label: 'Keep color (drop monochrome)', dropRe: /\b(black and white|grayscale|monochrome)\b/i }
+    );
   }
 
   const detectedEra = eraItems[0] || (ws === 'cinema' ? 'Cinema Shot Brief' : 'Visual Composition Brief');
@@ -2111,7 +2127,7 @@ function analyzeVisualPromptLocally(rawText, ws) {
     instruments: dedupeList(instItems).join(', '),
     production: dedupeList(prodItems).join(', '),
     exclude: dedupeList(exclItems).join(', '),
-    detectedEra, detectedEnsemble, notes, drift, show1940sSteer: false,
+    detectedEra, detectedEnsemble, notes, drift, show1940sSteer: false, conflictFixes,
     badges: dedupeList([`${prof.name} Analyzer`, `${matchedPalette.length} palette match(es)`, ...techItems, ...(conflicts.length ? [`${conflicts.length} conflict(s)`] : ['No cue conflicts'])]),
     matchedPalette: dedupeList(matchedPalette)
   };
@@ -2276,6 +2292,12 @@ function analyzePromptLocally(rawText) {
   };
 }
 
+function applyVisualConflictFix(fix) {
+  const stripSegments = raw => raw.split(/[\n;|]+|,\s*/).map(s => clean(s)).filter(s => s && !fix.dropRe.test(s)).join(', ');
+  $('rev-source').value = stripSegments($('rev-source').value);
+  runLocalReverseAnalysis();
+  $('rev-status').textContent = `Resolved conflict: ${fix.label}.`;
+}
 function renderReverseAnalysis(info) {
   for (const f of revFields) $('rev-'+f).value=info[f]||'';
   $('rev-era-heading').textContent=info.detectedEra+' · '+info.detectedEnsemble;
@@ -2286,6 +2308,10 @@ function renderReverseAnalysis(info) {
   $('rev-drift').hidden=!info.drift;
   $('rev-drift').textContent=info.drift||'';
   $('rev-steer-row').hidden=!info.show1940sSteer;
+  const fixRow = $('rev-visual-fix-row');
+  const fixes = Array.isArray(info.conflictFixes) ? info.conflictFixes : [];
+  fixRow.replaceChildren(...fixes.map(fix => button(fix.label, () => applyVisualConflictFix(fix))));
+  fixRow.hidden = fixes.length === 0;
   $('rev-diagnosis').hidden=false;
   rebuildFromReverseParts();
 }

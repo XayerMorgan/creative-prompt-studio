@@ -327,6 +327,10 @@ async function runBrowserSuite() {
       document.getElementById('visual-open-reverse').click();
       document.getElementById('rev-sample').click();
       const conflictShown = !document.getElementById('rev-drift').hidden && document.getElementById('rev-drift').textContent.includes('Camera motion conflict');
+      const fixBtns = [...document.querySelectorAll('#rev-visual-fix-row button')];
+      const hasFixBtns = fixBtns.length >= 2;
+      if (fixBtns[0]) fixBtns[0].click();
+      const conflictResolved = document.getElementById('rev-drift').hidden && !document.getElementById('rev-output').value.toLowerCase().includes('locked-off camera');
       const techVal = document.getElementById('rev-tech').value;
       const hasSpecs = techVal.includes('16:9') && techVal.includes('24 fps') && techVal.includes('35 mm');
       document.getElementById('rev-load-studio').click();
@@ -335,9 +339,9 @@ async function runBrowserSuite() {
       document.getElementById('visual-undo-btn').click();
       const restoredPrior = document.getElementById('visual-output').value === priorOut;
       document.querySelector('[data-workspace="music"]').click();
-      return { conflictShown, techVal, hasSpecs, loadedLen: loadedOut.length, undoVisible, restoredPrior };
+      return { conflictShown, hasFixBtns, conflictResolved, techVal, hasSpecs, loadedLen: loadedOut.length, undoVisible, restoredPrior };
     `);
-    assertCheck('Cinema Reverse-Engineer detects camera conflict, extracts specs & loads with Undo', visualRevFlow.conflictShown && visualRevFlow.hasSpecs && visualRevFlow.loadedLen > 50 && visualRevFlow.undoVisible && visualRevFlow.restoredPrior, visualRevFlow.techVal);
+    assertCheck('Cinema Reverse-Engineer detects camera conflict, auto-fixes 1-click, extracts specs & loads with Undo', visualRevFlow.conflictShown && visualRevFlow.hasFixBtns && visualRevFlow.conflictResolved && visualRevFlow.hasSpecs && visualRevFlow.loadedLen > 50 && visualRevFlow.undoVisible && visualRevFlow.restoredPrior, visualRevFlow.techVal);
 
     // 5. Art & Cinema workspaces + Advanced mode + independent drafts
     const visualFlow = await cdp.eval(`
